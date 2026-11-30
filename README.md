@@ -15,7 +15,7 @@ Benchmark results for [AutoCua](https://github.com/ComputerUseAgent/AutoCua). Ea
 
 **98.7% is from the Browser Use judge prompt.** This is the Claude judge prompt that Browser Use published with their 97% `bu-max` result in [browser-use/online-mind2web](https://github.com/browser-use/online-mind2web). We used it word for word, so this run can be compared with theirs under the same judge.
 
-Compare each number only with numbers from the same judge. The two judges look at different things. WebJudge scores each task from the agent's actions and the step screenshots. The Browser Use judge prompt reads AutoCua's final answer and the step trace.
+Compare each number only with numbers from the same judge. The two judges look at different things. WebJudge scores each task from the agent's actions and the step screenshots; the last action is the v2 `TASK_COMPLETE` step, which carries AutoCua's final answer. The Browser Use judge prompt reads AutoCua's final answer and the step trace.
 
 ### What is in each folder
 

@@ -13,12 +13,12 @@ AutoCua's Online-Mind2Web run (300 tasks, 30 November 2026, Gemini 4 Neon) score
 
 - The official WebJudge code from Online-Mind2Web (`src/methods/webjudge_online_mind2web.py`), judge model `gpt-6-luna`, score threshold 3. GPT-6 Luna is the backbone Online-Mind2Web recommends for automatic evaluation since o4-mini was retired.
 - One change to the code: the API call uses `max_completion_tokens` instead of `max_tokens` and `temperature`, which GPT-6 Luna, a reasoning model, does not accept.
-- WebJudge scores each task from the task, the key points it writes for the task, the agent's actions and the step screenshots.
+- WebJudge scores each task from the task, the key points it writes for the task, the agent's actions and the step screenshots. The action history ends with the v2 step `TASK_COMPLETE -> ANSWER: ...`, so WebJudge also saw AutoCua's final answer.
 - The runs were saved in the leaderboard's v2 format (`online-mind2web-v2`). Every task started from the website the task names (checked from the first step of each run).
 
 ## Files
 
-- `results/<task_id>/judge.json`: WebJudge's full output for the task. It holds the task, AutoCua's final answer, the action history (v2 schema), the key points WebJudge wrote, its score for each screenshot it checked (`image_judge_record`), its reasoning (`evaluation_details.response`) and the verdict (`predicted_label`: 1 pass, 0 fail). In this public copy the agent's free-text `thought` in each step of `action_history` is set to `null`. Everything else is as WebJudge wrote it. WebJudge does not read the thoughts: its input is the task, the key points, the actions and the screenshots.
+- `results/<task_id>/judge.json`: WebJudge's full output for the task. It holds the task, AutoCua's final answer, the action history (v2 schema), the key points WebJudge wrote, its score for each screenshot it checked (`image_judge_record`), its reasoning (`evaluation_details.response`) and the verdict (`predicted_label`: 1 pass, 0 fail). In this public copy the agent's free-text `thought` in each step of `action_history` is set to `null`. Everything else is as WebJudge wrote it. WebJudge does not read the thoughts: its input is the task, the key points, the actions (including the final `TASK_COMPLETE` step with the answer) and the screenshots.
 - `scores.csv`: task_id, level, website, predicted_label, reason (WebJudge's own reasoning on one line).
 - `summary.json`: the numbers above and the list of failed tasks.
 - The 7,368 step screenshots (about 2 GB) are not in this repo.
