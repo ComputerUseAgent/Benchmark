@@ -1,0 +1,378 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "63d6866fc000fcb1f153e07604bd1395",
+  "task": "What are the Nearby Attractions from the most popular attraction in Hong Kong?",
+  "agent_final_answer": "Starting from https://us.trip.com/, I navigated to Hong Kong Attractions (`https://us.trip.com/travel-guide/attraction/city-38/tourist-attractions/`) and sorted by **Popularity**. The #1 most popular attraction in Hong Kong is **Hong Kong Disneyland** (popularity score 10, 4.7/5 from 93,698 reviews, 1mil+ booked — also #1 in Trip.com's Attractions & Tours listing for Hong Kong).\n\nOn **Hong Kong Disneyland**'s page (`https://www.trip.com/travel-guide/attraction/hong-kong/hong-kong-disneyland-10558849`), the Nearby Attractions are:\n\n### Featured under **Nearby → Attractions near Hong Kong Disneyland** (4 cards)\n1. **The Peak Tram** (13.4 km)\n2. **Ocean Park Hong Kong** (16.3 km)\n3. **Hong Kong Palace Museum** (12.4 km)\n4. **Victoria Peak** (12.1 km)\n\n### Complete list under **More recommendations → Nearby Attractions** (20 items)\n1. The Peak Tram\n2. Ocean Park Hong Kong\n3. Hong Kong Palace Museum\n4. Victoria Peak\n5. Ngong Ping 360\n6. Standard Chartered Hong Kong Marathon 2027\n7. Hong Kong Observation Wheel\n8. Victoria Harbour\n9. Big Bus Tours Hong Kong\n10. M+\n11. Hong Kong Airport Express\n12. Hong Kong | AXA Presents: You & Mi Sammi Cheng Live at HK Kai Tak Stadium 2026 - Asia Tour Finale\n13. Hong Kong | BTS WORLD TOUR 'ARIRANG' IN HONG KONG\n14. Hong Kong Island\n15. The Star Ferry\n16. Madame Tussauds Hong Kong\n17. Hong Kong Macau Ferry Terminal\n18. LEGOLAND Discovery Centre Hong Kong\n19. The Peak Tower Sky Terrace 428\n20. Tsim Sha Tsui",
+  "reference_length": 8,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://us.trip.com/",
+      "action": "page -> NAVIGATE -> open https://us.trip.com/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://us.trip.com/",
+      "action": "CLICK element[4] -> click the text field 'Destination, attraction, hotel, etc' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://us.trip.com/",
+      "action": "TYPE element[4] -> type 'Hong Kong' into the text field 'Destination, attraction, hotel, etc' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://us.trip.com/",
+      "action": "CLICK element[16] -> click the generic 'Attractions in HongKong' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://us.trip.com/travel-guide/attraction/city-38/tourist-attractions/",
+      "action": "page -> NAVIGATE -> switch to the open tab [2] ('10 Top Attractions in Hong Kong (2026) / Trip.com') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://us.trip.com/travel-guide/attraction/city-38/tourist-attractions/",
+      "action": "CLICK element[85] -> click the text 'Sort by:Recommended' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://us.trip.com/travel-guide/attraction/city-38/tourist-attractions/",
+      "action": "RUN_SCRIPT page -> run a script on the page: const match = [...document.querySelectorAll('div, li, span, p, a, button')].filter(el => (el.innerT… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://us.trip.com/travel-guide/attraction/city-38/tourist-attractions/",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://us.trip.com/travel-guide/attraction/city-38/tourist-attractions/",
+      "action": "CLICK element[59] -> click the heading 'Hong Kong Disneyland' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://www.trip.com/travel-guide/attraction/hong-kong/hong-kong-disneyland-10558849?curr=USD&locale=en-US&poiType=3&scene=gsDestination&icPrice=63.22",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://www.trip.com/travel-guide/attraction/hong-kong/hong-kong-disneyland-10558849?curr=USD&locale=en-US&poiType=3&scene=gsDestination&icPrice=63.22",
+      "action": "PRESS_KEY page -> press end | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://www.trip.com/travel-guide/attraction/hong-kong/hong-kong-disneyland-10558849?curr=USD&locale=en-US&poiType=3&scene=gsDestination&icPrice=63.22",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://www.trip.com/travel-guide/attraction/hong-kong/hong-kong-disneyland-10558849?curr=USD&locale=en-US&poiType=3&scene=gsDestination&icPrice=63.22",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://www.trip.com/travel-guide/attraction/hong-kong/hong-kong-disneyland-10558849?curr=USD&locale=en-US&poiType=3&scene=gsDestination&icPrice=63.22",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://www.trip.com/travel-guide/attraction/hong-kong/hong-kong-disneyland-10558849?curr=USD&locale=en-US&poiType=3&scene=gsDestination&icPrice=63.22",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://www.trip.com/travel-guide/attraction/hong-kong/hong-kong-disneyland-10558849?curr=USD&locale=en-US&poiType=3&scene=gsDestination&icPrice=63.22",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://www.trip.com/travel-guide/attraction/hong-kong/hong-kong-disneyland-10558849?curr=USD&locale=en-US&poiType=3&scene=gsDestination&icPrice=63.22",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://www.trip.com/travel-guide/attraction/hong-kong/hong-kong-disneyland-10558849?curr=USD&locale=en-US&poiType=3&scene=gsDestination&icPrice=63.22",
+      "action": "CLICK element[15] -> click the generic 'Show more' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://www.trip.com/travel-guide/attraction/hong-kong/hong-kong-disneyland-10558849?curr=USD&locale=en-US&poiType=3&scene=gsDestination&icPrice=63.22",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://www.trip.com/travel-guide/attraction/hong-kong/hong-kong-disneyland-10558849?curr=USD&locale=en-US&poiType=3&scene=gsDestination&icPrice=63.22",
+      "action": "SCROLL element[161] -> scroll the generic 'Hong Kong / YUURI 2026 LIVE IN HONG' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://www.trip.com/travel-guide/attraction/hong-kong/hong-kong-disneyland-10558849?curr=USD&locale=en-US&poiType=3&scene=gsDestination&icPrice=63.22",
+      "action": "CLICK element[223] -> click the generic '' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://www.trip.com/travel-guide/attraction/hong-kong/hong-kong-disneyland-10558849?curr=USD&locale=en-US&poiType=3&scene=gsDestination&icPrice=63.22",
+      "action": "PRESS_KEY page -> press end | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://www.trip.com/travel-guide/attraction/hong-kong/hong-kong-disneyland-10558849?curr=USD&locale=en-US&poiType=3&scene=gsDestination&icPrice=63.22",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 23,
+      "screenshot": "0023.jpg",
+      "url": "https://www.trip.com/travel-guide/attraction/hong-kong/hong-kong-disneyland-10558849?curr=USD&locale=en-US&poiType=3&scene=gsDestination&icPrice=63.22",
+      "action": "CLICK element[3] -> click the heading 'Nearby Attractions' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 24,
+      "screenshot": "0024.jpg",
+      "url": "https://us.trip.com/",
+      "action": "page -> NAVIGATE -> switch to the open tab [1] ('Trip.com Official Site‎‎ / Travel Deals and Promotions') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 25,
+      "screenshot": "0025.jpg",
+      "url": "https://us.trip.com/",
+      "action": "CLICK element[85] -> click the menuitem 'Attractions & Tours' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 26,
+      "screenshot": "0026.jpg",
+      "url": "https://us.trip.com/things-to-do/?locale=en-US&curr=USD",
+      "action": "CLICK element[41] -> click the generic 'Hong Kong' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 27,
+      "screenshot": "0027.jpg",
+      "url": "https://us.trip.com/things-to-do/list?keyword=Hong%20Kong&pshowcode=all&pagetype=undefined&citytype=dt&sitedistid=38&kwdfrom=recommend&pagefrom=tangram&ext-homelocate=1&ext-homesearch=1",
+      "action": "page -> NAVIGATE -> switch to the open tab [3] ('Popular local attractions & tours, attraction tickets, uniq…') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 28,
+      "screenshot": "0028.jpg",
+      "url": "https://www.trip.com/travel-guide/attraction/hong-kong/hong-kong-disneyland-10558849?curr=USD&locale=en-US&poiType=3&scene=gsDestination&icPrice=63.22",
+      "action": "page -> NAVIGATE -> switch to the open tab [2] ('Hong Kong Disneyland Tickets: Prices, Hours & Guide / Trip.…') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 29,
+      "screenshot": "0029.jpg",
+      "url": "https://www.trip.com/travel-guide/attraction/hong-kong/hong-kong-disneyland-10558849?curr=USD&locale=en-US&poiType=3&scene=gsDestination&icPrice=63.22",
+      "action": "TASK_COMPLETE -> ANSWER: Starting from https://us.trip.com/, I navigated to Hong Kong Attractions (`https://us.trip.com/travel-guide/attraction/city-38/tourist-attractions/`) and sorted by **Popularity**. The #1 most popular attraction in Hong Kong is **Hong Kong Disneyland** (popularity score 10, 4.7/5 from 93,698 reviews, 1mil+ booked — also #1 in Trip.com's Attractions & Tours listing for Hong Kong).\n\nOn **Hong Kong Disneyland**'s page (`https://www.trip.com/travel-guide/attraction/hong-kong/hong-kong-disneyland-10558849`), the Nearby Attractions are:\n\n### Featured under **Nearby → Attractions near Hong Kong Disneyland** (4 cards)\n1. **The Peak Tram** (13.4 km)\n2. **Ocean Park Hong Kong** (16.3 km)\n3. **Hong Kong Palace Museum** (12.4 km)\n4. **Victoria Peak** (12.1 km)\n\n### Complete list under **More recommendations → Nearby Attractions** (20 items)\n1. The Peak Tram\n2. Ocean Park Hong Kong\n3. Hong Kong Palace Museum\n4. Victoria Peak\n5. Ngong Ping 360\n6. Standard Chartered Hong Kong Marathon 2027\n7. Hong Kong Observation Wheel\n8. Victoria Harbour\n9. Big Bus Tours Hong Kong\n10. M+\n11. Hong Kong Airport Express\n12. Hong Kong | AXA Presents: You & Mi Sammi Cheng Live at HK Kai Tak Stadium 2026 - Asia Tour Finale\n13. Hong Kong | BTS WORLD TOUR 'ARIRANG' IN HONG KONG\n14. Hong Kong Island\n15. The Star Ferry\n16. Madame Tussauds Hong Kong\n17. Hong Kong Macau Ferry Terminal\n18. LEGOLAND Discovery Centre Hong Kong\n19. The Peak Tower Sky Terrace 428\n20. Tsim Sha Tsui",
+      "thought": null
+    }
+  ],
+  "input_text": "User Task: What are the Nearby Attractions from the most popular attraction in Hong Kong?\n\nKey Points: 1. Identify the most popular attraction in Hong Kong by sorting attractions by popularity.\n2. Find the attractions nearby.\n\nAction History:\n1. page -> NAVIGATE -> open https://us.trip.com/ in the current tab | SUCCESS\n2. CLICK element[4] -> click the text field 'Destination, attraction, hotel, etc' | SUCCESS\n3. TYPE element[4] -> type 'Hong Kong' into the text field 'Destination, attraction, hotel, etc' | SUCCESS\n4. CLICK element[16] -> click the generic 'Attractions in HongKong' | SUCCESS\n5. page -> NAVIGATE -> switch to the open tab [2] ('10 Top Attractions in Hong Kong (2026) / Trip.com') | SUCCESS\n6. CLICK element[85] -> click the text 'Sort by:Recommended' | SUCCESS\n7. RUN_SCRIPT page -> run a script on the page: const match = [...document.querySelectorAll('div, li, span, p, a, button')].filter(el => (el.innerT… | SUCCESS\n8. WAIT page -> wait 2 seconds for the page | SUCCESS\n9. CLICK element[59] -> click the heading 'Hong Kong Disneyland' | SUCCESS\n10. SCROLL page -> scroll the page down | SUCCESS\n11. PRESS_KEY page -> press end | SUCCESS\n12. SCROLL page -> scroll the page up | SUCCESS\n13. SCROLL page -> scroll the page up | SUCCESS\n14. SCROLL page -> scroll the page up | SUCCESS\n15. SCROLL page -> scroll the page up | SUCCESS\n16. SCROLL page -> scroll the page up | SUCCESS\n17. SCROLL page -> scroll the page up | SUCCESS\n18. CLICK element[15] -> click the generic 'Show more' | SUCCESS\n19. WAIT page -> wait 2 seconds for the page | SUCCESS\n20. SCROLL element[161] -> scroll the generic 'Hong Kong / YUURI 2026 LIVE IN HONG' down | SUCCESS\n21. CLICK element[223] -> click the generic '' | SUCCESS\n22. PRESS_KEY page -> press end | SUCCESS\n23. SCROLL page -> scroll the page up | SUCCESS\n24. CLICK element[3] -> click the heading 'Nearby Attractions' | SUCCESS\n25. page -> NAVIGATE -> switch to the open tab [1] ('Trip.com Official Site‎‎ / Travel Deals and Promotions') | SUCCESS\n26. CLICK element[85] -> click the menuitem 'Attractions & Tours' | SUCCESS\n27. CLICK element[41] -> click the generic 'Hong Kong' | SUCCESS\n28. page -> NAVIGATE -> switch to the open tab [3] ('Popular local attractions & tours, attraction tickets, uniq…') | SUCCESS\n29. page -> NAVIGATE -> switch to the open tab [2] ('Hong Kong Disneyland Tickets: Prices, Hours & Guide / Trip.…') | SUCCESS\n30. TASK_COMPLETE -> ANSWER: Starting from https://us.trip.com/, I navigated to Hong Kong Attractions (`https://us.trip.com/travel-guide/attraction/city-38/tourist-attractions/`) and sorted by **Popularity**. The #1 most popular attraction in Hong Kong is **Hong Kong Disneyland** (popularity score 10, 4.7/5 from 93,698 reviews, 1mil+ booked — also #1 in Trip.com's Attractions & Tours listing for Hong Kong).\n\nOn **Hong Kong Disneyland**'s page (`https://www.trip.com/travel-guide/attraction/hong-kong/hong-kong-disneyland-10558849`), the Nearby Attractions are:\n\n### Featured under **Nearby → Attractions near Hong Kong Disneyland** (4 cards)\n1. **The Peak Tram** (13.4 km)\n2. **Ocean Park Hong Kong** (16.3 km)\n3. **Hong Kong Palace Museum** (12.4 km)\n4. **Victoria Peak** (12.1 km)\n\n### Complete list under **More recommendations → Nearby Attractions** (20 items)\n1. The Peak Tram\n2. Ocean Park Hong Kong\n3. Hong Kong Palace Museum\n4. Victoria Peak\n5. Ngong Ping 360\n6. Standard Chartered Hong Kong Marathon 2027\n7. Hong Kong Observation Wheel\n8. Victoria Harbour\n9. Big Bus Tours Hong Kong\n10. M+\n11. Hong Kong Airport Express\n12. Hong Kong | AXA Presents: You & Mi Sammi Cheng Live at HK Kai Tak Stadium 2026 - Asia Tour Finale\n13. Hong Kong | BTS WORLD TOUR 'ARIRANG' IN HONG KONG\n14. Hong Kong Island\n15. The Star Ferry\n16. Madame Tussauds Hong Kong\n17. Hong Kong Macau Ferry Terminal\n18. LEGOLAND Discovery Centre Hong Kong\n19. The Peak Tower Sky Terrace 428\n20. Tsim Sha Tsui\n\nThe potentially important snapshots of the webpage in the agent's trajectory and their reasons:\n1. The image shows Trip.com’s “Top attractions in Hong Kong” page. The sort control is set to “Recommended,” not popularity. The first attraction shown is Hong Kong Disneyland, followed by The Peak Tram and Ocean Park Hong Kong; Disneyland also shows 93,698 reviews and 1mil+ bookings, which offers a clue about its popularity. However, the page does not show a popularity sort or list attractions near Disneyland. It provides partial context for identifying a likely popular attraction, but not the nearby-attraction information needed to complete the task.\n2. The image shows Trip.com’s “Top attractions in Hong Kong (2026)” page. The sort menu is open and includes a **Popularity** option, so it shows how to sort attractions by popularity, but **Recommended** is still selected. Attraction cards for Hong Kong Disneyland, The Peak Tram, and Ocean Park Hong Kong are visible, along with ratings, booking counts, and distances from downtown. However, the image does not show a popularity-sorted result or any nearby-attractions information for the most popular attraction. It offers useful context but does not establish the answer to the task.\n3. The image shows a Hong Kong attractions listing titled “Top attractions in Hong Kong (2026),” with the sort control set to “Popularity.” Hong Kong Disneyland appears first in the list, followed by The Peak Tram and Ocean Park Hong Kong, so the screenshot provides evidence for identifying the most popular attraction as Hong Kong Disneyland. However, it does not show a “Nearby Attractions” section or list attractions near Disneyland. The other attractions shown are part of the overall popularity-sorted results, not identified as nearby.\n4. The image shows a travel webpage for Hong Kong Disneyland. The top navigation includes “Nearby” and “Recommended,” with “Recommended” selected. The main section is titled “Featured popular routes near Hong Kong Disneyland” and shows route cards with attraction names, including Victoria Peak, Lan Kwai Fong, the Hong Kong Observation Wheel, Star Ferry, and Hong Kong Palace Museum. These names offer some potentially useful clues about attractions in the area. However, the screenshot does not show attractions sorted by popularity, establish which attraction is the most popular in Hong Kong, or provide a clear “Nearby Attractions” list associated with that most popular attraction. The route cards are only indirect and incomplete evidence for the requested task.\n5. The screenshot shows a travel page with a section titled **“Attractions near Hong Kong Disneyland.”** It lists The Peak Tram (13.4 km), Ocean Park Hong Kong (16.3 km), Hong Kong Palace Museum (12.4 km), and Victoria Peak (12.1 km), along with review and booking information. This is direct, useful evidence for the nearby-attractions part of the task. However, the image does not show attractions sorted by popularity or establish that Hong Kong Disneyland is the most popular attraction, so it does not document the first key step or fully establish the context for the list.\n6. The screenshot shows a map centered on Hong Kong Disneyland and a details panel for “Hong Kong Disneyland,” with a 4.7/5 rating and 93,698 reviews. The “Nearby” section has the “Attractions” tab selected and displays nearby listings, including the BABYMONSTER World Tour, YUURI 2026 Live, Khalid’s tour, and a milet Asia Tour. Each visible listing is marked as 9.6 km from the attraction.\n7. The screenshot shows a map around Chek Lap Kok and a “Nearby” panel with the **Attractions** tab selected. The panel lists nearby places and events, including Hong Kong Ma Wan Park Noah’s Ark (4.5 km away), plus several concerts roughly 9.6–9.8 km away. This is relevant evidence for the nearby-attractions portion of the task. However, the screenshot does not show attractions sorted by popularity or establish which attraction is the most popular in Hong Kong. It also does not clearly identify the attraction from which the distances are measured, so the list cannot be confidently tied to the task’s requested starting point.\n8. The webpage is scrolled to a section titled **“Attractions near Hong Kong Disneyland.”** It shows four nearby attraction cards: **The Peak Tram** (13.4 km), **Ocean Park Hong Kong** (16.3 km), **Hong Kong Palace Museum** (12.4 km), and **Victoria Peak** (12.1 km). Each card includes an image, ratings, review or booking information, and some pricing. A “Hotels near Hong Kong Disneyland” section is visible below.\n9. The screenshot shows a webpage’s “More recommendations” section with “Nearby Attractions” expanded. It lists attractions such as The Peak Tram, Ocean Park Hong Kong, Hong Kong Palace Museum, Victoria Peak, Ngong Ping 360, and Victoria Harbour. This provides potentially useful nearby-attraction information, but the image does not identify the attraction these are near, show which attraction is most popular, or show attractions sorted by popularity. It therefore supports part of the task but not enough to establish the requested connection.\n10. The image shows a “More recommendations” section with “Nearby Attractions” expanded. It lists attractions including The Peak Tram, Ocean Park Hong Kong, Hong Kong Palace Museum, Victoria Peak, Ngong Ping 360, Victoria Harbour, and others. This is relevant to the request for nearby attractions, but the image does not identify the most popular attraction or show attractions sorted by popularity. It therefore provides a list of possible nearby attractions without establishing which attraction they are near or whether that attraction is the most popular.",
+  "system_msg": "You are an expert in evaluating the performance of a web navigation agent. The agent is designed to help a human user navigate a website to complete a task. Given the user's task, the agent's action history, key points for task completion, some potentially important web pages in the agent's trajectory and their reasons, your goal is to determine whether the agent has completed the task and achieved all requirements.\n\nYour response must strictly follow the following evaluation criteria!\n*Important Evaluation Criteria*:\n1: The filtered results must be displayed correctly. If filters were not properly applied (i.e., missing selection, missing confirmation, or no visible effect in results), the task is not considered successful.\n2: You must carefully check whether these snapshots and action history meet these key points. Ensure that specific filter conditions, such as \"best,\" \"highest,\" \"cheapest,\" \"latest,\" \"most recent,\" \"lowest,\" \"closest,\" \"highest-rated,\" \"largest,\" and \"newest\" are correctly applied using the filter function(e.g., sort function).\n3: Certain key points or requirements should be applied by the filter. Otherwise, a search with all requirements as input will be deemed a failure since it cannot guarantee that all results meet the requirements!\n4: If the task requires filtering by a specific range of money, years, or the number of beds and bathrooms, the applied filter must exactly match the given requirement. Any deviation results in failure. To ensure the task is successful, the applied filter must precisely match the specified range without being too broad or too narrow.\nExamples of Failure Cases:\n- If the requirement is less than $50, but the applied filter is less than $25, it is a failure.\n- If the requirement is $1500-$2500, but the applied filter is $2000-$2500, it is a failure.\n- If the requirement is $25-$200, but the applied filter is $0-$200, it is a failure.\n- If the required years are 2004-2012, but the filter applied is 2001-2012, it is a failure.\n- If the required years are before 2015, but the applied filter is 2000-2014, it is a failure.\n- If the task requires exactly 2 beds, but the filter applied is 2+ beds, it is a failure.\n5: Some tasks require a submission action or a display of results to be considered successful.\n6: If the retrieved information is invalid or empty(e.g., No match was found), but the agent has correctly performed the required action, it should still be considered successful.\n7: If the current page already displays all available items, then applying a filter is not necessary. As long as the agent selects items that meet the requirements (e.g., the cheapest or lowest price), the task is still considered successful.\n\n*IMPORTANT*\nFormat your response into two lines as shown below:\n\nThoughts: <your thoughts and reasoning process based on double-checking each key points and the evaluation criteria>\nStatus: \"success\" or \"failure\"\n",
+  "image_judge_record": [
+    {
+      "Response": "1. **Reasoning**: The image is a nearly blank white webpage with a small gray loading-style logo in the center. No attraction listings, popularity sorting controls, nearby-attraction details, text, or progress indicators are visible. It provides no useful evidence for identifying Hong Kong’s most popular attraction or finding nearby attractions.\n2. **Score**: 1",
+      "Score": 1
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows Trip.com’s homepage, including navigation links such as “Attractions & Tours,” a hotel-search form, a Cyber Monday sale banner, and promotional offers. It does not show Hong Kong attractions, a popularity sort or ranking, a selected top attraction, or any nearby-attractions information. The “Attractions & Tours” link is only a general navigation option and does not provide the steps or evidence needed to answer the task.\n\n2. **Score**: 1",
+      "Score": 1
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the Trip.com homepage, with a search bar, travel categories, a Cyber Monday promotion, hotel search fields, and discount offers. “Attractions & Tours” appears in the navigation, but the page does not show Hong Kong attractions, popularity rankings, a selected attraction, or nearby attractions. It therefore provides no evidence needed to identify the most popular attraction or find places nearby.\n\n2. **Score**: 1",
+      "Score": 1
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows Trip.com’s Hong Kong homepage with a location-search dropdown open. The dropdown includes an “Attractions in Hong Kong” option and a few Hong Kong-related suggestions, such as Hong Kong Disneyland and Tsim Sha Tsui. However, it does not show an attractions results page, a popularity sort or ranking, or any nearby-attractions information. The visible items provide only a minimal hint for where to start; they do not establish the most popular attraction or answer what is nearby.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows Trip.com’s homepage with “Hong Kong” entered in the search field. The dropdown includes an “Attractions in Hong Kong” option and suggestions such as Hong Kong Disneyland and Tsim Sha Tsui. These provide a possible starting point for finding attractions, but the page does not show attractions sorted by popularity, identify the most popular attraction, or list nearby attractions. It therefore lacks the key information needed to complete the task.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows Trip.com’s “Top attractions in Hong Kong” page. The sort control is set to “Recommended,” not popularity. The first attraction shown is Hong Kong Disneyland, followed by The Peak Tram and Ocean Park Hong Kong; Disneyland also shows 93,698 reviews and 1mil+ bookings, which offers a clue about its popularity. However, the page does not show a popularity sort or list attractions near Disneyland. It provides partial context for identifying a likely popular attraction, but not the nearby-attraction information needed to complete the task.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows Trip.com’s “Top attractions in Hong Kong (2026)” page. The sort menu is open and includes a **Popularity** option, so it shows how to sort attractions by popularity, but **Recommended** is still selected. Attraction cards for Hong Kong Disneyland, The Peak Tram, and Ocean Park Hong Kong are visible, along with ratings, booking counts, and distances from downtown. However, the image does not show a popularity-sorted result or any nearby-attractions information for the most popular attraction. It offers useful context but does not establish the answer to the task.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows Trip.com’s “Top attractions in Hong Kong (2026)” page. The sort control is set to “Popularity,” and filters and category options are visible. However, the attraction listings are still loading and appear only as gray placeholders. No attraction names or nearby-attraction information is shown, so the most popular attraction cannot be identified and its nearby attractions cannot be found. The selected sort order is relevant but only a small hint toward the task.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Hong Kong attractions listing titled “Top attractions in Hong Kong (2026),” with the sort control set to “Popularity.” Hong Kong Disneyland appears first in the list, followed by The Peak Tram and Ocean Park Hong Kong, so the screenshot provides evidence for identifying the most popular attraction as Hong Kong Disneyland. However, it does not show a “Nearby Attractions” section or list attractions near Disneyland. The other attractions shown are part of the overall popularity-sorted results, not identified as nearby.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Trip.com detail page for **Hong Kong Disneyland**, with photos, a 4.7/5 rating, review counts, visitor information, and an address in Lantau, Hong Kong. This may be relevant to identifying an attraction, but it does not show attractions sorted by popularity or establish that Hong Kong Disneyland is the most popular attraction. It also does not display any nearby attractions.  \n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Hong Kong Disneyland page, including its opening hours, address, visitor review, and ticket options. This indicates the attraction being viewed, but the snapshot does not show a popularity ranking or sorting control, nor does it list nearby attractions. It therefore provides only minimal context and does not supply the information needed to complete the task.\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the bottom of a Trip.com webpage. Near the top are collapsed sections titled “Popular Trip Moments” and “More Things To Do in Hong Kong,” followed by a user-content disclaimer and the site footer with support links, company information, payment methods, and partner logos. It provides Hong Kong as page context, but does not show attractions, popularity rankings or sorting controls, or nearby-attraction information. It therefore does not help identify the most popular attraction or find attractions near it.\n\n2. **Score**: 1",
+      "Score": 1
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the lower part of a Hong Kong travel webpage. At the top are links to “Things to do” in various other cities. Below, a “More recommendations” section lists collapsed categories, including “Nearby Attractions,” “Popular Types of Attractions in Hong Kong,” and “Popular Ranked Lists.” The “Nearby Attractions” heading is relevant, but its contents are not expanded or visible. The image also does not show a list of Hong Kong attractions sorted by popularity or identify the most popular attraction. Therefore, it offers only a hint about where nearby attractions might be found, not the information needed to complete the task.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The screenshot shows a Trip.com page for Hong Kong Disneyland, with navigation tabs including “Attractions & tours” and “Nearby.” It is scrolled to an FAQ section; the questions about nearby restaurants and stores are collapsed, and no answers or nearby attractions are visible. The image does not show a popularity sort, establish that Hong Kong Disneyland is the most popular attraction, or list nearby attractions. The “Nearby” tab is a small clue to where relevant information might be found, but it does not provide the requested evidence or results.\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a travel webpage for Hong Kong Disneyland. The top navigation includes “Nearby” and “Recommended,” with “Recommended” selected. The main section is titled “Featured popular routes near Hong Kong Disneyland” and shows route cards with attraction names, including Victoria Peak, Lan Kwai Fong, the Hong Kong Observation Wheel, Star Ferry, and Hong Kong Palace Museum. These names offer some potentially useful clues about attractions in the area. However, the screenshot does not show attractions sorted by popularity, establish which attraction is the most popular in Hong Kong, or provide a clear “Nearby Attractions” list associated with that most popular attraction. The route cards are only indirect and incomplete evidence for the requested task.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The screenshot shows the **Nearby** tab on a Hong Kong Disneyland page. Its main section, “Stores near Hong Kong Disneyland,” lists four shopping destinations—LANDMARK, DFS Hong Kong, Harbor City, and K11 MUSEA—with ratings and distances. Below, a “You might also like” section shows attractions and tours, including Ocean Park Hong Kong, Hong Kong Observation Wheel, Big Bus Tours Hong Kong, and the Hong Kong–Zhuhai–Macao Bridge Tour, along with popularity indicators such as reviews and bookings.\n\nThe image provides nearby-store information and some attraction listings, but it does not show attractions sorted by popularity or identify which Hong Kong attraction is the most popular. It also does not establish that the “You might also like” items are nearby attractions. So it offers only limited clues for the task.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The screenshot shows the “Nearby” tab selected on a page for Hong Kong Disneyland. It includes nearby hotel cards with names, ratings, and distances, followed by sections titled “Restaurants near Hong Kong Disneyland” and “Stores near Hong Kong Disneyland.” These details suggest the page’s location context, but they do not show attractions near Hong Kong Disneyland. The image also does not display a popularity-sorted list of Hong Kong attractions or evidence identifying which attraction is the most popular. It therefore provides only minimal, indirect context for the task.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The screenshot shows a travel page with a section titled **“Attractions near Hong Kong Disneyland.”** It lists The Peak Tram (13.4 km), Ocean Park Hong Kong (16.3 km), Hong Kong Palace Museum (12.4 km), and Victoria Peak (12.1 km), along with review and booking information. This is direct, useful evidence for the nearby-attractions part of the task. However, the image does not show attractions sorted by popularity or establish that Hong Kong Disneyland is the most popular attraction, so it does not document the first key step or fully establish the context for the list.\n\n2. **Score**: 4",
+      "Score": 4
+    },
+    {
+      "Response": "1. **Reasoning**: The screenshot shows a travel website with navigation tabs such as “Attractions & tours,” “Reviews,” “Details,” and “Nearby.” Most of the main area is a blank grid-like map, and the side panel contains gray loading placeholders rather than readable attraction names or details. A partial label appears to mention “Disneyland,” but the image does not show popularity rankings, establish which attraction is the most popular in Hong Kong, or identify nearby attractions. The “Nearby” tab is a potentially relevant hint, but it does not provide the information needed to complete the task.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The screenshot shows a map centered on Hong Kong Disneyland and a details panel for “Hong Kong Disneyland,” with a 4.7/5 rating and 93,698 reviews. The “Nearby” section has the “Attractions” tab selected and displays nearby listings, including the BABYMONSTER World Tour, YUURI 2026 Live, Khalid’s tour, and a milet Asia Tour. Each visible listing is marked as 9.6 km from the attraction.\n\nThis is useful evidence for nearby results, but the list consists mainly of concert events rather than clearly identified tourist attractions. The screenshot also does not show attractions sorted by popularity or establish that Hong Kong Disneyland is the most popular attraction in Hong Kong. It therefore provides relevant but incomplete information for the task.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The screenshot shows a map around Chek Lap Kok and a “Nearby” panel with the **Attractions** tab selected. The panel lists nearby places and events, including Hong Kong Ma Wan Park Noah’s Ark (4.5 km away), plus several concerts roughly 9.6–9.8 km away. This is relevant evidence for the nearby-attractions portion of the task. However, the screenshot does not show attractions sorted by popularity or establish which attraction is the most popular in Hong Kong. It also does not clearly identify the attraction from which the distances are measured, so the list cannot be confidently tied to the task’s requested starting point.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The webpage is scrolled to a section titled **“Attractions near Hong Kong Disneyland.”** It shows four nearby attraction cards: **The Peak Tram** (13.4 km), **Ocean Park Hong Kong** (16.3 km), **Hong Kong Palace Museum** (12.4 km), and **Victoria Peak** (12.1 km). Each card includes an image, ratings, review or booking information, and some pricing. A “Hotels near Hong Kong Disneyland” section is visible below.\n\n   The image is directly useful for the nearby-attractions part of the task, and it identifies Hong Kong Disneyland as the attraction whose nearby places are being listed. However, it does not show attractions sorted by popularity or evidence that Hong Kong Disneyland is the most popular attraction in Hong Kong. Thus, it provides relevant but incomplete information for the full task.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the footer of a Trip.com webpage, with links for customer support, company information, other services, payment methods, partner logos, awards, and copyright details. It does not show Hong Kong attractions, a popularity-sorted list, or nearby-attraction information. There is no evidence of the steps needed to identify the most popular attraction or find attractions nearby.\n2. **Score**: 1",
+      "Score": 1
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Trip.com page section titled “More recommendations,” with several collapsed accordion headings, including “Nearby Attractions,” “Popular Destinations,” and “Popular Ranked Lists.” The “Nearby Attractions” heading is relevant to the task, but it is not expanded, so no nearby attraction names are shown. The image also does not show attractions sorted by popularity or identify the most popular attraction in Hong Kong. It therefore provides only a hint about where the requested information might be found, not the information needed to answer the task.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The screenshot shows a webpage’s “More recommendations” section with “Nearby Attractions” expanded. It lists attractions such as The Peak Tram, Ocean Park Hong Kong, Hong Kong Palace Museum, Victoria Peak, Ngong Ping 360, and Victoria Harbour. This provides potentially useful nearby-attraction information, but the image does not identify the attraction these are near, show which attraction is most popular, or show attractions sorted by popularity. It therefore supports part of the task but not enough to establish the requested connection.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the Trip.com homepage with “Hong Kong” entered in the search field and an autocomplete menu open. The menu includes an “Attractions in Hong Kong” option and suggestions such as Hong Kong Disneyland and Tsim Sha Tsui. These could help start browsing Hong Kong attractions, but the page does not show attractions sorted by popularity, identify the most popular attraction, or display nearby attractions. The information is only a minimal starting point for the task.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows Trip.com’s “Attractions & Tours” landing page, with a search bar and a “Trending destinations” row containing cards for Shanghai, Hong Kong, Guangzhou, China, and Beijing. Hong Kong is visible as a destination, but the page does not list individual Hong Kong attractions, sort attractions by popularity, identify the most popular attraction, or show nearby attractions. It provides a starting point for the task, but no essential steps or evidence needed to answer it.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows Trip.com’s “Attractions & Tours” landing page, with a search bar, suggested attraction searches, and a “Trending destinations” section. Hong Kong appears as one of the destination cards, with links such as “Top picks,” “Attractions,” “Experiences,” and “Must-have.” However, the page does not show Hong Kong attractions, a popularity ranking or sorting control, or nearby attractions for any attraction. It offers a possible starting point for navigating to Hong Kong’s attractions, but does not provide the key information needed to complete the task.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows Trip.com’s Hong Kong attractions page with the sort control set to **“Recommended”**, not popularity. The first listing is **Hong Kong Disneyland**, showing a 4.7/5 rating and 1 million+ booked; the page also lists The Peak Tram and Ocean Park Hong Kong. These details offer some clues about popular attractions, but the screenshot does not show a popularity sort being applied or identify nearby attractions around the leading attraction. It therefore does not provide the key information needed to complete the task.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a “More recommendations” section with “Nearby Attractions” expanded. It lists attractions including The Peak Tram, Ocean Park Hong Kong, Hong Kong Palace Museum, Victoria Peak, Ngong Ping 360, Victoria Harbour, and others. This is relevant to the request for nearby attractions, but the image does not identify the most popular attraction or show attractions sorted by popularity. It therefore provides a list of possible nearby attractions without establishing which attraction they are near or whether that attraction is the most popular.\n\n2. **Score**: 3",
+      "Score": 3
+    }
+  ],
+  "key_points": "1. Identify the most popular attraction in Hong Kong by sorting attractions by popularity.\n2. Find the attractions nearby.",
+  "evaluation_details": {
+    "response": "Thoughts: The attractions page was visibly sorted by Popularity, with Hong Kong Disneyland first. The agent then opened its page and displayed the “Attractions near Hong Kong Disneyland” section, listing The Peak Tram, Ocean Park Hong Kong, Hong Kong Palace Museum, and Victoria Peak with distances. Both requirements are met.\nStatus: \"success\"",
+    "predicted_label": 1
+  },
+  "predicted_label": 1
+}

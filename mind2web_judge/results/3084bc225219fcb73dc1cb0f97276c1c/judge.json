@@ -1,0 +1,390 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "3084bc225219fcb73dc1cb0f97276c1c",
+  "task": "Get quotes for a package weighing 10 lbs with dimensions of 2 inches in length, width, and height, being shipped from Long Beach, 90802 to Portland, 97201.",
+  "agent_final_answer": "Retrieved UPS shipping quotes from UPS Calculate Time and Cost (starting from https://www.ups.com/, switched to UPS United States and opened Shipping → Calculate Shipping Cost at https://wwwapps.ups.com/ctc/request?loc=en_US).\n\n**Shipment Details:**\n- **Origin:** Long Beach, 90802, United States (Commercial)\n- **Destination:** Portland, 97201, United States (Commercial)\n- **Package:** 1 package, My Packaging, **10 lbs.** (Billable Weight: 10.0 lbs.), **2 x 2 x 2 in.** (UPS Simple Rate turned Off)\n- **Shipment Date:** Monday, November 30, 2026 (default)\n- **Payment / Drop-off:** Retail location / prepaid drop-off default (rates may vary at retail locations)\n\n**UPS Shipping Quotes:**\n1. **UPS Next Day Air® Early:** **$252.31 USD*** — 1 day in transit; delivered by 9:30 A.M. Tuesday, December 1, 2026 (Guaranteed)\n2. **UPS Next Day Air®:** **$213.23 USD*** — 1 day in transit; delivered by 3:00 P.M. Tuesday, December 1, 2026 (Guaranteed)\n3. **UPS Next Day Air Saver®:** **$208.92 USD*** — 1 day in transit; delivered by End of Day Tuesday, December 1, 2026 (Guaranteed)\n4. **UPS 2nd Day Air A.M.®:** **$109.67 USD*** — 2 days in transit; delivered by 3:00 P.M. Wednesday, December 2, 2026 (Guaranteed)\n5. **UPS 2nd Day Air®:** **$96.54 USD*** — 2 days in transit; delivered by End of Day Wednesday, December 2, 2026\n6. **UPS 3 Day Select®:** **$66.62 USD*** — 3 days in transit; delivered by End of Day Thursday, December 3, 2026\n7. **UPS Ground:** **$28.13 USD** — 4 days in transit; delivered by End of Day Friday, December 4, 2026\n\n*(Also listed: **UPS Express Critical** for urgent same-day delivery, which requires a separate quote based on flight availability. *Rates marked with an asterisk include a fuel surcharge.)*",
+  "reference_length": 7,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.ups.com/",
+      "action": "page -> NAVIGATE -> open https://www.ups.com/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.ups.com/gb/en/home",
+      "action": "WAIT page -> wait 3 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.ups.com/gb/en/home",
+      "action": "CLICK element[35] -> click the button 'Accept All Cookies' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.ups.com/gb/en/home",
+      "action": "CLICK element[9] -> click the button 'United Kingdom - English' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.ups.com/us/en/home",
+      "action": "page -> NAVIGATE -> open https://www.ups.com/us/en/home in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://www.ups.com/us/en/home",
+      "action": "CLICK element[13] -> click the link 'Shipping' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://www.ups.com/us/en/home",
+      "action": "CLICK element[12] -> click the button 'Shipping' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://www.ups.com/us/en/home",
+      "action": "CLICK element[17] -> click the link 'Calculate Shipping Cost' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "WAIT page -> wait 3 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "TYPE element[35] -> type 'Long Beach' into the text field 'City' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "PRESS_KEY page -> press esc | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "TYPE element[34] -> type '97201' into the text field 'ZIP Code' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "TYPE element[24] -> type '90802' into the text field 'ZIP Code' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "TYPE element[31] -> type 'Portland' into the text field 'City' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "PRESS_KEY page -> press esc | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "PRESS_KEY page -> press tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "CLICK element[26] -> click the button 'Update' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "CLICK element[28] -> click the LabelText 'Off' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "TYPE element[33] -> type '2' into the text field 'Length' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "TYPE element[35] -> type '2' into the text field 'Width' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 23,
+      "screenshot": "0023.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "TYPE element[37] -> type '2' into the text field 'Height' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 24,
+      "screenshot": "0024.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "TYPE element[40] -> type '10' into the text field 'Package Weight:' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 25,
+      "screenshot": "0025.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 26,
+      "screenshot": "0026.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 27,
+      "screenshot": "0027.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "CLICK element[26] -> click the button 'Update' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 28,
+      "screenshot": "0028.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 29,
+      "screenshot": "0029.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 30,
+      "screenshot": "0030.jpg",
+      "url": "https://wwwapps.ups.com/ctc/request?loc=en_US",
+      "action": "TASK_COMPLETE -> ANSWER: Retrieved UPS shipping quotes from UPS Calculate Time and Cost (starting from https://www.ups.com/, switched to UPS United States and opened Shipping → Calculate Shipping Cost at https://wwwapps.ups.com/ctc/request?loc=en_US).\n\n**Shipment Details:**\n- **Origin:** Long Beach, 90802, United States (Commercial)\n- **Destination:** Portland, 97201, United States (Commercial)\n- **Package:** 1 package, My Packaging, **10 lbs.** (Billable Weight: 10.0 lbs.), **2 x 2 x 2 in.** (UPS Simple Rate turned Off)\n- **Shipment Date:** Monday, November 30, 2026 (default)\n- **Payment / Drop-off:** Retail location / prepaid drop-off default (rates may vary at retail locations)\n\n**UPS Shipping Quotes:**\n1. **UPS Next Day Air® Early:** **$252.31 USD*** — 1 day in transit; delivered by 9:30 A.M. Tuesday, December 1, 2026 (Guaranteed)\n2. **UPS Next Day Air®:** **$213.23 USD*** — 1 day in transit; delivered by 3:00 P.M. Tuesday, December 1, 2026 (Guaranteed)\n3. **UPS Next Day Air Saver®:** **$208.92 USD*** — 1 day in transit; delivered by End of Day Tuesday, December 1, 2026 (Guaranteed)\n4. **UPS 2nd Day Air A.M.®:** **$109.67 USD*** — 2 days in transit; delivered by 3:00 P.M. Wednesday, December 2, 2026 (Guaranteed)\n5. **UPS 2nd Day Air®:** **$96.54 USD*** — 2 days in transit; delivered by End of Day Wednesday, December 2, 2026\n6. **UPS 3 Day Select®:** **$66.62 USD*** — 3 days in transit; delivered by End of Day Thursday, December 3, 2026\n7. **UPS Ground:** **$28.13 USD** — 4 days in transit; delivered by End of Day Friday, December 4, 2026\n\n*(Also listed: **UPS Express Critical** for urgent same-day delivery, which requires a separate quote based on flight availability. *Rates marked with an asterisk include a fuel surcharge.)*",
+      "thought": null
+    }
+  ],
+  "input_text": "User Task: Get quotes for a package weighing 10 lbs with dimensions of 2 inches in length, width, and height, being shipped from Long Beach, 90802 to Portland, 97201.\n\nKey Points: 1. Get shipping quotes for a package.\n2. Package weight: 10 lbs.\n3. Package dimensions: 2 × 2 × 2 inches.\n4. Origin: Long Beach, CA 90802.\n5. Destination: Portland, OR 97201.\n\nAction History:\n1. page -> NAVIGATE -> open https://www.ups.com/ in the current tab | SUCCESS\n2. WAIT page -> wait 3 seconds for the page | SUCCESS\n3. CLICK element[35] -> click the button 'Accept All Cookies' | SUCCESS\n4. CLICK element[9] -> click the button 'United Kingdom - English' | SUCCESS\n5. page -> NAVIGATE -> open https://www.ups.com/us/en/home in the current tab | SUCCESS\n6. CLICK element[13] -> click the link 'Shipping' | SUCCESS\n7. CLICK element[12] -> click the button 'Shipping' | SUCCESS\n8. CLICK element[17] -> click the link 'Calculate Shipping Cost' | SUCCESS\n9. WAIT page -> wait 3 seconds for the page | SUCCESS\n10. TYPE element[35] -> type 'Long Beach' into the text field 'City' | SUCCESS\n11. SCROLL page -> scroll the page down | SUCCESS\n12. PRESS_KEY page -> press esc | SUCCESS\n13. TYPE element[34] -> type '97201' into the text field 'ZIP Code' | SUCCESS\n14. TYPE element[24] -> type '90802' into the text field 'ZIP Code' | SUCCESS\n15. TYPE element[31] -> type 'Portland' into the text field 'City' | SUCCESS\n16. PRESS_KEY page -> press esc | SUCCESS\n17. PRESS_KEY page -> press tab | SUCCESS\n18. SCROLL page -> scroll the page down | SUCCESS\n19. CLICK element[26] -> click the button 'Update' | SUCCESS\n20. SCROLL page -> scroll the page down | SUCCESS\n21. CLICK element[28] -> click the LabelText 'Off' | SUCCESS\n22. TYPE element[33] -> type '2' into the text field 'Length' | SUCCESS\n23. TYPE element[35] -> type '2' into the text field 'Width' | SUCCESS\n24. TYPE element[37] -> type '2' into the text field 'Height' | SUCCESS\n25. TYPE element[40] -> type '10' into the text field 'Package Weight:' | SUCCESS\n26. SCROLL page -> scroll the page down | SUCCESS\n27. SCROLL page -> scroll the page down | SUCCESS\n28. CLICK element[26] -> click the button 'Update' | SUCCESS\n29. SCROLL page -> scroll the page down | SUCCESS\n30. SCROLL page -> scroll the page down | SUCCESS\n31. TASK_COMPLETE -> ANSWER: Retrieved UPS shipping quotes from UPS Calculate Time and Cost (starting from https://www.ups.com/, switched to UPS United States and opened Shipping → Calculate Shipping Cost at https://wwwapps.ups.com/ctc/request?loc=en_US).\n\n**Shipment Details:**\n- **Origin:** Long Beach, 90802, United States (Commercial)\n- **Destination:** Portland, 97201, United States (Commercial)\n- **Package:** 1 package, My Packaging, **10 lbs.** (Billable Weight: 10.0 lbs.), **2 x 2 x 2 in.** (UPS Simple Rate turned Off)\n- **Shipment Date:** Monday, November 30, 2026 (default)\n- **Payment / Drop-off:** Retail location / prepaid drop-off default (rates may vary at retail locations)\n\n**UPS Shipping Quotes:**\n1. **UPS Next Day Air® Early:** **$252.31 USD*** — 1 day in transit; delivered by 9:30 A.M. Tuesday, December 1, 2026 (Guaranteed)\n2. **UPS Next Day Air®:** **$213.23 USD*** — 1 day in transit; delivered by 3:00 P.M. Tuesday, December 1, 2026 (Guaranteed)\n3. **UPS Next Day Air Saver®:** **$208.92 USD*** — 1 day in transit; delivered by End of Day Tuesday, December 1, 2026 (Guaranteed)\n4. **UPS 2nd Day Air A.M.®:** **$109.67 USD*** — 2 days in transit; delivered by 3:00 P.M. Wednesday, December 2, 2026 (Guaranteed)\n5. **UPS 2nd Day Air®:** **$96.54 USD*** — 2 days in transit; delivered by End of Day Wednesday, December 2, 2026\n6. **UPS 3 Day Select®:** **$66.62 USD*** — 3 days in transit; delivered by End of Day Thursday, December 3, 2026\n7. **UPS Ground:** **$28.13 USD** — 4 days in transit; delivered by End of Day Friday, December 4, 2026\n\n*(Also listed: **UPS Express Critical** for urgent same-day delivery, which requires a separate quote based on flight availability. *Rates marked with an asterisk include a fuel surcharge.)*\n\nThe potentially important snapshots of the webpage in the agent's trajectory and their reasons:\n1. The image shows a UPS shipping page with a destination form and a service-estimate table. The destination ZIP code field contains **97201**, and the table lists UPS services such as Next Day Air Saver, 2nd Day Air, 3 Day Select, and Ground. However, the destination city field is blank, the origin and package weight/dimensions are not visible, and the estimate table contains no transit details or prices. The page therefore provides a small amount of relevant evidence—most notably the destination ZIP and the quote interface—but does not show completed quotes or enough shipment information to confirm the requested package and route.\n2. The image shows UPS’s “Calculate Time and Cost” page with the **Package** tab selected and shipping results displayed. The route is visible as **Long Beach, 90802 → Portland, 97201**, matching the task’s origin and destination. The results list UPS services, including Next Day Air Early and Next Day Air, with transit and delivery-time information.\n3. The image shows a UPS shipping-results page, scrolled partway down. Several service options are visible, including UPS Next Day Air Saver, UPS 2nd Day Air A.M., UPS 2nd Day Air, and UPS 3 Day Select. The page also lists transit times and estimated delivery dates, with “Ship Now” buttons. These options suggest that shipping services have been returned, so the image provides some relevant evidence toward getting quotes. However, no prices are visible, and the screenshot does not show the package’s weight or dimensions or the origin and destination ZIP codes. The visible form also has an unselected UPS Simple Rate size, so the screenshot alone cannot confirm that the displayed results correspond to the requested shipment or provide usable quotes.\n4. The image shows a UPS shipping page with a package-quote form on the left and shipping-service options on the right. The form is set to “My Packaging” and one package, but the length, width, height, and weight fields are blank. The origin and destination are not visible. The results area lists UPS services, transit times, delivery dates, and “Ship Now” buttons, but no shipping prices are visible. So the screenshot provides partial evidence that the page is displaying shipping options, but it does not confirm quotes for the specified package or route, nor show the quote amounts.\n5. The image shows a UPS shipping-quote results page. The package settings are visible: “My Packaging,” dimensions of 2 × 2 × 2 inches, weight of 10 lbs, and one package. The results list UPS services—including Next Day Air Saver, 2nd Day Air, and 3 Day Select—with transit times and estimated delivery dates, so it provides relevant evidence that shipping options were retrieved. However, the origin and destination ZIP codes are not visible, and no shipping prices are legible in the screenshot. It therefore does not fully confirm quotes for the specified route or show the actual costs. 2. **Score**: 3\n6. The image shows a UPS shipping page scrolled to part of a shipment-results screen. A visible result is **UPS Ground**, with **4 days in transit** and delivery by end of day **Friday, December 4, 2026**. It also shows a “Ship Now” button and shipment options such as delivery confirmation, additional handling, and payment choices. However, the screenshot does not show any quoted prices, and it does not display the package weight, dimensions, origin, or destination, so it cannot confirm that the results are for the requested shipment. It provides some relevant evidence that UPS services and delivery estimates were returned, but not the essential rate amounts or inputs needed to verify task completion.   2. **Score**: 3\n7. The image shows UPS’s “Calculate Time and Cost” results page with shipping quotes. It lists the shipment as Long Beach, 90802 to Portland, 97201, and the package details show “My Packaging” with dimensions of 2 × 2 × 2 inches. The results show a billable weight of 10.0 lbs and provide service options with prices and delivery times, including UPS Next Day Air Early for $252.31 and UPS Next Day Air for $213.23. The image therefore contains the requested shipment details and actual quotes.\n8. The image shows a UPS shipping-quote results page. The shipment details list “My Packaging,” dimensions of **2 × 2 × 2 in.**, a package weight of **10 lbs.**, and one package. Multiple UPS service quotes and prices are visible, including Next Day Air Saver at **$208.92**, 2nd Day Air A.M. at **$109.67**, 2nd Day Air at **$96.54**, and 3 Day Select at **$66.62**. Delivery times and billable weights are also shown. However, the origin and destination ZIP codes are not visible in this screenshot, so it does not independently confirm that these quotes are for Long Beach 90802 to Portland 97201. 2. **Score**: **4**\n9. The image shows a UPS shipping-results page. A visible quote lists **UPS Ground** with **4 days in transit**, a price of **28.13 USD**, and a **billable weight of 10.0 lbs**. This is direct evidence that a shipping quote was obtained and matches the requested weight. However, the screenshot does not show the entered origin or destination ZIP codes, nor the package dimensions, so it cannot confirm that the quote was calculated for the exact requested shipment.   2. **Score**: 4",
+  "system_msg": "You are an expert in evaluating the performance of a web navigation agent. The agent is designed to help a human user navigate a website to complete a task. Given the user's task, the agent's action history, key points for task completion, some potentially important web pages in the agent's trajectory and their reasons, your goal is to determine whether the agent has completed the task and achieved all requirements.\n\nYour response must strictly follow the following evaluation criteria!\n*Important Evaluation Criteria*:\n1: The filtered results must be displayed correctly. If filters were not properly applied (i.e., missing selection, missing confirmation, or no visible effect in results), the task is not considered successful.\n2: You must carefully check whether these snapshots and action history meet these key points. Ensure that specific filter conditions, such as \"best,\" \"highest,\" \"cheapest,\" \"latest,\" \"most recent,\" \"lowest,\" \"closest,\" \"highest-rated,\" \"largest,\" and \"newest\" are correctly applied using the filter function(e.g., sort function).\n3: Certain key points or requirements should be applied by the filter. Otherwise, a search with all requirements as input will be deemed a failure since it cannot guarantee that all results meet the requirements!\n4: If the task requires filtering by a specific range of money, years, or the number of beds and bathrooms, the applied filter must exactly match the given requirement. Any deviation results in failure. To ensure the task is successful, the applied filter must precisely match the specified range without being too broad or too narrow.\nExamples of Failure Cases:\n- If the requirement is less than $50, but the applied filter is less than $25, it is a failure.\n- If the requirement is $1500-$2500, but the applied filter is $2000-$2500, it is a failure.\n- If the requirement is $25-$200, but the applied filter is $0-$200, it is a failure.\n- If the required years are 2004-2012, but the filter applied is 2001-2012, it is a failure.\n- If the required years are before 2015, but the applied filter is 2000-2014, it is a failure.\n- If the task requires exactly 2 beds, but the filter applied is 2+ beds, it is a failure.\n5: Some tasks require a submission action or a display of results to be considered successful.\n6: If the retrieved information is invalid or empty(e.g., No match was found), but the agent has correctly performed the required action, it should still be considered successful.\n7: If the current page already displays all available items, then applying a filter is not necessary. As long as the agent selects items that meet the requirements (e.g., the cheapest or lowest price), the task is still considered successful.\n\n*IMPORTANT*\nFormat your response into two lines as shown below:\n\nThoughts: <your thoughts and reasoning process based on double-checking each key points and the evaluation criteria>\nStatus: \"success\" or \"failure\"\n",
+  "image_judge_record": [
+    {
+      "Response": "1. **Reasoning**: The image shows an almost entirely blank white webpage with a gray loading-style logo in the center. There is no visible text, shipping form, entered package weight or dimensions, origin or destination, quote results, or progress indicator related to the shipment. It provides no evidence that the requested quotes were obtained.\n2. **Score**: 1",
+      "Score": 1
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows an almost entirely blank white webpage with faint purple shading around the edges and a mouse cursor near the center. There is no visible shipping form, entered package weight or dimensions, origin or destination, action/progress indicator, or shipping quote. It provides no relevant evidence that the task was completed.\n2. **Score**: 1",
+      "Score": 1
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a UPS webpage on the **Tracking** page. The main panel has an empty “Tracking Number or UPS Delivery Notice” field, a **Track** button, and links for setting up alerts, changing delivery, and getting support. A separate **Shipping** tile is visible on the right, but it has not been opened. The page also shows UPS navigation, a cookie banner, and a location/language setting of “United Kingdom - English.”\n\nThe image does not show a shipping-quote form, any entered package weight or dimensions, the Long Beach origin, the Portland destination, or any quote results. The Shipping tile is a possible navigation hint, but it does not provide the information or evidence needed to complete the requested quote.\n\n2. **Score**: 2**",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the UPS website on its **Tracking** page. The main panel has an empty tracking-number field, a **Track** button, and links for delivery alerts, changing delivery, and support. A separate **Shipping** tile is visible, but the page does not show a quote form or any entered shipment details. There is no evidence of the 10 lb weight, 2 × 2 × 2 inch dimensions, origin ZIP 90802, destination ZIP 97201, or any shipping rates. The Shipping tile is a minimal pointer to a potentially relevant section, but it does not show steps or results needed to complete the task.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a shipping website page centered on a **Tracking** section, with an empty “Tracking Number or UPS Delivery Notice” field and a yellow **Track** button. Links for “Set Up Alerts,” “Change Delivery,” and “Get Support” appear below. A separate **Shipping** tile is visible on the right, along with a “How Can We Help You?” tile. No shipping quote, package weight or dimensions, origin or destination, or entered shipping details are shown. The Shipping tile is a minimal hint toward the relevant feature, but the image does not show the task’s required steps or evidence of getting a quote.\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a shipping website’s **Tracking** page, with a field for a tracking number or InfoNotice and a yellow **Track** button. Below are links for delivery alerts, changing delivery, and support; a separate **Shipping** tile appears on the right. No package weight or dimensions, origin or destination ZIP codes, quote results, or shipping-quote form are visible. The Shipping tile is at most a minimal hint for where to go next, but the image does not show essential steps or evidence that a quote was obtained.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the UPS website’s Shipping landing page. The main panel has options for “Start New Shipment,” “Order Supplies,” and “Schedule a Pickup,” with navigation for tracking and other services. “Start New Shipment” is a relevant starting point for obtaining a shipping quote, but the image does not show a quote form, any entered package weight or dimensions, the Long Beach and Portland addresses or ZIP codes, or any shipping rates. It therefore provides only a minimal hint about where the task might begin, not evidence that the requested quote was obtained.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the UPS website with the **Shipping** menu open. Under “Shipping Tools,” it lists **Calculate Shipping Cost**, which is relevant to getting a package quote. Behind the menu, part of a shipping quote form is visible, including a blank **Weight** field, a disabled-looking **Get a Quote** button, and an unchecked residential-address box. The form is mostly obscured; no requested weight, dimensions, origin, or destination are visible, and no quote results are shown. It indicates where a quote could be requested, but does not show completion of the task or its essential shipment details.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image is almost entirely blank, with a white area and faint purple shading around the edges. There is no readable text, shipping form, entered package information, quote, progress indicator, or other visible evidence related to the shipment. It does not show any of the required details: 10 lb weight, 2 × 2 × 2 inch dimensions, origin ZIP 90802, destination ZIP 97201, or shipping quotes.\n\n2. **Score**: 1",
+      "Score": 1
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the UPS “Calculate Time and Cost” page with the **Package** tab selected. It explains that shipment origin, destination, and weight can be entered to compare services. The visible “Ship From” form has “United States” selected, but the city and ZIP Code fields are blank. The results table contains service names but no populated transit times or costs. The requested origin, destination, 10 lb weight, and 2 × 2 × 2 inch dimensions are not shown, nor is there evidence that a quote was obtained. The page is relevant to the task, but it does not show the necessary shipment details or completed results.  \n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows UPS’s “Calculate Time and Cost” shipping-quote page, with the Package tab selected and a form for entering shipment details. The origin fields are blank, and the visible form does not show the destination, 10 lb weight, or 2 × 2 × 2 inch dimensions entered. The results area lists UPS services but has no populated delivery times or costs. A notice also asks the user to log in for accurate rates. The page is relevant to the task in general, but it provides no evidence that the requested shipment details were entered or that quotes were obtained.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a UPS shipping/transit-time page. A partial address-selection list is visible near the top, and the “Ship To” section has United States selected, but its City and ZIP Code fields are blank. The results table lists UPS services, including 2nd Day Air, 3 Day Select, and Ground, but shows no transit times, delivery dates, or prices. The shipping date is 11/30/2026. The image does not show the required origin or destination ZIP codes entered, package weight or dimensions, or completed shipping quotes. It provides only minimal context that the user is on a UPS shipping page.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a UPS webpage with a shipping-related form. The visible “Ship To” section has the country set to United States, but the City and ZIP Code fields are blank. Destination-type options are shown, along with a shipping date of 11/30/2026. A table lists UPS services such as 2nd Day Air, 3 Day Select, and Ground, but the transit-time and delivery details are empty. There is a partially visible city-selection list near the top. The image does not show the package’s weight or dimensions, the specified origin or destination, or any actual shipping quotes. It indicates a relevant UPS workflow, but does not provide essential task details or evidence that quotes were obtained.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a UPS shipping page with a shipment form on the left and a results table on the right. The destination ZIP code field contains **97201**, and the table lists UPS services such as Next Day Air, 2nd Day Air, 3 Day Select, and Ground. However, the service rows show no prices or completed delivery estimates. The origin ZIP field is blank in the visible area, and the screenshot does not show the package’s 10 lb weight or 2 × 2 × 2 inch dimensions. It therefore provides only a small amount of relevant information and does not establish that the requested quotes were obtained.\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a UPS shipping page with a form on the left and a service-results table on the right. The destination country is set to United States and the destination ZIP code field contains **97201**. The city field is blank, and the visible ship-from ZIP field is also blank. No package weight or dimensions are shown. The table lists UPS services such as Next Day Air Saver, 2nd Day Air, 3 Day Select, and Ground, but it contains no quote prices or completed results. The shipping date is shown as 11/30/2026. Thus, the image provides a small amount of task-relevant information—the destination ZIP—but does not show that the requested package details were entered or that quotes were obtained.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a UPS shipping page with a destination form and a service-estimate table. The destination ZIP code field contains **97201**, and the table lists UPS services such as Next Day Air Saver, 2nd Day Air, 3 Day Select, and Ground. However, the destination city field is blank, the origin and package weight/dimensions are not visible, and the estimate table contains no transit details or prices. The page therefore provides a small amount of relevant evidence—most notably the destination ZIP and the quote interface—but does not show completed quotes or enough shipment information to confirm the requested package and route.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a UPS shipping page with a destination ZIP Code field containing **97201**, along with a list of UPS services such as Next Day Air, 2nd Day Air, 3 Day Select, and Ground. The service table has no visible prices or completed transit details. The destination city field is blank, and the origin ZIP, package weight, and dimensions are not visible. Thus, it provides a small amount of relevant information—the destination ZIP and available service types—but does not show that the requested package details were entered or that shipping quotes were obtained.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a UPS shipping page with a destination ZIP Code field containing **97201** and the country set to **United States**. It also lists UPS shipping services, including Next Day Air Saver, 2nd Day Air, 3 Day Select, and Ground. However, the visible origin ZIP field is blank, the destination city is blank, and no destination type is selected. The package’s 10 lb weight and 2 × 2 × 2 inch dimensions are not visible. The service table has no populated transit estimates or quote amounts, so the image does not show completed shipping quotes. It provides a small amount of relevant information—the destination ZIP and the UPS quote page—but not the necessary inputs or results to complete the task.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a UPS webpage scrolled near the bottom of what appears to be a shipping-rate calculator. A yellow **Update** button is visible, followed by a section labeled **“Enter Detail to Show Cost”** that says, **“Please complete and Update the section above to continue.”** This indicates that the quote process has not yet advanced to showing a cost. The visible portion does not show the package weight or dimensions, the origin or destination ZIP codes, or any shipping quotes. The UPS header, links, and footer are also visible but do not provide task-specific shipping details. The page offers a small clue that a quote workflow was opened, but not evidence that the requested quote was completed.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows UPS’s “Calculate Time and Cost” page with the **Package** tab selected and shipping results displayed. The route is visible as **Long Beach, 90802 → Portland, 97201**, matching the task’s origin and destination. The results list UPS services, including Next Day Air Early and Next Day Air, with transit and delivery-time information.\n\n   However, the image does not show the entered package weight or dimensions. The “Enter Detail to Show Cost” section is visible, but no price is shown in the results; the cost column contains “Ship Now” buttons. The image therefore provides useful evidence of the route and available services, but does not confirm quotes for the specified 10 lb, 2 × 2 × 2 inch package or show actual prices.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a UPS shipping-results page, scrolled partway down. Several service options are visible, including UPS Next Day Air Saver, UPS 2nd Day Air A.M., UPS 2nd Day Air, and UPS 3 Day Select. The page also lists transit times and estimated delivery dates, with “Ship Now” buttons. These options suggest that shipping services have been returned, so the image provides some relevant evidence toward getting quotes. However, no prices are visible, and the screenshot does not show the package’s weight or dimensions or the origin and destination ZIP codes. The visible form also has an unselected UPS Simple Rate size, so the screenshot alone cannot confirm that the displayed results correspond to the requested shipment or provide usable quotes.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a UPS shipping page with a package-information form on the left and shipping-service options on the right. The form is set to “My Packaging,” but the length, width, height, and package-weight fields are blank. The origin and destination ZIP codes are not visible. The page lists services such as UPS Next Day Air Saver, UPS 2nd Day Air, and UPS 3 Day Select, along with transit times and delivery dates, but no quote prices are visible. So, although the page provides some context for getting a quote, it does not confirm the requested package details or show quotes for that shipment.\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a UPS shipping page with a package quote form and a list of UPS service options. The visible options include UPS Next Day Air Saver, UPS 2nd Day Air A.M., UPS 2nd Day Air, and UPS 3 Day Select, along with estimated transit times, delivery dates, and “Ship Now” buttons. However, the package dimensions and weight fields are blank, and the origin and destination are not visible. No prices are shown in the visible portion of the results. Thus, the page offers some general shipping-service information, but it does not establish that quotes were generated for the specified package and route.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a UPS shipping page with a package-quote form on the left and shipping-service options on the right. The form is set to “My Packaging” and one package, but the length, width, height, and weight fields are blank. The origin and destination are not visible. The results area lists UPS services, transit times, delivery dates, and “Ship Now” buttons, but no shipping prices are visible. So the screenshot provides partial evidence that the page is displaying shipping options, but it does not confirm quotes for the specified package or route, nor show the quote amounts.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a UPS shipping quote page. The visible form has “My Packaging” selected, but the length, width, height, and package-weight fields are blank. The visible number-of-packages setting is 1. The page also lists UPS services, such as Next Day Air Saver, 2nd Day Air, and 3 Day Select, with pickup and estimated delivery details. However, the screenshot does not show prices, and the origin and destination are not visible. Since the package dimensions and weight are not entered, it does not establish that these service options or delivery estimates correspond to the requested shipment.\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a UPS shipping-quote results page. The package settings are visible: “My Packaging,” dimensions of 2 × 2 × 2 inches, weight of 10 lbs, and one package. The results list UPS services—including Next Day Air Saver, 2nd Day Air, and 3 Day Select—with transit times and estimated delivery dates, so it provides relevant evidence that shipping options were retrieved. However, the origin and destination ZIP codes are not visible, and no shipping prices are legible in the screenshot. It therefore does not fully confirm quotes for the specified route or show the actual costs.\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a UPS shipping page scrolled to part of a shipment-results screen. A visible result is **UPS Ground**, with **4 days in transit** and delivery by end of day **Friday, December 4, 2026**. It also shows a “Ship Now” button and shipment options such as delivery confirmation, additional handling, and payment choices. However, the screenshot does not show any quoted prices, and it does not display the package weight, dimensions, origin, or destination, so it cannot confirm that the results are for the requested shipment. It provides some relevant evidence that UPS services and delivery estimates were returned, but not the essential rate amounts or inputs needed to verify task completion.  \n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the bottom portion of a UPS webpage. A partially visible form includes options to prepay shipping charges, enter a UPS account number, schedule a pickup, and click “Update.” The page also has links to “Zones and Rates” and “U.S. Ground Maps.” However, it does not show the package’s weight or dimensions, the origin or destination ZIP codes, any entered shipment details, or shipping quote results. It provides only general shipping context, not evidence that the requested quote has been obtained or the necessary shipment details have been entered.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows UPS’s “Calculate Time and Cost” results page with shipping quotes. It lists the shipment as Long Beach, 90802 to Portland, 97201, and the package details show “My Packaging” with dimensions of 2 × 2 × 2 inches. The results show a billable weight of 10.0 lbs and provide service options with prices and delivery times, including UPS Next Day Air Early for $252.31 and UPS Next Day Air for $213.23. The image therefore contains the requested shipment details and actual quotes.\n\n2. **Score**: 5",
+      "Score": 5
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a UPS shipping-quote results page. The shipment details list “My Packaging,” dimensions of **2 × 2 × 2 in.**, a package weight of **10 lbs.**, and one package. Multiple UPS service quotes and prices are visible, including Next Day Air Saver at **$208.92**, 2nd Day Air A.M. at **$109.67**, 2nd Day Air at **$96.54**, and 3 Day Select at **$66.62**. Delivery times and billable weights are also shown. However, the origin and destination ZIP codes are not visible in this screenshot, so it does not independently confirm that these quotes are for Long Beach 90802 to Portland 97201.\n2. **Score**: **4**",
+      "Score": 4
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a UPS shipping-results page. A visible quote lists **UPS Ground** with **4 days in transit**, a price of **28.13 USD**, and a **billable weight of 10.0 lbs**. This is direct evidence that a shipping quote was obtained and matches the requested weight. However, the screenshot does not show the entered origin or destination ZIP codes, nor the package dimensions, so it cannot confirm that the quote was calculated for the exact requested shipment.  \n2. **Score**: 4",
+      "Score": 4
+    }
+  ],
+  "key_points": "1. Get shipping quotes for a package.\n2. Package weight: 10 lbs.\n3. Package dimensions: 2 × 2 × 2 inches.\n4. Origin: Long Beach, CA 90802.\n5. Destination: Portland, OR 97201.",
+  "evaluation_details": {
+    "response": "Thoughts: The final UPS results show the requested Long Beach 90802 → Portland 97201 route, a 10 lb package with dimensions 2 × 2 × 2 in, and multiple shipping quotes with prices and delivery estimates. The shipment details were submitted and the resulting quotes are displayed.\nStatus: \"success\"",
+    "predicted_label": 1
+  },
+  "predicted_label": 1
+}

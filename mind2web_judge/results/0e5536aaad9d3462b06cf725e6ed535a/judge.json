@@ -1,0 +1,246 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "0e5536aaad9d3462b06cf725e6ed535a",
+  "task": "Show me the page with average wait times for U.S. citizens arriving at Raleigh-Durham International Airport on 2025-03-12.",
+  "agent_final_answer": "Opened https://www.cbp.gov/, navigated via Advisories and Wait Times to the CBP Airport Wait Times portal (https://awt.cbp.gov/), selected Raleigh-Durham International Airport, set both From Date and To Date to 2025-03-12, and generated the report now displayed at https://awt.cbp.gov/Report.\n\nFor Raleigh-Durham International Airport (RDU, Terminal 2) on 2025-03-12, the U.S. Citizen Average Wait Times shown on the report page are:\n- 1300 - 1400: 6 minutes\n- 1400 - 1500: 9 minutes\n- 1600 - 1700: 23 minutes\n- 1700 - 1800: 44 minutes\n- 1900 - 2000: 21 minutes\n- Current View Average: 20 minutes (Max Wait Time average: 45 minutes)",
+  "reference_length": 11,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.cbp.gov/",
+      "action": "page -> NAVIGATE -> open https://www.cbp.gov/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.cbp.gov/",
+      "action": "CLICK element[28] -> click the link 'Border Wait Times. A white clock icon, with the hour and minute hands clearly v…' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.cbp.gov/travel/advisories-wait-times",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.cbp.gov/travel/advisories-wait-times",
+      "action": "CLICK element[23] -> click the link 'Airport Wait Times *' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://awt.cbp.gov/",
+      "action": "page -> NAVIGATE -> open https://awt.cbp.gov/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://awt.cbp.gov/",
+      "action": "TYPE element[13] -> type 'Raleigh' into the text field 'Airport/Terminal' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://awt.cbp.gov/",
+      "action": "CLICK element[44] -> click the option 'Raleigh-Durham International Airport' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://awt.cbp.gov/",
+      "action": "TYPE element[18] -> type '2025' into the spinbutton 'Year' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://awt.cbp.gov/",
+      "action": "TYPE element[19] -> type '03' into the spinbutton 'Month' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://awt.cbp.gov/",
+      "action": "TYPE element[20] -> type '12' into the spinbutton 'Day' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://awt.cbp.gov/",
+      "action": "TYPE element[24] -> type '2025' into the spinbutton 'Year' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://awt.cbp.gov/",
+      "action": "TYPE element[25] -> type '03' into the spinbutton 'Month' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://awt.cbp.gov/",
+      "action": "TYPE element[26] -> type '12' into the spinbutton 'Day' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://awt.cbp.gov/",
+      "action": "CLICK element[29] -> click the button 'Create Report' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://awt.cbp.gov/Report",
+      "action": "WAIT page -> wait 3 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://awt.cbp.gov/Report",
+      "action": "CLICK element[14] -> click the button 'Data Visualization' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://awt.cbp.gov/Report",
+      "action": "CLICK element[25] -> click the text 'All Passengers' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://awt.cbp.gov/Report",
+      "action": "PRESS_KEY page -> press esc | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://awt.cbp.gov/Report",
+      "action": "TASK_COMPLETE -> ANSWER: Opened https://www.cbp.gov/, navigated via Advisories and Wait Times to the CBP Airport Wait Times portal (https://awt.cbp.gov/), selected Raleigh-Durham International Airport, set both From Date and To Date to 2025-03-12, and generated the report now displayed at https://awt.cbp.gov/Report.\n\nFor Raleigh-Durham International Airport (RDU, Terminal 2) on 2025-03-12, the U.S. Citizen Average Wait Times shown on the report page are:\n- 1300 - 1400: 6 minutes\n- 1400 - 1500: 9 minutes\n- 1600 - 1700: 23 minutes\n- 1700 - 1800: 44 minutes\n- 1900 - 2000: 21 minutes\n- Current View Average: 20 minutes (Max Wait Time average: 45 minutes)",
+      "thought": null
+    }
+  ],
+  "input_text": "User Task: Show me the page with average wait times for U.S. citizens arriving at Raleigh-Durham International Airport on 2025-03-12.\n\nKey Points: \n1. Show the page with average wait times.\n2. Specify U.S. citizens.\n3. Specify arrivals at Raleigh-Durham International Airport.\n4. Specify the date 2025-03-12.\n\nAction History:\n1. page -> NAVIGATE -> open https://www.cbp.gov/ in the current tab | SUCCESS\n2. CLICK element[28] -> click the link 'Border Wait Times. A white clock icon, with the hour and minute hands clearly v…' | SUCCESS\n3. SCROLL page -> scroll the page down | SUCCESS\n4. CLICK element[23] -> click the link 'Airport Wait Times *' | SUCCESS\n5. page -> NAVIGATE -> open https://awt.cbp.gov/ in the current tab | SUCCESS\n6. TYPE element[13] -> type 'Raleigh' into the text field 'Airport/Terminal' | SUCCESS\n7. CLICK element[44] -> click the option 'Raleigh-Durham International Airport' | SUCCESS\n8. TYPE element[18] -> type '2025' into the spinbutton 'Year' | SUCCESS\n9. TYPE element[19] -> type '03' into the spinbutton 'Month' | SUCCESS\n10. TYPE element[20] -> type '12' into the spinbutton 'Day' | SUCCESS\n11. TYPE element[24] -> type '2025' into the spinbutton 'Year' | SUCCESS\n12. TYPE element[25] -> type '03' into the spinbutton 'Month' | SUCCESS\n13. TYPE element[26] -> type '12' into the spinbutton 'Day' | SUCCESS\n14. CLICK element[29] -> click the button 'Create Report' | SUCCESS\n15. WAIT page -> wait 3 seconds for the page | SUCCESS\n16. CLICK element[14] -> click the button 'Data Visualization' | SUCCESS\n17. CLICK element[25] -> click the text 'All Passengers' | SUCCESS\n18. PRESS_KEY page -> press esc | SUCCESS\n19. TASK_COMPLETE -> ANSWER: Opened https://www.cbp.gov/, navigated via Advisories and Wait Times to the CBP Airport Wait Times portal (https://awt.cbp.gov/), selected Raleigh-Durham International Airport, set both From Date and To Date to 2025-03-12, and generated the report now displayed at https://awt.cbp.gov/Report.\n\nFor Raleigh-Durham International Airport (RDU, Terminal 2) on 2025-03-12, the U.S. Citizen Average Wait Times shown on the report page are:\n- 1300 - 1400: 6 minutes\n- 1400 - 1500: 9 minutes\n- 1600 - 1700: 23 minutes\n- 1700 - 1800: 44 minutes\n- 1900 - 2000: 21 minutes\n- Current View Average: 20 minutes (Max Wait Time average: 45 minutes)\n\nThe potentially important snapshots of the webpage in the agent's trajectory and their reasons:\n1. The image shows a CBP “Wait Times” page. It includes an **“Airport Wait Times”** button, described as providing estimated wait times for incoming travelers at major U.S. airports, as well as a separate “Border Wait Times” button. This is a relevant entry point for finding airport wait-time information, but the screenshot does not show the actual wait-time results. It contains no mention of U.S. citizens, Raleigh-Durham International Airport, or the date 2025-03-12, so it does not verify the requested page or details.\n2. The image shows the U.S. Customs and Border Protection Airport Wait Times (AWT) page and its report-creation form. “Raleigh” has been entered in the airport field, and the dropdown shows “Raleigh-Durham International Airport,” so it provides partial evidence for the requested airport. However, the date fields show **2026-11-22** through **2026-11-28**, not **2025-03-12**. The image does not show a U.S.-citizen selection or any generated average-wait-time results. It therefore shows a relevant setup step, but not the requested completed page.\n3. The image shows the U.S. Customs and Border Protection Airport Wait Times page, with a form for creating a report. “Raleigh” is entered in the airport field, and “Raleigh-Durham International Airport” appears as a selectable option. However, the airport is not visibly selected, the date fields show **2026-11-22** to **2026-11-28** rather than **2025-03-12**, and there is no visible option or indication for **U.S. citizens**. The “Create Report” button has not been used, and no average wait-time results are shown. The image provides a relevant hint about the report workflow and airport, but it does not show the requested page or its necessary criteria.\n4. The image shows the U.S. Customs and Border Protection Airport Wait Times page and its report form. The airport field contains “Raleigh,” with “Raleigh-Durham International Airport” shown as a selectable option, so it provides partial evidence for the requested airport. However, the date fields show **2026-11-22** through **2026-11-28**, not **2025-03-12**. The image does not show a U.S. citizens selection or any average-wait-time results; it only shows the form before a report is created. Thus, it contains some relevant setup information but does not establish the requested report or its key details.\n5. The image shows the U.S. Customs and Border Protection Airport Wait Times page and its report-generation form. “Raleigh-Durham International Airport” is selected, and both the From Date and To Date fields show **2025-03-12**. However, the “Create Report” button has not been activated, so the image does not show average wait-time results. It also does not show a selection or result specifying **U.S. citizens**. The image provides relevant setup information, but not the requested completed page.\n6. The image shows the U.S. Customs and Border Protection Airport Wait Times results page. Its heading says “Results for Raleigh-Durham International Airport from 2025-03-12 to 2025-03-12,” and the table identifies the airport as RDU. The table has a “U.S. Citizen” section with an “Average Wait Time” column and hourly arrival intervals for Terminal 2, so the requested airport, date, traveler category, and average-wait-time information are all visible. The page also explains that wait times are calculated for flights arriving at the airport or terminal shown. **Score: 5**.   2. **Score**: 5\n7. The image shows an “Average Wait Times” report for Raleigh-Durham International Airport covering 2025-03-12 to 2025-03-12. The “Average Wait by Hour Range” chart is displayed, with a legend that distinguishes All Passengers, Non-U.S. Passengers, and U.S. Passengers; the U.S. Passengers series is clearly included. The report text refers to incoming flights and arrivals at the airport/terminal. It therefore shows the requested airport, date, and wait-time information for U.S. passengers, though it labels the group “U.S. Passengers” rather than specifically “U.S. citizens.”\n8. The screenshot shows a CBP average-wait-times page. Its heading reads “Average Wait Times for Raleigh-Durham International Airport from 2025-03-12 to 2025-03-12,” so the airport and date are clearly specified. The selected chart is “Average Wait by Hour Range,” with wait times in minutes plotted across arrival-time ranges. Its legend includes a separate “U.S. Passengers” series, which is relevant to the requested U.S.-citizen wait times, though the page does not explicitly use the wording “U.S. citizens.” It also shows totals for passengers and flights, and Terminal 2. Overall, it provides strong evidence for the requested page and details, with a minor terminology difference. 2. **Score**: 4\n9. The image shows the U.S. Customs and Border Protection Airport Wait Times results page. Its heading specifies “Raleigh-Durham International Airport” and the date range 2025-03-12 to 2025-03-12. The results table includes a “U.S. Citizen” section with average and maximum wait times for hourly intervals. It also lists RDU and Terminal 2, while the application notes explain that the report covers incoming flights. These details clearly establish the airport, date, citizenship category, and average wait-time page requested.",
+  "system_msg": "You are an expert in evaluating the performance of a web navigation agent. The agent is designed to help a human user navigate a website to complete a task. Given the user's task, the agent's action history, key points for task completion, some potentially important web pages in the agent's trajectory and their reasons, your goal is to determine whether the agent has completed the task and achieved all requirements.\n\nYour response must strictly follow the following evaluation criteria!\n*Important Evaluation Criteria*:\n1: The filtered results must be displayed correctly. If filters were not properly applied (i.e., missing selection, missing confirmation, or no visible effect in results), the task is not considered successful.\n2: You must carefully check whether these snapshots and action history meet these key points. Ensure that specific filter conditions, such as \"best,\" \"highest,\" \"cheapest,\" \"latest,\" \"most recent,\" \"lowest,\" \"closest,\" \"highest-rated,\" \"largest,\" and \"newest\" are correctly applied using the filter function(e.g., sort function).\n3: Certain key points or requirements should be applied by the filter. Otherwise, a search with all requirements as input will be deemed a failure since it cannot guarantee that all results meet the requirements!\n4: If the task requires filtering by a specific range of money, years, or the number of beds and bathrooms, the applied filter must exactly match the given requirement. Any deviation results in failure. To ensure the task is successful, the applied filter must precisely match the specified range without being too broad or too narrow.\nExamples of Failure Cases:\n- If the requirement is less than $50, but the applied filter is less than $25, it is a failure.\n- If the requirement is $1500-$2500, but the applied filter is $2000-$2500, it is a failure.\n- If the requirement is $25-$200, but the applied filter is $0-$200, it is a failure.\n- If the required years are 2004-2012, but the filter applied is 2001-2012, it is a failure.\n- If the required years are before 2015, but the applied filter is 2000-2014, it is a failure.\n- If the task requires exactly 2 beds, but the filter applied is 2+ beds, it is a failure.\n5: Some tasks require a submission action or a display of results to be considered successful.\n6: If the retrieved information is invalid or empty(e.g., No match was found), but the agent has correctly performed the required action, it should still be considered successful.\n7: If the current page already displays all available items, then applying a filter is not necessary. As long as the agent selects items that meet the requirements (e.g., the cheapest or lowest price), the task is still considered successful.\n\n*IMPORTANT*\nFormat your response into two lines as shown below:\n\nThoughts: <your thoughts and reasoning process based on double-checking each key points and the evaluation criteria>\nStatus: \"success\" or \"failure\"\n",
+  "image_judge_record": [
+    {
+      "Response": "1. **Reasoning**: The image is almost entirely blank white, with a gray loading-style icon in the center and faint purple shading around the edges. No page title, wait-time data, airport name, traveler category, date, or other task-related details are visible. The icon suggests the page may still be loading, but it provides no evidence that the requested page or settings were reached.\n\n2. **Score**: 1",
+      "Score": 1
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a U.S. Customs and Border Protection homepage, featuring a “Bug Smuggling” banner and an “I Want To” section. That section includes a “View Border Wait Times” link, which is a relevant route toward the requested page. However, the screenshot does not show average wait-time results, Raleigh-Durham International Airport, U.S. citizens, or the date 2025-03-12. It therefore provides only a minimal navigation hint, not the information needed to verify or complete the task.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a U.S. Customs and Border Protection page titled “Advisories and Wait Times,” with navigation links including “For U.S. Citizens/Lawful Permanent Residents.” However, the visible content is a general advisory about submitting CBP Form 7507; it does not show average wait times, Raleigh-Durham International Airport, arrivals, or the date 2025-03-12. The page title and citizenship-related navigation provide limited context, but the requested details are not present.\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a CBP “Wait Times” page. It includes an **“Airport Wait Times”** button, described as providing estimated wait times for incoming travelers at major U.S. airports, as well as a separate “Border Wait Times” button. This is a relevant entry point for finding airport wait-time information, but the screenshot does not show the actual wait-time results. It contains no mention of U.S. citizens, Raleigh-Durham International Airport, or the date 2025-03-12, so it does not verify the requested page or details.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image is an entirely blank white page. It shows no webpage content, text, wait-time data, airport or traveler-category selection, or date. It therefore provides none of the information needed to verify the requested page or its settings.\n2. **Score**: 1",
+      "Score": 1
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the U.S. Customs and Border Protection Airport Wait Times page, with an explanation of historical wait-time data and a form containing an airport/terminal dropdown, date-range fields, and a “Create Report” button. However, the airport dropdown is blank, the dates shown are 2026-11-22 through 2026-11-28 rather than 2025-03-12, and there is no visible selection or result for U.S. citizens. It shows where a report could be requested, but not the requested average wait-time page or its criteria.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the U.S. Customs and Border Protection Airport Wait Times page and its report-creation form. The airport field contains “Raleigh,” with “Raleigh-Durham International Airport” shown as an available option. However, the displayed date range is 2026-11-22 through 2026-11-28, not 2025-03-12. No U.S.-citizen category or average-wait-time results are shown; the page is still at the report setup stage.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the U.S. Customs and Border Protection Airport Wait Times (AWT) page and its report-creation form. “Raleigh” has been entered in the airport field, and the dropdown shows “Raleigh-Durham International Airport,” so it provides partial evidence for the requested airport. However, the date fields show **2026-11-22** through **2026-11-28**, not **2025-03-12**. The image does not show a U.S.-citizen selection or any generated average-wait-time results. It therefore shows a relevant setup step, but not the requested completed page.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the U.S. Customs and Border Protection Airport Wait Times report page. The airport field contains “Raleigh,” and a dropdown option for “Raleigh-Durham International Airport” is visible. However, the option is not clearly selected, the displayed date range is 2026-11-22 to 2026-11-28 rather than 2025-03-12, and there is no visible setting for U.S. citizens. The page is still a report-creation form: no average wait-time results are displayed. It provides some relevant context, but it does not show the requested report or its essential details.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the U.S. Customs and Border Protection Airport Wait Times page and its report form. “Raleigh” has been entered in the airport field, with “Raleigh-Durham International Airport” displayed as a dropdown option. However, it is not clear that the airport option has been selected. The date fields show **2026-11-22** through **2026-11-28**, not **2025-03-12**. The image also shows no U.S.-citizen selection and no generated average-wait-time results; the “Create Report” button is still present. It provides a little relevant context, but does not show the requested information.\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the U.S. Customs and Border Protection Airport Wait Times page, with a form for creating a report. “Raleigh” is entered in the airport field, and “Raleigh-Durham International Airport” appears as a selectable option. However, the airport is not visibly selected, the date fields show **2026-11-22** to **2026-11-28** rather than **2025-03-12**, and there is no visible option or indication for **U.S. citizens**. The “Create Report” button has not been used, and no average wait-time results are shown. The image provides a relevant hint about the report workflow and airport, but it does not show the requested page or its necessary criteria.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the U.S. Customs and Border Protection Airport Wait Times page and its report form. The airport field contains “Raleigh,” with “Raleigh-Durham International Airport” shown as a selectable option, so it provides partial evidence for the requested airport. However, the date fields show **2026-11-22** through **2026-11-28**, not **2025-03-12**. The image does not show a U.S. citizens selection or any average-wait-time results; it only shows the form before a report is created. Thus, it contains some relevant setup information but does not establish the requested report or its key details.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the U.S. Customs and Border Protection Airport Wait Times page and its report form. The airport field contains “Raleigh,” with “Raleigh-Durham International Airport” visible as a dropdown option, so it provides relevant evidence about the airport selection. However, the date fields show **2026-11-22** through **2026-11-28**, not **2025-03-12**. The image also does not show a U.S.-citizen selection, and the **Create Report** button has not been used; no average-wait-time results are displayed. Thus, it shows the relevant page and a partial airport-selection step, but not the requested report or its key criteria.  \n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the U.S. Customs and Border Protection Airport Wait Times page and its report-generation form. “Raleigh-Durham International Airport” is selected, and both the From Date and To Date fields show **2025-03-12**. However, the “Create Report” button has not been activated, so the image does not show average wait-time results. It also does not show a selection or result specifying **U.S. citizens**. The image provides relevant setup information, but not the requested completed page.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the U.S. Customs and Border Protection Airport Wait Times (AWT) website, including its logo and links labeled “Airport Wait Times” and “AWT Information.” The main content area is blank except for gray placeholder bars, so no average wait times or selection details are visible. It does not show U.S. citizens, Raleigh-Durham International Airport, or the date 2025-03-12. The page is relevant in general, but it provides no evidence that the requested filters or results have been displayed.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the U.S. Customs and Border Protection Airport Wait Times results page. Its heading says “Results for Raleigh-Durham International Airport from 2025-03-12 to 2025-03-12,” and the table identifies the airport as RDU. The table has a “U.S. Citizen” section with an “Average Wait Time” column and hourly arrival intervals for Terminal 2, so the requested airport, date, traveler category, and average-wait-time information are all visible. The page also explains that wait times are calculated for flights arriving at the airport or terminal shown. **Score: 5**.  \n2. **Score**: 5",
+      "Score": 5
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows an “Average Wait Times” report for Raleigh-Durham International Airport covering 2025-03-12 to 2025-03-12. The “Average Wait by Hour Range” chart is displayed, with a legend that distinguishes All Passengers, Non-U.S. Passengers, and U.S. Passengers; the U.S. Passengers series is clearly included. The report text refers to incoming flights and arrivals at the airport/terminal. It therefore shows the requested airport, date, and wait-time information for U.S. passengers, though it labels the group “U.S. Passengers” rather than specifically “U.S. citizens.”\n\n2. **Score**: 5",
+      "Score": 5
+    },
+    {
+      "Response": "1. **Reasoning**: The screenshot shows a CBP average-wait-times page. Its heading reads “Average Wait Times for Raleigh-Durham International Airport from 2025-03-12 to 2025-03-12,” so the airport and date are clearly specified. The selected chart is “Average Wait by Hour Range,” with wait times in minutes plotted across arrival-time ranges. Its legend includes a separate “U.S. Passengers” series, which is relevant to the requested U.S.-citizen wait times, though the page does not explicitly use the wording “U.S. citizens.” It also shows totals for passengers and flights, and Terminal 2. Overall, it provides strong evidence for the requested page and details, with a minor terminology difference.\n2. **Score**: 4",
+      "Score": 4
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the U.S. Customs and Border Protection Airport Wait Times results page. Its heading specifies “Raleigh-Durham International Airport” and the date range 2025-03-12 to 2025-03-12. The results table includes a “U.S. Citizen” section with average and maximum wait times for hourly intervals. It also lists RDU and Terminal 2, while the application notes explain that the report covers incoming flights. These details clearly establish the airport, date, citizenship category, and average wait-time page requested.\n\n2. **Score**: 5",
+      "Score": 5
+    }
+  ],
+  "key_points": "\n1. Show the page with average wait times.\n2. Specify U.S. citizens.\n3. Specify arrivals at Raleigh-Durham International Airport.\n4. Specify the date 2025-03-12.",
+  "evaluation_details": {
+    "response": "Thoughts: The final results page is displayed with average wait times for Raleigh-Durham International Airport on 2025-03-12. Its table explicitly includes a “U.S. Citizen” average-wait-time column, and the notes confirm the intervals cover arriving flights. All requested details are visible.\nStatus: \"success\"",
+    "predicted_label": 1
+  },
+  "predicted_label": 1
+}

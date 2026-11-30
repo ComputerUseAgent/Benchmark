@@ -1,0 +1,60 @@
+{
+  "label": "Browser Use judge prompt",
+  "date": "2026-11-30",
+  "benchmark": "Online-Mind2Web (300 tasks)",
+  "agent": "AutoCua with Gemini 4 Neon (run on 30 November 2026)",
+  "judge_model": "claude-fable-5-2 (297 tasks) and claude-opus-5-5 (3 tasks)",
+  "judge_models": {
+    "claude-fable-5-2": 297,
+    "claude-opus-5-5": 3
+  },
+  "tasks_judged_by_other_models": {
+    "claude-opus-5-5": [
+      "a48e2f1ee8d87eaeea56fe5e730427e6",
+      "d1970c16271496cbbe166ecbecc0a1d8",
+      "eb2db4b769c145dbe6ba4f74f3e0de98"
+    ]
+  },
+  "prompt_source_url": "https://github.com/browser-use/online-mind2web",
+  "prompt_source_note": "Judge prompt used word for word from the README of browser-use/online-mind2web (MIT License, Copyright (c) 2026 Browser Use).",
+  "method": "One Claude judge per task, each in its own context. The judge read the task's result.json (task and AutoCua's final answer) and action_trace.json (each step's url, action, status and the agent's thought), applied the Browser Use judge prompt word for word, and saved judge.score (0 or 100) and judge.reasoning into that result.json. The judges did not see screenshots, WebJudge verdicts or the web, and no script or other model scored anything.",
+  "total": 300,
+  "passed": 296,
+  "failed": 4,
+  "pass_rate_percent": 98.7,
+  "by_level": {
+    "easy": {
+      "total": 80,
+      "passed": 80,
+      "failed": 0,
+      "pass_rate_percent": 100.0
+    },
+    "medium": {
+      "total": 141,
+      "passed": 139,
+      "failed": 2,
+      "pass_rate_percent": 98.6
+    },
+    "hard": {
+      "total": 79,
+      "passed": 77,
+      "failed": 2,
+      "pass_rate_percent": 97.5
+    }
+  },
+  "failed_task_ids": [
+    "0e42c3a73f2aece1f854e0ba55b7c8b0",
+    "33bd2cdcea4fcc42a09a8a1e4e5841c6_110325",
+    "85b284c18d7e78c9b5a9e074e7aa3b98_051526",
+    "eb323dc584156d0eb3a2b90bb8c4b791_110325"
+  ],
+  "official_result": {
+    "judge": "WebJudge with GPT-6 Luna (the judge Online-Mind2Web recommends)",
+    "passed": 264,
+    "total": 300,
+    "pass_rate_percent": 88.0,
+    "note": "This is the official number for this run. The Browser Use judge prompt result above does not replace it.",
+    "folder": "../mind2web_judge"
+  },
+  "judge_model_note": "claude-fable-5-2 reached its usage limit near the end of the run; the last 3 tasks were judged with claude-opus-5-5, using the same prompt, the same files and the same save step."
+}

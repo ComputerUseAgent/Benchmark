@@ -1,0 +1,72 @@
+{
+  "label": "WebJudge with GPT-6 Luna (official)",
+  "date": "2026-11-30",
+  "benchmark": "Online-Mind2Web (300 tasks)",
+  "agent": "AutoCua browser agent with Gemini 4 Neon (gemini-4-neon)",
+  "judge": "WebJudge, official code from https://github.com/OSU-NLP-Group/Online-Mind2Web (src/methods/webjudge_online_mind2web.py)",
+  "judge_model": "gpt-6-luna",
+  "score_threshold": 3,
+  "code_change": "The API call uses max_completion_tokens instead of max_tokens and temperature, which GPT-6 Luna (a reasoning model) does not accept.",
+  "total": 300,
+  "passed": 264,
+  "failed": 36,
+  "pass_rate_percent": 88.0,
+  "by_level": {
+    "easy": {
+      "total": 80,
+      "passed": 74,
+      "failed": 6,
+      "pass_rate_percent": 92.5
+    },
+    "medium": {
+      "total": 141,
+      "passed": 125,
+      "failed": 16,
+      "pass_rate_percent": 88.7
+    },
+    "hard": {
+      "total": 79,
+      "passed": 65,
+      "failed": 14,
+      "pass_rate_percent": 82.3
+    }
+  },
+  "failed_task_ids": [
+    "01abae9608f2d8752a83e08f136f720c",
+    "07bdc595306729a028ba06cc7451a80a",
+    "0b2623e9fa5cea997f76490bcbc5220f_070826",
+    "0b838cd54f826c59c71f600c56b89a11_070826",
+    "0e42c3a73f2aece1f854e0ba55b7c8b0",
+    "1bc154377120ec15b18dbabdba49c741_051526",
+    "239a29bde438fe44fe17fe1390ef1634",
+    "28e7574e7bd6d14f36d2988a5ef2bd23",
+    "301f267f421b93045874726183e8f722",
+    "33bd2cdcea4fcc42a09a8a1e4e5841c6_110325",
+    "3ef64f34eae59c9fac7ee9a4f18b4a0c",
+    "47186fac8e7c7277af01144644eb4e0b_070826",
+    "47b93b9e649eadeb8d96a6e3df715c2d",
+    "47e314cc452c540524ffb7cf520285a3",
+    "502e864440283214e0180645015f568b_110325",
+    "50d91eabde542906937ab4c5b6f8f23a_121425",
+    "6174e5ddd40cfbdc33ee1502f40bac39",
+    "64345c365f544375357c7b67917f08a0_070826",
+    "662ae0f2d3ac851dbcdd245f908277e3",
+    "6b2cfae0ef25c73d1224b6ab74cb8b63",
+    "7c09c2c7c87cf6bb1138701eb54284ea",
+    "7fff82864f21ddeccf4104a220892824",
+    "84f806c7fc15576673915f195efa72df",
+    "85b284c18d7e78c9b5a9e074e7aa3b98_051526",
+    "8ae510355d978424f490798f900bfa2c_051526",
+    "92160852a6bbbc165cee4e14ab0b1d59",
+    "99daaed9a83c266341d28aa40067d376",
+    "9af05e392cf3f5a8ff17aa764ba5bda6",
+    "9d090a15c214eb070d9caa8a034d03c1_070826",
+    "a13e4231a3d6a7000c622c56448d97ba",
+    "a48e2f1ee8d87eaeea56fe5e730427e6",
+    "a7a73c8fa75441fc76df9746c327bdd6",
+    "cf757a775fa1224acfc7998489e199a8",
+    "d1970c16271496cbbe166ecbecc0a1d8",
+    "db1ffb5e60578597d1c3aa3c389ac7b1",
+    "f2be37a9a60fbc25b6b11cf622d17352_110325"
+  ]
+}

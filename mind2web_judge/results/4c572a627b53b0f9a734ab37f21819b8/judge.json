@@ -1,0 +1,186 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "4c572a627b53b0f9a734ab37f21819b8",
+  "task": "Browse apartments with at least 2 bedrooms and 2 bathrooms and a max price of $4000 per month.",
+  "agent_final_answer": "Opened https://craigslist.org/ (central NJ), navigated to Housing → apts / housing, and applied all requested filters:\n- Housing type: apartment (`housing_type=1`)\n- Bedrooms: min 2 (`2+ beds`, `min_bedrooms=2`)\n- Bathrooms: min 2 (`2+ baths`, `min_bathrooms=2`)\n- Max price: $4,000 (`max $4000`, `max_price=4000`)\n- Rent period: monthly (`monthly`, `rent_period=3`)\n\nThe filtered browse page now displays 44 matching apartments (average $2,837/month) at:\nhttps://www.craigslist.org/search/area/cnj?cat=apa&housing_type=1&max_price=4000&min_bathrooms=2&min_bedrooms=2&rent_period=3#search=2~gallery~0\n\nTop visible listings include:\n- $2,600 — # LUXURY 1 & 2-BEDROOM APARTMENTS FOR RENT | QUINCY HEIGHTS – HOPELAW (2br, 1354ft², Woodbridge Township)\n- $2,450 — 2 bedroom , 2 bathroom condo for rent across from Marketfair mall (2br, 1183ft², Princeton)\n- $3,207 — 2 BED, 2 BATH (2br, 1083ft², Somerville)\n- $3,100 — Westfield listing\n- $1 — Updated 3-Bedroom Apartment: Skylit Attic Suite, NYC Transit Nearby (Carteret)\n- $3,855 — 127 Somerset Street, New Brunswick, NJ 08901",
+  "reference_length": 5,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://craigslist.org/",
+      "action": "page -> NAVIGATE -> open https://craigslist.org/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.craigslist.org/area/cnj",
+      "action": "CLICK element[135] -> click the link 'apts / housing' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.craigslist.org/search/area/cnj?cat=apa#search=2~gallery~0",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.craigslist.org/search/area/cnj?cat=apa#search=2~gallery~0",
+      "action": "CLICK element[53] -> click the button 'rent period' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.craigslist.org/search/area/cnj?cat=apa#search=2~gallery~0",
+      "action": "TYPE element[28] -> type '4000' into the text field 'max' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://www.craigslist.org/search/area/cnj?cat=apa#search=2~gallery~0",
+      "action": "TYPE element[29] -> type '2' into the text field 'whole number, no letters or symbols' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://www.craigslist.org/search/area/cnj?cat=apa#search=2~gallery~0",
+      "action": "TYPE element[31] -> type '2' into the text field 'whole number, no letters or symbols' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://www.craigslist.org/search/area/cnj?cat=apa#search=2~gallery~0",
+      "action": "SCROLL element[49] -> scroll the LabelText '1 no application fee' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://www.craigslist.org/search/area/cnj?cat=apa#search=2~gallery~0",
+      "action": "CLICK element[39] -> click the checkbox 'monthly' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://www.craigslist.org/search/area/cnj?cat=apa#search=2~gallery~0",
+      "action": "CLICK element[42] -> click the button 'housing type' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://www.craigslist.org/search/area/cnj?cat=apa#search=2~gallery~0",
+      "action": "CLICK element[43] -> click the checkbox 'apartment' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://www.craigslist.org/search/area/cnj?cat=apa#search=2~gallery~0",
+      "action": "SCROLL element[70] -> scroll the button 'laundry' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://www.craigslist.org/search/area/cnj?cat=apa#search=2~gallery~0",
+      "action": "CLICK element[86] -> click the button 'apply' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://www.craigslist.org/search/area/cnj?cat=apa&housing_type=1&max_price=4000&min_bathrooms=2&min_bedrooms=2&rent_period=3#search=2~gallery~0",
+      "action": "TASK_COMPLETE -> ANSWER: Opened https://craigslist.org/ (central NJ), navigated to Housing → apts / housing, and applied all requested filters:\n- Housing type: apartment (`housing_type=1`)\n- Bedrooms: min 2 (`2+ beds`, `min_bedrooms=2`)\n- Bathrooms: min 2 (`2+ baths`, `min_bathrooms=2`)\n- Max price: $4,000 (`max $4000`, `max_price=4000`)\n- Rent period: monthly (`monthly`, `rent_period=3`)\n\nThe filtered browse page now displays 44 matching apartments (average $2,837/month) at:\nhttps://www.craigslist.org/search/area/cnj?cat=apa&housing_type=1&max_price=4000&min_bathrooms=2&min_bedrooms=2&rent_period=3#search=2~gallery~0\n\nTop visible listings include:\n- $2,600 — # LUXURY 1 & 2-BEDROOM APARTMENTS FOR RENT | QUINCY HEIGHTS – HOPELAW (2br, 1354ft², Woodbridge Township)\n- $2,450 — 2 bedroom , 2 bathroom condo for rent across from Marketfair mall (2br, 1183ft², Princeton)\n- $3,207 — 2 BED, 2 BATH (2br, 1083ft², Somerville)\n- $3,100 — Westfield listing\n- $1 — Updated 3-Bedroom Apartment: Skylit Attic Suite, NYC Transit Nearby (Carteret)\n- $3,855 — 127 Somerset Street, New Brunswick, NJ 08901",
+      "thought": null
+    }
+  ],
+  "input_text": "User Task: Browse apartments with at least 2 bedrooms and 2 bathrooms and a max price of $4000 per month.\n\nKey Points: \n1. Browse apartments.\n2. Filter for at least 2 bedrooms.\n3. Filter for at least 2 bathrooms.\n4. Set the maximum price to $4,000 per month.\n\nAction History:\n1. page -> NAVIGATE -> open https://craigslist.org/ in the current tab | SUCCESS\n2. CLICK element[135] -> click the link 'apts / housing' | SUCCESS\n3. WAIT page -> wait 2 seconds for the page | SUCCESS\n4. CLICK element[53] -> click the button 'rent period' | SUCCESS\n5. TYPE element[28] -> type '4000' into the text field 'max' | SUCCESS\n6. TYPE element[29] -> type '2' into the text field 'whole number, no letters or symbols' | SUCCESS\n7. TYPE element[31] -> type '2' into the text field 'whole number, no letters or symbols' | SUCCESS\n8. SCROLL element[49] -> scroll the LabelText '1 no application fee' down | SUCCESS\n9. CLICK element[39] -> click the checkbox 'monthly' | SUCCESS\n10. CLICK element[42] -> click the button 'housing type' | SUCCESS\n11. CLICK element[43] -> click the checkbox 'apartment' | SUCCESS\n12. SCROLL element[70] -> scroll the button 'laundry' down | SUCCESS\n13. CLICK element[86] -> click the button 'apply' | SUCCESS\n14. TASK_COMPLETE -> ANSWER: Opened https://craigslist.org/ (central NJ), navigated to Housing → apts / housing, and applied all requested filters:\n- Housing type: apartment (`housing_type=1`)\n- Bedrooms: min 2 (`2+ beds`, `min_bedrooms=2`)\n- Bathrooms: min 2 (`2+ baths`, `min_bathrooms=2`)\n- Max price: $4,000 (`max $4000`, `max_price=4000`)\n- Rent period: monthly (`monthly`, `rent_period=3`)\n\nThe filtered browse page now displays 44 matching apartments (average $2,837/month) at:\nhttps://www.craigslist.org/search/area/cnj?cat=apa&housing_type=1&max_price=4000&min_bathrooms=2&min_bedrooms=2&rent_period=3#search=2~gallery~0\n\nTop visible listings include:\n- $2,600 — # LUXURY 1 & 2-BEDROOM APARTMENTS FOR RENT | QUINCY HEIGHTS – HOPELAW (2br, 1354ft², Woodbridge Township)\n- $2,450 — 2 bedroom , 2 bathroom condo for rent across from Marketfair mall (2br, 1183ft², Princeton)\n- $3,207 — 2 BED, 2 BATH (2br, 1083ft², Somerville)\n- $3,100 — Westfield listing\n- $1 — Updated 3-Bedroom Apartment: Skylit Attic Suite, NYC Transit Nearby (Carteret)\n- $3,855 — 127 Somerset Street, New Brunswick, NJ 08901\n\nThe potentially important snapshots of the webpage in the agent's trajectory and their reasons:\n1. The image shows a Craigslist-style results page for **apartments / housing for rent** in **central NJ**, with six listings currently displayed. Some visible listings are relevant to the requested criteria: one is labeled **2br** at **$2,600**, and another is labeled **3br** at **$3,500**. The visible prices are all below $4,000. However, the left-side **price maximum**, **bedrooms minimum**, and **bathrooms minimum** fields are blank, so the required filters have not been set. The listings also do not clearly show that any apartment has at least two bathrooms. The image therefore provides evidence of browsing apartment listings and a few potentially suitable results, but not that the full criteria have been applied or verified.\n2. The image shows a Craigslist “apartments / housing for rent” results page for central NJ, with six listings visible. The listings include prices such as $3,500, $2,600, and $2,895, and some bedroom counts, including 2br and 3br. However, the left-side filter fields for maximum price, minimum bedrooms, and minimum bathrooms are all blank. The screenshot therefore shows apartment browsing and some potentially qualifying listings, but it does not show that the requested filters were set; bathroom counts are not visible either.\n3. The screenshot shows a Craigslist housing page set to “apartments / housing for rent” in central NJ, with several listings and prices. Some visible results are under $4,000, and one listing is labeled “2-BEDROOM” at $2,600. However, the price fields are blank, and the “beds” and “baths” filter controls appear unselected. The listings do not show bathroom counts, so the image does not establish that any result has at least 2 bathrooms or that the maximum-price filter was applied. It shows apartment browsing and some potentially relevant listings, but not all required criteria. 2. **Score**: 3\n4. The screenshot shows a Craigslist apartments-for-rent results page for central NJ, with several apartment listings and their prices. Some visible prices are below $4,000, and one listing is labeled 2-bedroom. However, the minimum and maximum price fields are blank, and the “beds” and “baths” controls show no selected filters. The page demonstrates browsing apartments, but it does not show that the minimum of 2 bedrooms, minimum of 2 bathrooms, or $4,000 maximum price has been applied.   2. **Score**: 3\n5. The image shows a Craigslist housing-results page for “apartments / housing for rent” in central New Jersey, with six listings visible out of 568. Several displayed prices are below $4,000 per month, and some listings show at least two bedrooms—for example, a $3,500 listing marked “3br” and a $2,600 listing marked “2br.” However, the price range fields are blank, and the “beds” and “baths” filter controls appear unset. The screenshot therefore shows apartment browsing and some potentially relevant listings, but it does not establish that a maximum price of $4,000, a minimum of two bedrooms, or a minimum of two bathrooms has been applied. Bathroom counts are not visible in the listing snippets.\n6. The screenshot shows Craigslist housing listings for central New Jersey, with “apartments / housing for rent” selected and the “apartment” checkbox checked. Several listings are visible with prices and bedroom counts, including a 3-bedroom listing for $3,500 and a 2-bedroom listing for $2,600. The page also has controls labeled “price,” “beds,” and “baths,” but the image does not show that any of those filters have been set. Bathroom counts are not visible, and there is no evidence of a $4,000 maximum-price filter. It shows apartment browsing and some potentially relevant listings, but not that the requested criteria were applied.\n7. The image shows a Craigslist apartment/housing rental search page for central New Jersey, with apartment listings displayed in a grid. The active filters include **max $4000**, **2+ beds**, **2+ baths**, **apartment**, and **monthly**. The sidebar also shows a price maximum of **$4,000**, a bedroom minimum of **2**, and a bathroom minimum of **2**. The results count reads **1–6 of 44**, and several visible listings show prices below the maximum. These are direct, clear indicators that the requested apartment search and filters have been applied.",
+  "system_msg": "You are an expert in evaluating the performance of a web navigation agent. The agent is designed to help a human user navigate a website to complete a task. Given the user's task, the agent's action history, key points for task completion, some potentially important web pages in the agent's trajectory and their reasons, your goal is to determine whether the agent has completed the task and achieved all requirements.\n\nYour response must strictly follow the following evaluation criteria!\n*Important Evaluation Criteria*:\n1: The filtered results must be displayed correctly. If filters were not properly applied (i.e., missing selection, missing confirmation, or no visible effect in results), the task is not considered successful.\n2: You must carefully check whether these snapshots and action history meet these key points. Ensure that specific filter conditions, such as \"best,\" \"highest,\" \"cheapest,\" \"latest,\" \"most recent,\" \"lowest,\" \"closest,\" \"highest-rated,\" \"largest,\" and \"newest\" are correctly applied using the filter function(e.g., sort function).\n3: Certain key points or requirements should be applied by the filter. Otherwise, a search with all requirements as input will be deemed a failure since it cannot guarantee that all results meet the requirements!\n4: If the task requires filtering by a specific range of money, years, or the number of beds and bathrooms, the applied filter must exactly match the given requirement. Any deviation results in failure. To ensure the task is successful, the applied filter must precisely match the specified range without being too broad or too narrow.\nExamples of Failure Cases:\n- If the requirement is less than $50, but the applied filter is less than $25, it is a failure.\n- If the requirement is $1500-$2500, but the applied filter is $2000-$2500, it is a failure.\n- If the requirement is $25-$200, but the applied filter is $0-$200, it is a failure.\n- If the required years are 2004-2012, but the filter applied is 2001-2012, it is a failure.\n- If the required years are before 2015, but the applied filter is 2000-2014, it is a failure.\n- If the task requires exactly 2 beds, but the filter applied is 2+ beds, it is a failure.\n5: Some tasks require a submission action or a display of results to be considered successful.\n6: If the retrieved information is invalid or empty(e.g., No match was found), but the agent has correctly performed the required action, it should still be considered successful.\n7: If the current page already displays all available items, then applying a filter is not necessary. As long as the agent selects items that meet the requirements (e.g., the cheapest or lowest price), the task is still considered successful.\n\n*IMPORTANT*\nFormat your response into two lines as shown below:\n\nThoughts: <your thoughts and reasoning process based on double-checking each key points and the evaluation criteria>\nStatus: \"success\" or \"failure\"\n",
+  "image_judge_record": [
+    {
+      "Response": "1. **Reasoning**: The image shows an almost entirely blank white webpage with a small gray interlocking-loop loading icon in the center. There is no visible apartment search page, listing, filter control, result, or text. It provides no evidence that apartments were browsed or that the minimum bedroom/bathroom and maximum price filters were applied.\n2. **Score**: 1",
+      "Score": 1
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the Craigslist homepage for central NJ. It includes a “housing” section with an “apts / housing” link, along with other category links, a search box, event calendar, and nearby locations. The housing link is a relevant starting point for browsing apartments, but the image does not show apartment listings or any applied filters. There is no evidence of a minimum of 2 bedrooms, a minimum of 2 bathrooms, or a maximum monthly price of $4,000.  \n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows Craigslist’s “apartments / housing for rent” page for central NJ, so it provides evidence that apartment browsing has been opened. The results area is blank, and no bedroom, bathroom, or maximum-price filters are visible or applied. It therefore does not show that the requested criteria have been set or that matching apartments have been found.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Craigslist apartment-rental results page for central New Jersey, with apartment listings and filter controls for price, bedrooms, and bathrooms. It therefore provides evidence that apartment browsing has begun. However, the minimum-bedroom and minimum-bathroom fields and the maximum-price field are blank, so the requested filters are not applied. The visible listings include some prices below $4,000 and bedroom counts, but no visible bathroom counts; they do not establish that the results meet all the criteria.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The screenshot shows a Craigslist-style “apartments / housing for rent” results page for central NJ, with apartment listings, prices, photos, and some bedroom counts. The visible prices are below $4,000, and one listing shows 2 bedrooms, but the price maximum field is blank, as are the minimum bedroom and bathroom fields. There is no evidence that the results have been filtered for at least 2 bedrooms, at least 2 bathrooms, or a $4,000 maximum. It shows apartment browsing, but not completion of the required filtering steps.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Craigslist-style results page for **apartments / housing for rent** in **central NJ**, with six listings currently displayed. Some visible listings are relevant to the requested criteria: one is labeled **2br** at **$2,600**, and another is labeled **3br** at **$3,500**. The visible prices are all below $4,000. However, the left-side **price maximum**, **bedrooms minimum**, and **bathrooms minimum** fields are blank, so the required filters have not been set. The listings also do not clearly show that any apartment has at least two bathrooms. The image therefore provides evidence of browsing apartment listings and a few potentially suitable results, but not that the full criteria have been applied or verified.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Craigslist “apartments / housing for rent” results page for central NJ, with six listings visible out of 568. Some listings show prices and bedroom counts—for example, a $3,500 3-bedroom listing and a $2,600 2-bedroom listing—so it provides evidence that apartments are being browsed. However, the minimum and maximum fields under **Bedrooms** and **Bathrooms** are blank, and the maximum **Price** field is also blank. The visible results therefore do not demonstrate that the required filters (at least 2 bedrooms, at least 2 bathrooms, and no more than $4,000 per month) have been applied. Bathrooms are not shown for the visible listings either.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Craigslist “apartments / housing for rent” results page for central NJ, with six listings visible. The listings include prices such as $3,500, $2,600, and $2,895, and some bedroom counts, including 2br and 3br. However, the left-side filter fields for maximum price, minimum bedrooms, and minimum bathrooms are all blank. The screenshot therefore shows apartment browsing and some potentially qualifying listings, but it does not show that the requested filters were set; bathroom counts are not visible either.\n\n2. **Score**: 3/5",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The screenshot shows a Craigslist housing page set to “apartments / housing for rent” in central NJ, with several listings and prices. Some visible results are under $4,000, and one listing is labeled “2-BEDROOM” at $2,600. However, the price fields are blank, and the “beds” and “baths” filter controls appear unselected. The listings do not show bathroom counts, so the image does not establish that any result has at least 2 bathrooms or that the maximum-price filter was applied. It shows apartment browsing and some potentially relevant listings, but not all required criteria.\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The screenshot shows a Craigslist apartments-for-rent results page for central NJ, with several apartment listings and their prices. Some visible prices are below $4,000, and one listing is labeled 2-bedroom. However, the minimum and maximum price fields are blank, and the “beds” and “baths” controls show no selected filters. The page demonstrates browsing apartments, but it does not show that the minimum of 2 bedrooms, minimum of 2 bathrooms, or $4,000 maximum price has been applied.  \n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Craigslist housing-results page for “apartments / housing for rent” in central New Jersey, with six listings visible out of 568. Several displayed prices are below $4,000 per month, and some listings show at least two bedrooms—for example, a $3,500 listing marked “3br” and a $2,600 listing marked “2br.” However, the price range fields are blank, and the “beds” and “baths” filter controls appear unset. The screenshot therefore shows apartment browsing and some potentially relevant listings, but it does not establish that a maximum price of $4,000, a minimum of two bedrooms, or a minimum of two bathrooms has been applied. Bathroom counts are not visible in the listing snippets.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The screenshot shows a Craigslist page for “apartments / housing for rent” in central NJ, with rental listings and visible prices and bedroom counts. Some listings are under $4,000, and one is labeled 2br; others include 3br and 1br listings. However, the price, beds, and baths filter controls are visible but do not appear to be set. The housing-type “apartment” checkbox is also unchecked, and the screenshot shows 568 results rather than evidence that the requested filters have been applied. Bathroom counts are not visible. It provides partial evidence of browsing rentals, but does not establish that the results meet all the requested criteria.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The screenshot shows Craigslist housing listings for central New Jersey, with “apartments / housing for rent” selected and the “apartment” checkbox checked. Several listings are visible with prices and bedroom counts, including a 3-bedroom listing for $3,500 and a 2-bedroom listing for $2,600. The page also has controls labeled “price,” “beds,” and “baths,” but the image does not show that any of those filters have been set. Bathroom counts are not visible, and there is no evidence of a $4,000 maximum-price filter. It shows apartment browsing and some potentially relevant listings, but not that the requested criteria were applied.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Craigslist apartment/housing rental search page for central New Jersey, with apartment listings displayed in a grid. The active filters include **max $4000**, **2+ beds**, **2+ baths**, **apartment**, and **monthly**. The sidebar also shows a price maximum of **$4,000**, a bedroom minimum of **2**, and a bathroom minimum of **2**. The results count reads **1–6 of 44**, and several visible listings show prices below the maximum. These are direct, clear indicators that the requested apartment search and filters have been applied.\n\n2. **Score**: 5",
+      "Score": 5
+    }
+  ],
+  "key_points": "\n1. Browse apartments.\n2. Filter for at least 2 bedrooms.\n3. Filter for at least 2 bathrooms.\n4. Set the maximum price to $4,000 per month.",
+  "evaluation_details": {
+    "response": "Thoughts: The agent browsed Craigslist apartment listings and applied the requested filters: apartment, at least 2 bedrooms, at least 2 bathrooms, and a $4,000 maximum monthly price. The final results page visibly confirms the filter chips and values and shows 44 matching results.\nStatus: \"success\"",
+    "predicted_label": 1
+  },
+  "predicted_label": 1
+}

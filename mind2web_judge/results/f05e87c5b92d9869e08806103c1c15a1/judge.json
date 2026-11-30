@@ -1,0 +1,366 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "f05e87c5b92d9869e08806103c1c15a1",
+  "task": "Find all startup companies from the 2022 and 2023 Y Combinator batches that are based in France and currently have job openings.",
+  "agent_final_answer": "Found all **6** Y Combinator startup companies from the 2022 and 2023 batches (`Winter 2022`, `Summer 2022`, `Winter 2023`, `Summer 2023`) that are based in France and currently have job openings.\n\nStarting from `https://www.ycombinator.com/`, navigated to the YC Startup Directory (`https://www.ycombinator.com/companies`) and applied the filters **Is Hiring**, **Batch** (`Summer 2023`, `Winter 2023`, `Summer 2022`, `Winter 2022`), and **HQ Region: France** (`https://www.ycombinator.com/companies?batch=Summer%202023&batch=Winter%202023&batch=Summer%202022&batch=Winter%202022&isHiring=true&regions=France`), then individually verified each company's YC profile page to confirm its location, batch, and active open positions:\n\n1. **Osium AI** — **Summer 2023** | Paris, Île-de-France, France | **3 open jobs**\n   - Description: Speed up materials innovation with Artificial Intelligence (B2B)\n   - YC Profile: https://www.ycombinator.com/companies/osium-ai | Website: https://osium.ai/\n\n2. **Rimward** — **Summer 2023** | Paris, Île-de-France, France | **2 open jobs**\n   - Description: Solar farm security software for existing cameras (B2B, Security)\n   - YC Profile: https://www.ycombinator.com/companies/rimward | Website: https://rimward.ai/\n\n3. **Twenty** — **Summer 2023** | Paris, Île-de-France, France | **2 open jobs**\n   - Description: Open Source CRM (B2B)\n   - YC Profile: https://www.ycombinator.com/companies/twenty | Website: https://twenty.com\n\n4. **HyLight** — **Summer 2023** | Paris, Île-de-France, France | **17 open jobs**\n   - Description: Unmanned airships for inspecting our critical assets (Industrials, Climate)\n   - YC Profile: https://www.ycombinator.com/companies/hylight | Website: https://www.hylight.aero/\n\n5. **Escape** — **Winter 2023** | Paris, Île-de-France, France | **1 open job**\n   - Description: Offensive security for the teams that are 100x outnumbered (B2B, Security)\n   - YC Profile: https://www.ycombinator.com/companies/escape | Website: https://escape.tech\n\n6. **Windmill** — **Summer 2022** | Paris, Île-de-France, France | **2 open jobs**\n   - Description: Open-source platform to turn scripts into internal apps & workflows (B2B, Infrastructure)\n   - YC Profile: https://www.ycombinator.com/companies/windmill | Website: https://windmill.dev\n\n*(Note: 0 startups from the Winter 2022 batch based in France currently have job openings listed on Y Combinator.)*",
+  "reference_length": 12,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.ycombinator.com/",
+      "action": "page -> NAVIGATE -> open https://www.ycombinator.com/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.ycombinator.com/",
+      "action": "CLICK element[3] -> click the link 'Companies' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.ycombinator.com/companies",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.ycombinator.com/companies",
+      "action": "page -> REFRESH -> reload the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.ycombinator.com/companies",
+      "action": "CLICK element[19] -> click the checkbox 'Is Hiring' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://www.ycombinator.com/companies",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://www.ycombinator.com/companies?isHiring=true",
+      "action": "CLICK element[58] -> click the link 'See all options' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://www.ycombinator.com/companies?isHiring=true",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://www.ycombinator.com/companies?isHiring=true",
+      "action": "CLICK element[53] -> click the checkbox 'Summer 202388' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://www.ycombinator.com/companies?isHiring=true",
+      "action": "CLICK element[57] -> click the checkbox 'Winter 202376' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://www.ycombinator.com/companies?isHiring=true",
+      "action": "CLICK element[61] -> click the checkbox 'Summer 202256' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://www.ycombinator.com/companies?isHiring=true",
+      "action": "CLICK element[65] -> click the checkbox 'Winter 202281' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://www.ycombinator.com/companies?batch=Summer%202023&batch=Winter%202023&batch=Summer%202022&batch=Winter%202022&isHiring=true",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://www.ycombinator.com/companies?batch=Summer%202023&batch=Winter%202023&batch=Summer%202022&batch=Winter%202022&isHiring=true",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://www.ycombinator.com/companies?batch=Summer%202023&batch=Winter%202023&batch=Summer%202022&batch=Winter%202022&isHiring=true",
+      "action": "CLICK element[54] -> click the checkbox 'Europe26' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://www.ycombinator.com/companies?batch=Summer%202023&batch=Winter%202023&batch=Summer%202022&batch=Winter%202022&isHiring=true&regions=Europe",
+      "action": "CLICK element[59] -> click the checkbox 'France6' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://www.ycombinator.com/companies?batch=Summer%202023&batch=Winter%202023&batch=Summer%202022&batch=Winter%202022&isHiring=true&regions=France",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://www.ycombinator.com/companies?batch=Summer%202023&batch=Winter%202023&batch=Summer%202022&batch=Winter%202022&isHiring=true&regions=France",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://www.ycombinator.com/companies?batch=Summer%202023&batch=Winter%202023&batch=Summer%202022&batch=Winter%202022&isHiring=true&regions=France",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://www.ycombinator.com/companies?batch=Summer%202023&batch=Winter%202023&batch=Summer%202022&batch=Winter%202022&isHiring=true&regions=France",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://www.ycombinator.com/companies/osium-ai",
+      "action": "page -> NAVIGATE -> open https://www.ycombinator.com/companies/osium-ai in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://www.ycombinator.com/companies/rimward",
+      "action": "page -> NAVIGATE -> open https://www.ycombinator.com/companies/rimward in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://www.ycombinator.com/companies/twenty",
+      "action": "page -> NAVIGATE -> open https://www.ycombinator.com/companies/twenty in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 23,
+      "screenshot": "0023.jpg",
+      "url": "https://www.ycombinator.com/companies/hylight",
+      "action": "page -> NAVIGATE -> open https://www.ycombinator.com/companies/hylight in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 24,
+      "screenshot": "0024.jpg",
+      "url": "https://www.ycombinator.com/companies/escape",
+      "action": "page -> NAVIGATE -> open https://www.ycombinator.com/companies/escape in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 25,
+      "screenshot": "0025.jpg",
+      "url": "https://www.ycombinator.com/companies/windmill",
+      "action": "page -> NAVIGATE -> open https://www.ycombinator.com/companies/windmill in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 26,
+      "screenshot": "0026.jpg",
+      "url": null,
+      "action": "page -> NAVIGATE -> close tab [2] ('Windmill: Open-source platform to turn scripts into interna…') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 27,
+      "screenshot": "0027.jpg",
+      "url": "https://www.ycombinator.com/companies?batch=Summer%202023&batch=Winter%202023&batch=Summer%202022&batch=Winter%202022&isHiring=true&regions=France",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 28,
+      "screenshot": "0028.jpg",
+      "url": "https://www.ycombinator.com/companies?batch=Summer%202023&batch=Winter%202023&batch=Summer%202022&batch=Winter%202022&isHiring=true&regions=France",
+      "action": "TASK_COMPLETE -> ANSWER: Found all **6** Y Combinator startup companies from the 2022 and 2023 batches (`Winter 2022`, `Summer 2022`, `Winter 2023`, `Summer 2023`) that are based in France and currently have job openings.\n\nStarting from `https://www.ycombinator.com/`, navigated to the YC Startup Directory (`https://www.ycombinator.com/companies`) and applied the filters **Is Hiring**, **Batch** (`Summer 2023`, `Winter 2023`, `Summer 2022`, `Winter 2022`), and **HQ Region: France** (`https://www.ycombinator.com/companies?batch=Summer%202023&batch=Winter%202023&batch=Summer%202022&batch=Winter%202022&isHiring=true&regions=France`), then individually verified each company's YC profile page to confirm its location, batch, and active open positions:\n\n1. **Osium AI** — **Summer 2023** | Paris, Île-de-France, France | **3 open jobs**\n   - Description: Speed up materials innovation with Artificial Intelligence (B2B)\n   - YC Profile: https://www.ycombinator.com/companies/osium-ai | Website: https://osium.ai/\n\n2. **Rimward** — **Summer 2023** | Paris, Île-de-France, France | **2 open jobs**\n   - Description: Solar farm security software for existing cameras (B2B, Security)\n   - YC Profile: https://www.ycombinator.com/companies/rimward | Website: https://rimward.ai/\n\n3. **Twenty** — **Summer 2023** | Paris, Île-de-France, France | **2 open jobs**\n   - Description: Open Source CRM (B2B)\n   - YC Profile: https://www.ycombinator.com/companies/twenty | Website: https://twenty.com\n\n4. **HyLight** — **Summer 2023** | Paris, Île-de-France, France | **17 open jobs**\n   - Description: Unmanned airships for inspecting our critical assets (Industrials, Climate)\n   - YC Profile: https://www.ycombinator.com/companies/hylight | Website: https://www.hylight.aero/\n\n5. **Escape** — **Winter 2023** | Paris, Île-de-France, France | **1 open job**\n   - Description: Offensive security for the teams that are 100x outnumbered (B2B, Security)\n   - YC Profile: https://www.ycombinator.com/companies/escape | Website: https://escape.tech\n\n6. **Windmill** — **Summer 2022** | Paris, Île-de-France, France | **2 open jobs**\n   - Description: Open-source platform to turn scripts into internal apps & workflows (B2B, Infrastructure)\n   - YC Profile: https://www.ycombinator.com/companies/windmill | Website: https://windmill.dev\n\n*(Note: 0 startups from the Winter 2022 batch based in France currently have job openings listed on Y Combinator.)*",
+      "thought": null
+    }
+  ],
+  "input_text": "User Task: Find all startup companies from the 2022 and 2023 Y Combinator batches that are based in France and currently have job openings.\n\nKey Points: 1. Find all startup companies in the 2022 and 2023 Y Combinator batches.\n2. Include only companies based in France.\n3. Include only companies that currently have job openings.\n\nAction History:\n1. page -> NAVIGATE -> open https://www.ycombinator.com/ in the current tab | SUCCESS\n2. CLICK element[3] -> click the link 'Companies' | SUCCESS\n3. WAIT page -> wait 2 seconds for the page | SUCCESS\n4. page -> REFRESH -> reload the page | SUCCESS\n5. CLICK element[19] -> click the checkbox 'Is Hiring' | SUCCESS\n6. WAIT page -> wait 2 seconds for the page | SUCCESS\n7. CLICK element[58] -> click the link 'See all options' | SUCCESS\n8. SCROLL page -> scroll the page down | SUCCESS\n9. CLICK element[53] -> click the checkbox 'Summer 202388' | SUCCESS\n10. CLICK element[57] -> click the checkbox 'Winter 202376' | SUCCESS\n11. CLICK element[61] -> click the checkbox 'Summer 202256' | SUCCESS\n12. CLICK element[65] -> click the checkbox 'Winter 202281' | SUCCESS\n13. SCROLL page -> scroll the page down | SUCCESS\n14. SCROLL page -> scroll the page down | SUCCESS\n15. CLICK element[54] -> click the checkbox 'Europe26' | SUCCESS\n16. CLICK element[59] -> click the checkbox 'France6' | SUCCESS\n17. SCROLL page -> scroll the page up | SUCCESS\n18. SCROLL page -> scroll the page up | SUCCESS\n19. SCROLL page -> scroll the page up | SUCCESS\n20. SCROLL page -> scroll the page down | SUCCESS\n21. page -> NAVIGATE -> open https://www.ycombinator.com/companies/osium-ai in a new tab | SUCCESS\n22. page -> NAVIGATE -> open https://www.ycombinator.com/companies/rimward in the current tab | SUCCESS\n23. page -> NAVIGATE -> open https://www.ycombinator.com/companies/twenty in the current tab | SUCCESS\n24. page -> NAVIGATE -> open https://www.ycombinator.com/companies/hylight in the current tab | SUCCESS\n25. page -> NAVIGATE -> open https://www.ycombinator.com/companies/escape in the current tab | SUCCESS\n26. page -> NAVIGATE -> open https://www.ycombinator.com/companies/windmill in the current tab | SUCCESS\n27. page -> NAVIGATE -> close tab [2] ('Windmill: Open-source platform to turn scripts into interna…') | SUCCESS\n28. SCROLL page -> scroll the page up | SUCCESS\n29. TASK_COMPLETE -> ANSWER: Found all **6** Y Combinator startup companies from the 2022 and 2023 batches (`Winter 2022`, `Summer 2022`, `Winter 2023`, `Summer 2023`) that are based in France and currently have job openings.\n\nStarting from `https://www.ycombinator.com/`, navigated to the YC Startup Directory (`https://www.ycombinator.com/companies`) and applied the filters **Is Hiring**, **Batch** (`Summer 2023`, `Winter 2023`, `Summer 2022`, `Winter 2022`), and **HQ Region: France** (`https://www.ycombinator.com/companies?batch=Summer%202023&batch=Winter%202023&batch=Summer%202022&batch=Winter%202022&isHiring=true&regions=France`), then individually verified each company's YC profile page to confirm its location, batch, and active open positions:\n\n1. **Osium AI** — **Summer 2023** | Paris, Île-de-France, France | **3 open jobs**\n   - Description: Speed up materials innovation with Artificial Intelligence (B2B)\n   - YC Profile: https://www.ycombinator.com/companies/osium-ai | Website: https://osium.ai/\n\n2. **Rimward** — **Summer 2023** | Paris, Île-de-France, France | **2 open jobs**\n   - Description: Solar farm security software for existing cameras (B2B, Security)\n   - YC Profile: https://www.ycombinator.com/companies/rimward | Website: https://rimward.ai/\n\n3. **Twenty** — **Summer 2023** | Paris, Île-de-France, France | **2 open jobs**\n   - Description: Open Source CRM (B2B)\n   - YC Profile: https://www.ycombinator.com/companies/twenty | Website: https://twenty.com\n\n4. **HyLight** — **Summer 2023** | Paris, Île-de-France, France | **17 open jobs**\n   - Description: Unmanned airships for inspecting our critical assets (Industrials, Climate)\n   - YC Profile: https://www.ycombinator.com/companies/hylight | Website: https://www.hylight.aero/\n\n5. **Escape** — **Winter 2023** | Paris, Île-de-France, France | **1 open job**\n   - Description: Offensive security for the teams that are 100x outnumbered (B2B, Security)\n   - YC Profile: https://www.ycombinator.com/companies/escape | Website: https://escape.tech\n\n6. **Windmill** — **Summer 2022** | Paris, Île-de-France, France | **2 open jobs**\n   - Description: Open-source platform to turn scripts into internal apps & workflows (B2B, Infrastructure)\n   - YC Profile: https://www.ycombinator.com/companies/windmill | Website: https://windmill.dev\n\n*(Note: 0 startups from the Winter 2022 batch based in France currently have job openings listed on Y Combinator.)*\n\nThe potentially important snapshots of the webpage in the agent's trajectory and their reasons:\n1. The image shows a Y Combinator company directory with an HQ Region filter. Europe is selected, and the sidebar lists France with a count of 6, but the France checkbox is not selected. Visible company listings include their locations and YC batch labels. Windmill is listed in Paris, France, with a Summer 2022 batch label, so the screenshot provides one relevant French company and confirms its batch. However, it does not show job openings, a hiring status, or a filter for companies currently hiring. It also does not identify all French companies from the 2022 and 2023 batches.\n2. The image shows the Y Combinator website’s company filters, with the “HQ Region” section expanded to Europe and the checkbox for France selected. This is relevant evidence for narrowing the search to companies based in France. However, the image does not show filters for the 2022 and 2023 batches, any company results, or evidence that the companies have current job openings. It therefore shows one useful step but not enough to identify the requested startups.\n3. The image shows a Y Combinator company directory with the “HQ Region” filter expanded. “Europe” is expanded and “France” is checked, indicating that the directory is being filtered for companies based in France. This is relevant to one part of the task, but the image does not show a 2022 or 2023 batch filter, any company results, or evidence that the companies have current job openings. The large blank area provides no further confirmation, so the image is only a partial clue rather than sufficient evidence to identify the requested companies.\n4. The image shows the Y Combinator Startup Directory with filters for **Is Hiring**, **HQ Region: France**, and the Winter/Summer **2022 and 2023** batches applied. The page says “Showing 6 of 6 companies,” providing evidence that the filters returned six companies. The visible results are **Osium AI**, **Rimward**, and **Twenty**; each is listed in Paris, France, and marked Summer 2023. This is directly relevant evidence for the task, but the screenshot cuts off before showing the rest of the results, so it does not reveal all six company names.\n5. The image shows a Y Combinator companies page with the Summer 2023, Winter 2023, Summer 2022, and Winter 2022 batch filters selected. The visible company listings include Twenty, HyLight, Escape, and Windmill, each shown as based in Paris, France, with their YC batch labels. This is useful evidence for identifying companies matching the batch and location criteria. However, the page does not show job listings, hiring status, or any indication that these companies currently have openings, so it cannot establish which companies meet the full task criteria or ensure the list is complete.\n6. The image shows a Y Combinator company profile for **Osium AI**. It identifies the company as **Summer 2023**, lists its status as **Active**, and gives its location as **Paris, France**. A **Jobs** tab displays a count of **3**, which is evidence of job openings. These details make the page directly relevant and support Osium AI as a match for the task. However, the image shows only one company profile; it does not establish that this is a complete list of all matching companies from the 2022 and 2023 batches, and it does not show the job listings themselves.\n7. The image shows Rimward’s Y Combinator company profile. It is labeled “Summer 2023,” its location is listed as “Paris, France,” and its status is “Active.” The “Jobs” tab displays a count of **2**, which is evidence of current job openings. These details establish that Rimward appears to meet the task’s batch, location, and openings criteria. However, the screenshot shows only this one company, so it does not identify all qualifying companies from the 2022 and 2023 batches.\n8. The image shows a Y Combinator company profile for **Twenty**, described as an open-source CRM. Its profile identifies the batch as **Summer 2023** and the location as **Paris, France**. The page also shows a “Jobs at Twenty” section with two openings: **Junior Product Designer – Internship Paris** and **Product Designer**, each with an “Apply Now” button. This is useful evidence that Twenty meets the batch, location, and job-opening criteria. However, the image shows only one company; it does not establish that all matching companies from the 2022 and 2023 batches have been found, nor does it show any 2022 companies.\n9. The image shows a Y Combinator company page for **HyLight**. It identifies the company as **Summer 2023**, lists its location as **Paris, France**, and shows **“Jobs 17,”** indicating current job openings. These details directly support that HyLight meets the batch, location, and jobs criteria. However, the snapshot covers only this one company and does not show whether there are other qualifying startups, so it cannot establish the complete list requested.\n10. The image shows Y Combinator’s company page for Escape. It identifies the company as **Winter 2023**, lists its location as **Paris, France**, and shows **“Jobs 1,”** indicating a job opening. These details provide strong evidence that Escape meets the task’s criteria. However, the snapshot covers only this one company; it does not show a complete search of the 2022 and 2023 batches or establish that all qualifying companies have been found.\n11. The image shows a Y Combinator company profile for **Windmill**. It identifies the company as part of the **Summer 2022** batch, lists its location as **Paris, France**, and shows a **Jobs** tab with a count of **2**, indicating job openings. These are directly relevant pieces of evidence that Windmill meets the task’s batch, location, and openings criteria. However, the snapshot shows only one company and provides no evidence about other qualifying companies or the 2023 batches, so it cannot establish the complete list requested.\n12. The image shows a Y Combinator company-directory page with the batch filters for Summer 2023, Winter 2023, Summer 2022, and Winter 2022 selected. Visible listings include Twenty (Summer 2023), HyLight (Summer 2023), Escape (Winter 2023), and Windmill (Summer 2022), each shown as based in Paris, France. A listing above Twenty is partially cut off, so its name and location cannot be read. The page provides useful evidence for identifying some companies that match the batch and location criteria, but it does not show whether any of them currently have job openings. The “Startup Jobs” navigation link alone does not establish that. Thus, the image is relevant but insufficient to complete the task.\n13. The image shows the Y Combinator Startup Directory filtered for **Is Hiring**, **Summer 2023**, **Winter 2023**, **Summer 2022**, **Winter 2022**, and **HQ Region: France**. The page reports **“Showing 6 of 6 companies,”** so it provides strong evidence that six companies match the task’s criteria. Three results are visible: **Osium AI**, **Rimward**, and **Twenty**, each labeled Summer 2023 and located in Paris, France. However, the other three results are below the visible portion of the page, so the image does not provide the complete list of company names.",
+  "system_msg": "You are an expert in evaluating the performance of a web navigation agent. The agent is designed to help a human user navigate a website to complete a task. Given the user's task, the agent's action history, key points for task completion, some potentially important web pages in the agent's trajectory and their reasons, your goal is to determine whether the agent has completed the task and achieved all requirements.\n\nYour response must strictly follow the following evaluation criteria!\n*Important Evaluation Criteria*:\n1: The filtered results must be displayed correctly. If filters were not properly applied (i.e., missing selection, missing confirmation, or no visible effect in results), the task is not considered successful.\n2: You must carefully check whether these snapshots and action history meet these key points. Ensure that specific filter conditions, such as \"best,\" \"highest,\" \"cheapest,\" \"latest,\" \"most recent,\" \"lowest,\" \"closest,\" \"highest-rated,\" \"largest,\" and \"newest\" are correctly applied using the filter function(e.g., sort function).\n3: Certain key points or requirements should be applied by the filter. Otherwise, a search with all requirements as input will be deemed a failure since it cannot guarantee that all results meet the requirements!\n4: If the task requires filtering by a specific range of money, years, or the number of beds and bathrooms, the applied filter must exactly match the given requirement. Any deviation results in failure. To ensure the task is successful, the applied filter must precisely match the specified range without being too broad or too narrow.\nExamples of Failure Cases:\n- If the requirement is less than $50, but the applied filter is less than $25, it is a failure.\n- If the requirement is $1500-$2500, but the applied filter is $2000-$2500, it is a failure.\n- If the requirement is $25-$200, but the applied filter is $0-$200, it is a failure.\n- If the required years are 2004-2012, but the filter applied is 2001-2012, it is a failure.\n- If the required years are before 2015, but the applied filter is 2000-2014, it is a failure.\n- If the task requires exactly 2 beds, but the filter applied is 2+ beds, it is a failure.\n5: Some tasks require a submission action or a display of results to be considered successful.\n6: If the retrieved information is invalid or empty(e.g., No match was found), but the agent has correctly performed the required action, it should still be considered successful.\n7: If the current page already displays all available items, then applying a filter is not necessary. As long as the agent selects items that meet the requirements (e.g., the cheapest or lowest price), the task is still considered successful.\n\n*IMPORTANT*\nFormat your response into two lines as shown below:\n\nThoughts: <your thoughts and reasoning process based on double-checking each key points and the evaluation criteria>\nStatus: \"success\" or \"failure\"\n",
+  "image_judge_record": [
+    {
+      "Response": "1. **Reasoning**: The image is almost entirely blank, with only a gray loading-style logo in the center and faint shading around the edges. There is no visible webpage content, text, company list, batch information, location data, or job-opening indicator. It provides no evidence for identifying qualifying Y Combinator startups.\n2. **Score**: 1",
+      "Score": 1
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the Y Combinator homepage, with navigation links including “Companies” and “Startup Jobs” and the headline “YC turns builders into formidable founders.” These links suggest where someone might look for company and job information, but the screenshot does not show any company listings, 2022 or 2023 batch details, locations in France, or current job openings. It provides only minimal, indirect guidance for completing the task.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image is almost entirely a blank, off-white webpage with faint purple shading around the edges. Near the top is a small overlay reading “rendered in tab 1 with” beside a cursor-like icon. There are no visible company names, YC batch details, locations, job listings, filters, or other task-related evidence. It provides no useful information for identifying qualifying startups.\n\n2. **Score**: 1",
+      "Score": 1
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows an almost entirely blank webpage. The only visible text is a clipped title near the top reading “The YC Startup Directo…,” which suggests a Y Combinator startup directory. There are no company listings, batch years, locations, job-opening indicators, filters, or other information needed to identify qualifying companies. The title provides only minimal context and is not evidence for completing the task.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows Y Combinator’s Startup Directory, with filters for **Is Hiring**, **Batch**, and **HQ Region**, plus a company search field. These controls are relevant to the task: they could be used to select companies with openings, narrow by the 2022 and 2023 batches, and filter for France. However, **Is Hiring** is unchecked, **All batches** and **Anywhere** are selected, and the results area says “Loading companies…”. No companies, locations, batches, or job openings are displayed, so the image does not provide the requested findings or evidence that any filters have been applied.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the Y Combinator Startup Directory page. A sidebar contains filters for “Is Hiring,” “Batch,” “Industry,” “HQ Region,” and company size. “All batches,” “All industries,” and “Anywhere” are selected; “Is Hiring” is unchecked. The search field is empty, and the main results area says “Loading companies...”. No companies, batch years, France locations, or job openings are displayed. The visible filters suggest how one might begin narrowing the results, but the screenshot provides no evidence of the requested companies or completed filtering.\n\n2. **Score**: 2###",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the Y Combinator Startup Directory. The “Is Hiring” filter is selected, so it provides evidence of a hiring-related filter being applied. However, the batch filter is set to “All batches,” not 2022 or 2023, and the visible results are DoorDash, Groww, and Instacart—companies shown with locations outside France and older batch labels. No France-based company from the requested batches or its current job openings are identified. The screenshot is therefore a useful partial hint, but it does not establish the task’s key results.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the Y Combinator Startup Directory. The “Is Hiring” filter is checked, and the page displays company cards with locations and batch labels, alongside filters for batches. However, “All batches” remains selected, and the visible companies are from older batches and are based outside France. No France filter or 2022/2023 batch selection is shown, and the screenshot does not identify any matching companies or their openings. It provides a small hint about where hiring and batch information can be filtered, but not the evidence needed to complete the task.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Y Combinator companies directory with batch filters on the left, including Summer 2023, Winter 2023, Summer 2022, and Winter 2022. Those filters are relevant as a possible way to begin finding companies from the requested batches, but none is selected. The visible company listings are from older batches and show locations outside France. The page does not show job openings or any evidence that the listed companies are hiring, so it does not establish the requested results.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Y Combinator companies directory. Its sidebar includes batch filters for Summer 2022, Winter 2022, Summer 2023, and Winter 2023, but none is selected. The visible company listings are from older batches and are located in the United States or India. The screenshot provides no evidence of a company based in France or of any current job openings, so it does not establish which companies meet the task’s criteria.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Y Combinator company directory with batch filters on the left, including Summer 2022, Winter 2022, Summer 2023, and Winter 2023. However, none of those filters appears selected. The visible company entries are from older batches and are based in the United States or India; the screenshot does not show French companies or any job-opening information. The batch filters are a small clue for where one might start, but the image does not provide the information needed to identify companies matching all three criteria.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Y Combinator company directory. A left-hand sidebar lists batch filters, including Summer 2023, Winter 2023, Summer 2022, and Winter 2022, but none appears selected. The visible company listings are from older batches and show locations such as San Francisco, Bengaluru, Columbia, and Boston—not France. There are no visible job openings or hiring indicators. The batch filters are loosely relevant, but the screenshot does not identify French companies from the requested batches or establish whether any currently have openings.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Y Combinator company directory with batch filters selected for Summer 2023, Winter 2023, Summer 2022, and Winter 2022. The visible company listings include names, locations, descriptions, and batch tags, but the companies shown are based in places such as Mexico, Canada, and the United States—not France. The page does not show job openings or a jobs filter, and the visible portion is only a partial list. The selected batch filters are somewhat relevant, but the image does not provide the evidence needed to identify all France-based companies that currently have openings.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Y Combinator company directory page with filters on the left and a list of companies on the right. Several listings are labeled “Summer 2023,” and their locations are visible; the companies shown are based in U.S. cities such as San Francisco and New York. The screenshot does not show a France-based company, any 2022-batch listings, or job-opening information. The batch labels provide a small amount of related context, but the image does not establish which companies meet the task’s location and current-jobs criteria.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Y Combinator company directory with several company cards tagged “Summer 2023,” including Quill Bills, Strada, and HappyRobot. A sidebar includes an “HQ Region” filter with “Anywhere” selected and “Europe” listed but not selected; an annotation says “Failed the HQ Region section.” The visible companies are based in US cities, and the image does not show a France filter/result, any 2022 batch companies, or job-opening information. It offers a small amount of relevant context about the directory and batch tags, but does not establish which companies meet the task’s criteria.\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Y Combinator company directory with an HQ Region filter. Europe is selected, and the sidebar lists France with a count of 6, but the France checkbox is not selected. Visible company listings include their locations and YC batch labels. Windmill is listed in Paris, France, with a Summer 2022 batch label, so the screenshot provides one relevant French company and confirms its batch. However, it does not show job openings, a hiring status, or a filter for companies currently hiring. It also does not identify all French companies from the 2022 and 2023 batches.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the Y Combinator website’s company filters, with the “HQ Region” section expanded to Europe and the checkbox for France selected. This is relevant evidence for narrowing the search to companies based in France. However, the image does not show filters for the 2022 and 2023 batches, any company results, or evidence that the companies have current job openings. It therefore shows one useful step but not enough to identify the requested startups.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Y Combinator website with a left-side filter panel. Under “HQ Region,” Europe is expanded and France is checked, so it provides some relevant evidence that the France location filter has been selected. However, the company results area is blank, and the image shows no selected 2022 or 2023 batches, company names, or job-opening information. It therefore does not establish which companies meet all the task’s criteria.\n\n2. **Score**: 2",
+      "Score": 2
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Y Combinator company directory with the “HQ Region” filter expanded. “Europe” is expanded and “France” is checked, indicating that the directory is being filtered for companies based in France. This is relevant to one part of the task, but the image does not show a 2022 or 2023 batch filter, any company results, or evidence that the companies have current job openings. The large blank area provides no further confirmation, so the image is only a partial clue rather than sufficient evidence to identify the requested companies.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the Y Combinator Startup Directory with filters for **Is Hiring**, **HQ Region: France**, and the Winter/Summer **2022 and 2023** batches applied. The page says “Showing 6 of 6 companies,” providing evidence that the filters returned six companies. The visible results are **Osium AI**, **Rimward**, and **Twenty**; each is listed in Paris, France, and marked Summer 2023. This is directly relevant evidence for the task, but the screenshot cuts off before showing the rest of the results, so it does not reveal all six company names.\n\n2. **Score**: 4",
+      "Score": 4
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Y Combinator companies page with the Summer 2023, Winter 2023, Summer 2022, and Winter 2022 batch filters selected. The visible company listings include Twenty, HyLight, Escape, and Windmill, each shown as based in Paris, France, with their YC batch labels. This is useful evidence for identifying companies matching the batch and location criteria. However, the page does not show job listings, hiring status, or any indication that these companies currently have openings, so it cannot establish which companies meet the full task criteria or ensure the list is complete.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Y Combinator company profile for **Osium AI**. It identifies the company as **Summer 2023**, lists its status as **Active**, and gives its location as **Paris, France**. A **Jobs** tab displays a count of **3**, which is evidence of job openings. These details make the page directly relevant and support Osium AI as a match for the task. However, the image shows only one company profile; it does not establish that this is a complete list of all matching companies from the 2022 and 2023 batches, and it does not show the job listings themselves.\n\n2. **Score**: **4**",
+      "Score": 4
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows Rimward’s Y Combinator company profile. It is labeled “Summer 2023,” its location is listed as “Paris, France,” and its status is “Active.” The “Jobs” tab displays a count of **2**, which is evidence of current job openings. These details establish that Rimward appears to meet the task’s batch, location, and openings criteria. However, the screenshot shows only this one company, so it does not identify all qualifying companies from the 2022 and 2023 batches.\n\n2. **Score**: 4",
+      "Score": 4
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Y Combinator company profile for **Twenty**, described as an open-source CRM. Its profile identifies the batch as **Summer 2023** and the location as **Paris, France**. The page also shows a “Jobs at Twenty” section with two openings: **Junior Product Designer – Internship Paris** and **Product Designer**, each with an “Apply Now” button. This is useful evidence that Twenty meets the batch, location, and job-opening criteria. However, the image shows only one company; it does not establish that all matching companies from the 2022 and 2023 batches have been found, nor does it show any 2022 companies.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Y Combinator company page for **HyLight**. It identifies the company as **Summer 2023**, lists its location as **Paris, France**, and shows **“Jobs 17,”** indicating current job openings. These details directly support that HyLight meets the batch, location, and jobs criteria. However, the snapshot covers only this one company and does not show whether there are other qualifying startups, so it cannot establish the complete list requested.\n\n2. **Score**: 4",
+      "Score": 4
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows Y Combinator’s company page for Escape. It identifies the company as **Winter 2023**, lists its location as **Paris, France**, and shows **“Jobs 1,”** indicating a job opening. These details provide strong evidence that Escape meets the task’s criteria. However, the snapshot covers only this one company; it does not show a complete search of the 2022 and 2023 batches or establish that all qualifying companies have been found.\n\n2. **Score**: 4",
+      "Score": 4
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Y Combinator company profile for **Windmill**. It identifies the company as part of the **Summer 2022** batch, lists its location as **Paris, France**, and shows a **Jobs** tab with a count of **2**, indicating job openings. These are directly relevant pieces of evidence that Windmill meets the task’s batch, location, and openings criteria. However, the snapshot shows only one company and provides no evidence about other qualifying companies or the 2023 batches, so it cannot establish the complete list requested.\n\n2. **Score**: 4",
+      "Score": 4
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows a Y Combinator company-directory page with the batch filters for Summer 2023, Winter 2023, Summer 2022, and Winter 2022 selected. Visible listings include Twenty (Summer 2023), HyLight (Summer 2023), Escape (Winter 2023), and Windmill (Summer 2022), each shown as based in Paris, France. A listing above Twenty is partially cut off, so its name and location cannot be read. The page provides useful evidence for identifying some companies that match the batch and location criteria, but it does not show whether any of them currently have job openings. The “Startup Jobs” navigation link alone does not establish that. Thus, the image is relevant but insufficient to complete the task.\n\n2. **Score**: 3",
+      "Score": 3
+    },
+    {
+      "Response": "1. **Reasoning**: The image shows the Y Combinator Startup Directory filtered for **Is Hiring**, **Summer 2023**, **Winter 2023**, **Summer 2022**, **Winter 2022**, and **HQ Region: France**. The page reports **“Showing 6 of 6 companies,”** so it provides strong evidence that six companies match the task’s criteria. Three results are visible: **Osium AI**, **Rimward**, and **Twenty**, each labeled Summer 2023 and located in Paris, France. However, the other three results are below the visible portion of the page, so the image does not provide the complete list of company names.\n\n2. **Score**: 4",
+      "Score": 4
+    }
+  ],
+  "key_points": "1. Find all startup companies in the 2022 and 2023 Y Combinator batches.\n2. Include only companies based in France.\n3. Include only companies that currently have job openings.",
+  "evaluation_details": {
+    "response": "Thoughts: The directory filters were applied for Is Hiring, France, and the Summer/Winter 2022 and 2023 batches; the results visibly state “Showing 6 of 6 companies.” The six listed companies are Osium AI, Rimward, Twenty, HyLight, Escape, and Windmill. Their profiles confirm locations in France, matching batches, and nonzero job counts, supporting that the results meet all requested criteria and are complete for the applied filters.  \nStatus: \"success\"",
+    "predicted_label": 1
+  },
+  "predicted_label": 1
+}
