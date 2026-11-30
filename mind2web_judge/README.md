@@ -1,6 +1,6 @@
 # WebJudge with GPT-6 Luna (official)
 
-AutoCua's Online-Mind2Web run (300 tasks, 30 November 2026, Gemini 4 Neon) scored with WebJudge, the automatic judge from [Online-Mind2Web](https://github.com/OSU-NLP-Group/Online-Mind2Web), with GPT-6 Luna as the backbone. **This is the official number for this run: 264 of 300 (88.0%).**
+AutoCua's Online-Mind2Web run (300 tasks in one run, 29 to 30 November 2026, Gemini 4 Neon) scored with WebJudge, the automatic judge from [Online-Mind2Web](https://github.com/OSU-NLP-Group/Online-Mind2Web), with GPT-6 Luna as the backbone. **This is the official number for this run: 264 of 300 (88.0%).**
 
 | | Tasks | Passed | Failed | Pass rate |
 |---|---|---|---|---|

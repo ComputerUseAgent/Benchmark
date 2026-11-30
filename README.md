@@ -4,7 +4,7 @@ Benchmark results for [AutoCua](https://github.com/ComputerUseAgent/AutoCua). Ea
 
 ## Online-Mind2Web
 
-[Online-Mind2Web](https://github.com/OSU-NLP-Group/Online-Mind2Web) has 300 tasks on 136 live websites. AutoCua's browser agent ran all 300 tasks on 30 November 2026 with Gemini 4 Neon. Two judges scored the same 300 runs:
+[Online-Mind2Web](https://github.com/OSU-NLP-Group/Online-Mind2Web) has 300 tasks on 136 live websites. AutoCua's browser agent ran all 300 tasks in one run on 29 and 30 November 2026 with Gemini 4 Neon. Two judges scored the same 300 runs:
 
 | Judge | Passed | Pass rate | Easy | Medium | Hard | Per-task verdicts |
 |---|---|---|---|---|---|---|
