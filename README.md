@@ -1,41 +1,78 @@
 # Mind2Web Benchmark
 
-Benchmark results for [AutoCua](https://github.com/ComputerUseAgent/AutoCua). Each run is scored by one or more judges. Each judge has its own folder with every per-task verdict, so every number here can be checked task by task.
+Benchmark results for [AutoCua](https://github.com/ComputerUseAgent/AutoCua) on [Online-Mind2Web](https://github.com/OSU-NLP-Group/Online-Mind2Web), next to the latest published results from other agents. Every AutoCua verdict is in this repo, so each number can be checked task by task.
 
-## Online-Mind2Web
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/online_mind2web_dark.svg">
+  <img alt="Online-Mind2Web pass rates. With WebJudge AutoCua scores 88.0%. With the Browser Use judge prompt AutoCua scores 98.7%." src="assets/online_mind2web_light.svg">
+</picture>
 
-[Online-Mind2Web](https://github.com/OSU-NLP-Group/Online-Mind2Web) has 300 tasks on 136 live websites. AutoCua's browser agent ran all 300 tasks in one run on 29 and 30 November 2026 with Gemini 4 Neon. Two judges scored the same 300 runs:
+## Where each number comes from
+
+Other teams' numbers are as they published them, retrieved 1 December 2026. Verified means the [official Online-Mind2Web leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) lists the result as verified.
+
+### WebJudge, the official judge
+
+| Agent | Model | Pass rate | Status | Source |
+|---|---|---|---|---|
+| Hark Handoff | Hark Handoff | 95.3% | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
+| Anchor Browser Action Index | GPT-5.6 Luna | 93.3% | Self-reported, judge model not named | [Anchor Browser blog](https://anchorbrowser.io/blog/action-index) |
+| GPT-5.4 | GPT-5.4 | 92.8% | Self-reported by OpenAI | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
+| Enhans ACT-2 | GPT-5.4 | 92.3% | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
+| Dassi | Gemini 3.8 Flash | 91.3% (274 / 300) | Self-reported, WebJudge on Gemini 3.1 Pro, per-task data public | [omnify-labs/dassi-evals](https://github.com/omnify-labs/dassi-evals) |
+| **AutoCua** | **Gemini 4 Neon** | **88.0% (264 / 300)** | **WebJudge on GPT-6 Luna, per-task data in this repo** | [`mind2web_judge/`](mind2web_judge/) |
+| Yutori Navigator n1.5 | n1.5-latest | 87.9% | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
+| Microsoft Webwright | GPT-5.4 | 86.7% | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
+| pre.dev agent | Not stated | 78.3% (mean of two runs) | Self-reported, per-task data public | [pre.dev](https://pre.dev/browser-agents-benchmark.html) |
+| OpenAI Operator | OpenAI CUA | 58.3% | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
+| Browser Use | GPT-4o | 26.0% | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
+
+### Answer judges in the Browser Use style
+
+| Agent | Model | Pass rate | Judge | Source |
+|---|---|---|---|---|
+| Moss Inference | Claude Opus 5.5 | 99.3% (298 / 300) | Claude Opus 5.5 | [Moss blog](https://www.moss.dev/blog/browser-tasks-in-moss-inference) |
+| Aside | GPT-5.5 | 99.0% (297 / 300) | Their own GPT-5.4 grader, per-task data public | [at-inc/aside-benchmarks](https://github.com/at-inc/aside-benchmarks) |
+| **AutoCua** | **Gemini 4 Neon** | **98.7% (296 / 300)** | **Browser Use judge prompt word for word, Claude Fable 5.2** | [`browser_use_judge/`](browser_use_judge/) |
+| Browser Use Cloud (`bu-max`) | Not stated | 97.0% (291 / 300) | Browser Use judge prompt, Claude model not named | [browser-use/online-mind2web](https://github.com/browser-use/online-mind2web) |
+| Dassi | Gemini 3.8 Flash | 96.3% (289 / 300) | Their own answer judge on Gemini 3.5 Flash Lite | [omnify-labs/dassi-evals](https://github.com/omnify-labs/dassi-evals) |
+
+The two judges are not the same test, so compare numbers within one table only. Within a table the setups still differ. The leaderboard's verified results were scored by its maintainers. AutoCua used GPT-6 Luna as the WebJudge model, which [Online-Mind2Web now recommends](https://github.com/OSU-NLP-Group/Online-Mind2Web) since o4-mini was retired. Every run was made at a different time on live websites. Browser Use later reported 98% (August 2026) without task-level data, so the chart uses their public 97% run.
+
+## AutoCua's run
+
+Online-Mind2Web has 300 tasks on 136 live websites. AutoCua's browser agent ran all 300 tasks in one run on 29 and 30 November 2026 with Gemini 4 Neon. Two judges scored the same 300 runs.
 
 | Judge | Passed | Pass rate | Easy | Medium | Hard | Per-task verdicts |
 |---|---|---|---|---|---|---|
 | **WebJudge with GPT-6 Luna (official)** | 264 / 300 | **88.0%** | 92.5% | 88.7% | 82.3% | [`mind2web_judge/`](mind2web_judge/) |
 | Browser Use judge prompt | 296 / 300 | 98.7% | 100.0% | 98.6% | 97.5% | [`browser_use_judge/`](browser_use_judge/) |
 
-**88.0% is the official number for this run.** WebJudge is the automatic judge that comes with Online-Mind2Web. GPT-6 Luna is the backbone the benchmark recommends since o4-mini was retired.
+**88.0% is the official number for this run.** WebJudge is the automatic judge that comes with Online-Mind2Web. It scores each task from the agent's actions and the step screenshots. The last action is the v2 `TASK_COMPLETE` step, which carries AutoCua's final answer.
 
-**98.7% is from the Browser Use judge prompt.** This is the Claude judge prompt that Browser Use published with their 97% `bu-max` result in [browser-use/online-mind2web](https://github.com/browser-use/online-mind2web). We used it word for word, so this run can be compared with theirs under the same judge.
-
-Compare each number only with numbers from the same judge. The two judges look at different things. WebJudge scores each task from the agent's actions and the step screenshots; the last action is the v2 `TASK_COMPLETE` step, which carries AutoCua's final answer. The Browser Use judge prompt reads AutoCua's final answer and the step trace.
+**98.7% is from the Browser Use judge prompt.** This is the Claude judge prompt that Browser Use published with their 97% `bu-max` result in [browser-use/online-mind2web](https://github.com/browser-use/online-mind2web). We used it word for word, so this run can be compared with theirs under the same judge. It reads AutoCua's final answer and the step trace.
 
 ### What is in each folder
 
-- [`mind2web_judge/`](mind2web_judge/): WebJudge's full output for every task (`results/<task_id>/judge.json`), plus `scores.csv` and `summary.json`.
-- [`browser_use_judge/`](browser_use_judge/): every task in Browser Use's published format (`results/<task_id>/result.json` with the `judge` verdict), the agent's steps (`action_trace.json`), plus `scores.csv` and `summary.json`.
+- [`mind2web_judge/`](mind2web_judge/) has WebJudge's full output for every task (`results/<task_id>/judge.json`), plus `scores.csv` and `summary.json`.
+- [`browser_use_judge/`](browser_use_judge/) has every task in Browser Use's published format (`results/<task_id>/result.json` with the `judge` verdict), the agent's steps (`action_trace.json`), plus `scores.csv` and `summary.json`.
+- [`assets/`](assets/) has the chart above in light and dark versions.
 
 In the public files each step keeps its url, action and status. The agent's free-text thought for each step is left out (set to `null`).
 
 ## Licence and credits
 
 - The results in this repo are licensed under [CC BY 4.0](LICENSE).
-- The task texts come from Online-Mind2Web by the OSU NLP Group (CC BY 4.0). Online-Mind2Web is derived from Mind2Web; please cite both (below).
+- The task texts come from Online-Mind2Web by the OSU NLP Group (CC BY 4.0). Online-Mind2Web is derived from Mind2Web, so please cite both (below).
 - The Browser Use judge prompt is from [browser-use/online-mind2web](https://github.com/browser-use/online-mind2web), MIT License, Copyright (c) 2026 Browser Use.
 - The WebJudge prompts inside `judge.json` (`system_msg`) are from the Online-Mind2Web code, MIT License, Copyright (c) 2025 OSU Natural Language Processing.
+- Other agents' numbers belong to the teams that published them and are linked in the tables above.
 
-Full notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Full notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Citation
 
-If you use these results, please cite Online-Mind2Web and Mind2Web:
+If you use these results, please cite Online-Mind2Web and Mind2Web.
 
 ```bibtex
 @article{xue2025illusionprogressassessingcurrent,
