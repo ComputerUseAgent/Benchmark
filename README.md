@@ -9,35 +9,39 @@ Benchmark results for [AutoCua](https://github.com/ComputerUseAgent/AutoCua) on 
 
 ## Where each number comes from
 
-Other teams' numbers are as they published them, retrieved 1 December 2026. Verified means the [official Online-Mind2Web leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) lists the result as verified.
+Other teams' numbers are as they published them or as the [official Online-Mind2Web leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) lists them, retrieved 1 December 2026.
 
-### WebJudge, the official judge
+### WebJudge, the official method
 
-| Agent | Model | Pass rate | Status | Source |
-|---|---|---|---|---|
-| Hark Handoff | Hark Handoff | 95.3% | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
-| Anchor Browser Action Index | GPT-5.6 Luna | 93.3% | Self-reported, judge model not named | [Anchor Browser blog](https://anchorbrowser.io/blog/action-index) |
-| GPT-5.4 | GPT-5.4 | 92.8% | Self-reported by OpenAI | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
-| Enhans ACT-2 | GPT-5.4 | 92.3% | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
-| Dassi | Gemini 3.8 Flash | 91.3% (274 / 300) | Self-reported, WebJudge on Gemini 3.1 Pro, per-task data public | [omnify-labs/dassi-evals](https://github.com/omnify-labs/dassi-evals) |
-| **AutoCua** | **Gemini 4 Neon** | **88.0% (264 / 300)** | **WebJudge on GPT-6 Luna, per-task data in this repo** | [`mind2web_judge/`](mind2web_judge/) |
-| Yutori Navigator n1.5 | n1.5-latest | 87.9% | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
-| Microsoft Webwright | GPT-5.4 | 86.7% | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
-| pre.dev agent | Not stated | 78.3% (mean of two runs) | Self-reported, per-task data public | [pre.dev](https://pre.dev/browser-agents-benchmark.html) |
-| OpenAI Operator | OpenAI CUA | 58.3% | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
-| Browser Use | GPT-4o | 26.0% | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
+Every row below used WebJudge's scoring steps, but not the same AI model to do the grading. The leaderboard asks teams to use o4-mini. AutoCua used GPT-6 Luna, which [Online-Mind2Web now recommends](https://github.com/OSU-NLP-Group/Online-Mind2Web) since o4-mini was retired. A different judge model can pass or fail some tasks differently, so gaps of a few points here are not a ranking.
+
+| Agent | Model | Pass rate | Judge model | Status | Source |
+|---|---|---|---|---|---|
+| Hark Handoff | Hark Handoff | 95.3% | o4-mini, with the agent's final answer added to the judge | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
+| Anchor Browser Action Index | GPT-5.6 Luna | 93.3% | Not named | Self-reported | [Anchor Browser blog](https://anchorbrowser.io/blog/action-index) |
+| GPT-5.4 | GPT-5.4 | 92.8% | Not published | Self-reported by OpenAI | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
+| Enhans ACT-2 | GPT-5.4 | 92.3% | o4-mini | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
+| Dassi | Gemini 3.8 Flash | 91.3% (274 / 300) | Gemini 3.1 Pro | Self-reported, per-task data public | [omnify-labs/dassi-evals](https://github.com/omnify-labs/dassi-evals) |
+| **AutoCua** | **Gemini 4 Neon** | **88.0% (264 / 300)** | **GPT-6 Luna** | **Self-reported, per-task data in this repo** | [`mind2web_judge/`](mind2web_judge/) |
+| Yutori Navigator n1.5 | n1.5-latest | 87.9% | o4-mini, with the agent's final answer added to the judge | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
+| Microsoft Webwright | GPT-5.4 | 86.7% | o4-mini | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
+| pre.dev agent | Not stated | 78.3% (mean of two runs) | Not named | Self-reported, per-task data public | [pre.dev](https://pre.dev/browser-agents-benchmark.html) |
+| OpenAI Operator | OpenAI CUA | 58.3% | o4-mini | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
+| Browser Use | GPT-4o | 26.0% | o4-mini | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
 
 ### Answer judges in the Browser Use style
+
+These judges grade the final answer and check it against the steps the agent took. The judge model and the prompt differ between teams.
 
 | Agent | Model | Pass rate | Judge | Source |
 |---|---|---|---|---|
 | Moss Inference | Claude Opus 5.5 | 99.3% (298 / 300) | Claude Opus 5.5 | [Moss blog](https://www.moss.dev/blog/browser-tasks-in-moss-inference) |
-| Aside | GPT-5.5 | 99.0% (297 / 300) | Their own GPT-5.4 grader, per-task data public | [at-inc/aside-benchmarks](https://github.com/at-inc/aside-benchmarks) |
+| Aside | GPT-5.5 | 99.0% (297 / 300) | GPT-5.4, per-task data public | [at-inc/aside-benchmarks](https://github.com/at-inc/aside-benchmarks) |
 | **AutoCua** | **Gemini 4 Neon** | **98.7% (296 / 300)** | **Browser Use judge prompt word for word, Claude Fable 5.2** | [`browser_use_judge/`](browser_use_judge/) |
 | Browser Use Cloud (`bu-max`) | Not stated | 97.0% (291 / 300) | Browser Use judge prompt, Claude model not named | [browser-use/online-mind2web](https://github.com/browser-use/online-mind2web) |
 | Dassi | Gemini 3.8 Flash | 96.3% (289 / 300) | Their own answer judge on Gemini 3.5 Flash Lite | [omnify-labs/dassi-evals](https://github.com/omnify-labs/dassi-evals) |
 
-The two judges are not the same test, so compare numbers within one table only. Within a table the setups still differ. The leaderboard's verified results were scored by its maintainers. AutoCua used GPT-6 Luna as the WebJudge model, which [Online-Mind2Web now recommends](https://github.com/OSU-NLP-Group/Online-Mind2Web) since o4-mini was retired. Every run was made at a different time on live websites. Browser Use later reported 98% (August 2026) without task-level data, so the chart uses their public 97% run.
+The two kinds of judge are not the same test, so compare numbers within one table only. Verified means the leaderboard maintainers checked a team's submitted results. Self-reported means the team ran and graded the benchmark itself. Every run was made at a different time on live websites. Browser Use later reported 98% (August 2026) without task-level data, so the chart uses their public 97% run.
 
 ## AutoCua's run
 
