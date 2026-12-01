@@ -1,4 +1,4 @@
-# Benchmark
+# Mind2Web Benchmark
 
 Benchmark results for [AutoCua](https://github.com/ComputerUseAgent/AutoCua). Each run is scored by one or more judges. Each judge has its own folder with every per-task verdict, so every number here can be checked task by task.
 
