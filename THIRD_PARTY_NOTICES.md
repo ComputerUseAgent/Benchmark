@@ -6,7 +6,7 @@ The task texts in this repo come from [Online-Mind2Web](https://github.com/OSU-N
 
 ## Browser Use judge prompt
 
-The judge prompt in `browser_use_judge/README.md` is taken word for word from [browser-use/online-mind2web](https://github.com/browser-use/online-mind2web).
+The judge prompt in `mind2web_self_judged/README.md` is taken word for word from [browser-use/online-mind2web](https://github.com/browser-use/online-mind2web).
 
 ```
 MIT License
@@ -34,7 +34,7 @@ SOFTWARE.
 
 ## WebJudge prompts
 
-The WebJudge prompts recorded in `mind2web_judge/results/*/judge.json` (`system_msg`) come from the [Online-Mind2Web](https://github.com/OSU-NLP-Group/Online-Mind2Web) code.
+The WebJudge prompts recorded in `mind2web/results/*/judge.json` (`system_msg`) come from the [Online-Mind2Web](https://github.com/OSU-NLP-Group/Online-Mind2Web) code.
 
 ```
 MIT License

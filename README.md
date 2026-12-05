@@ -1,17 +1,24 @@
-# Mind2Web Benchmark
+# Benchmark
 
-Benchmark results for [AutoCua](https://github.com/ComputerUseAgent/AutoCua) on [Online-Mind2Web](https://github.com/OSU-NLP-Group/Online-Mind2Web), next to the latest published results from other agents. Every AutoCua verdict is in this repo, so each number can be checked task by task.
+Benchmark results for [AutoCua](https://github.com/ComputerUseAgent/AutoCua). Each benchmark has its own folder with every AutoCua verdict, so each number can be checked task by task.
+
+## Online-Mind2Web
+
+AutoCua on [Online-Mind2Web](https://github.com/OSU-NLP-Group/Online-Mind2Web), next to the latest published results from other agents.
+
+- [`mind2web/`](mind2web/): WebJudge with GPT-6 Luna, the official Online-Mind2Web judge. 88.0% (264 / 300).
+- [`mind2web_self_judged/`](mind2web_self_judged/): the Browser Use judge prompt, self-judged. 98.7% (296 / 300).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/online_mind2web_dark.svg">
   <img alt="Online-Mind2Web pass rates. With the official judge AutoCua scores 88.0%. With the Browser Use judge prompt AutoCua scores 98.7%." src="assets/online_mind2web_light.svg">
 </picture>
 
-## Where each number comes from
+### Where each number comes from
 
 Other teams' numbers are as they published them or as the [official Online-Mind2Web leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) lists them, retrieved 1 December 2026.
 
-### Official judge, WebJudge as Online-Mind2Web recommends it
+#### Official judge, WebJudge as Online-Mind2Web recommends it
 
 These results all used WebJudge with the judge model Online-Mind2Web prescribes. The leaderboard's entries used o4-mini. AutoCua used GPT-6 Luna, which [Online-Mind2Web recommends](https://github.com/OSU-NLP-Group/Online-Mind2Web) since o4-mini was retired. In OSU's own check GPT-6 Luna agreed with human graders at least as often as o4-mini (87.4% against 85.7% on average).
 
@@ -19,7 +26,7 @@ These results all used WebJudge with the judge model Online-Mind2Web prescribes.
 |---|---|---|---|---|---|
 | Hark Handoff | Hark Handoff | 95.3% | o4-mini | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
 | Enhans ACT-2 | GPT-5.4 | 92.3% | o4-mini | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
-| **AutoCua** | **Gemini 4 Neon** | **88.0% (264 / 300)** | **GPT-6 Luna** | **Self-reported, every verdict in this repo** | [`mind2web_judge/`](mind2web_judge/) |
+| **AutoCua** | **Gemini 4 Neon** | **88.0% (264 / 300)** | **GPT-6 Luna** | **Self-reported, every verdict in this repo** | [`mind2web/`](mind2web/) |
 | Yutori Navigator n1.5 | n1.5-latest | 87.9% | o4-mini | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
 | Microsoft Webwright | GPT-5.4 | 86.7% | o4-mini | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
 | OpenAI Operator | OpenAI CUA | 58.3% | o4-mini | Verified | [Official leaderboard](https://huggingface.co/spaces/osunlp/Online_Mind2Web_Leaderboard) |
@@ -27,7 +34,7 @@ These results all used WebJudge with the judge model Online-Mind2Web prescribes.
 
 The leaderboard notes that Hark and Navigator n1.5 included the agent's final answer in what the judge saw. AutoCua's run does the same, because its last action is the v2 `TASK_COMPLETE` step with the answer.
 
-### Other WebJudge results, not in the chart
+#### Other WebJudge results, not in the chart
 
 These used WebJudge with a different judge model or did not say which one, so they are not the official setup.
 
@@ -38,7 +45,7 @@ These used WebJudge with a different judge model or did not say which one, so th
 | Dassi | Gemini 3.8 Flash | 91.3% (274 / 300) | Gemini 3.1 Pro | [omnify-labs/dassi-evals](https://github.com/omnify-labs/dassi-evals) |
 | pre.dev agent | Not stated | 78.3% (mean of two runs) | Not named | [pre.dev](https://pre.dev/browser-agents-benchmark.html) |
 
-### Answer judges in the Browser Use style
+#### Answer judges in the Browser Use style
 
 These judges grade the final answer and check it against the steps the agent took. The judge model and the prompt differ between teams.
 
@@ -46,29 +53,29 @@ These judges grade the final answer and check it against the steps the agent too
 |---|---|---|---|---|
 | Moss Inference | Claude Opus 5.5 | 99.3% (298 / 300) | Claude Opus 5.5 | [Moss blog](https://www.moss.dev/blog/browser-tasks-in-moss-inference) |
 | Aside | GPT-5.5 | 99.0% (297 / 300) | GPT-5.4, per-task data public | [at-inc/aside-benchmarks](https://github.com/at-inc/aside-benchmarks) |
-| **AutoCua** | **Gemini 4 Neon** | **98.7% (296 / 300)** | **Browser Use judge prompt word for word, Claude Fable 5.2** | [`browser_use_judge/`](browser_use_judge/) |
+| **AutoCua** | **Gemini 4 Neon** | **98.7% (296 / 300)** | **Browser Use judge prompt word for word, Claude Fable 5.2** | [`mind2web_self_judged/`](mind2web_self_judged/) |
 | Browser Use Cloud (`bu-max`) | Not stated | 97.0% (291 / 300) | Browser Use judge prompt, Claude model not named | [browser-use/online-mind2web](https://github.com/browser-use/online-mind2web) |
 | Dassi | Gemini 3.8 Flash | 96.3% (289 / 300) | Their own answer judge on Gemini 3.5 Flash Lite | [omnify-labs/dassi-evals](https://github.com/omnify-labs/dassi-evals) |
 
 The two kinds of judge are not the same test, so compare numbers within one table only. Verified means the leaderboard maintainers checked a team's submitted results. Self-reported means the team ran and graded the benchmark itself. Every run was made at a different time on live websites. Browser Use later reported 98% (August 2026) without task-level data, so the chart uses their public 97% run.
 
-## AutoCua's run
+### AutoCua's run
 
 Online-Mind2Web has 300 tasks on 136 live websites. AutoCua's browser agent ran all 300 tasks in one run on 29 and 30 November 2026 with Gemini 4 Neon. Two judges scored the same 300 runs.
 
 | Judge | Passed | Pass rate | Easy | Medium | Hard | Per-task verdicts |
 |---|---|---|---|---|---|---|
-| **WebJudge with GPT-6 Luna (official)** | 264 / 300 | **88.0%** | 92.5% | 88.7% | 82.3% | [`mind2web_judge/`](mind2web_judge/) |
-| Browser Use judge prompt | 296 / 300 | 98.7% | 100.0% | 98.6% | 97.5% | [`browser_use_judge/`](browser_use_judge/) |
+| **WebJudge with GPT-6 Luna (official)** | 264 / 300 | **88.0%** | 92.5% | 88.7% | 82.3% | [`mind2web/`](mind2web/) |
+| Browser Use judge prompt | 296 / 300 | 98.7% | 100.0% | 98.6% | 97.5% | [`mind2web_self_judged/`](mind2web_self_judged/) |
 
 **88.0% is the official number for this run.** WebJudge is the automatic judge that comes with Online-Mind2Web. It scores each task from the agent's actions and the step screenshots. The last action is the v2 `TASK_COMPLETE` step, which carries AutoCua's final answer.
 
 **98.7% is from the Browser Use judge prompt.** This is the Claude judge prompt that Browser Use published with their 97% `bu-max` result in [browser-use/online-mind2web](https://github.com/browser-use/online-mind2web). We used it word for word, so this run can be compared with theirs under the same judge. It reads AutoCua's final answer and the step trace.
 
-### What is in each folder
+#### What is in each folder
 
-- [`mind2web_judge/`](mind2web_judge/) has WebJudge's full output for every task (`results/<task_id>/judge.json`), plus `scores.csv` and `summary.json`.
-- [`browser_use_judge/`](browser_use_judge/) has every task in Browser Use's published format (`results/<task_id>/result.json` with the `judge` verdict), the agent's steps (`action_trace.json`), plus `scores.csv` and `summary.json`.
+- [`mind2web/`](mind2web/) has WebJudge's full output for every task (`results/<task_id>/judge.json`), plus `scores.csv` and `summary.json`.
+- [`mind2web_self_judged/`](mind2web_self_judged/) has every task in Browser Use's published format (`results/<task_id>/result.json` with the `judge` verdict), the agent's steps (`action_trace.json`), plus `scores.csv` and `summary.json`.
 - [`assets/`](assets/) has the chart above in light and dark versions.
 
 In the public files each step keeps its url, action and status. The agent's free-text thought for each step is left out (set to `null`).

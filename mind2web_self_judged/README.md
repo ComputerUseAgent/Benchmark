@@ -1,8 +1,8 @@
-# Browser Use judge prompt
+# Online-Mind2Web, self-judged: Browser Use judge prompt
 
 AutoCua's Online-Mind2Web run (300 tasks in one run, 29 to 30 November 2026, Gemini 4 Neon) scored with the judge prompt that Browser Use published in [browser-use/online-mind2web](https://github.com/browser-use/online-mind2web), used word for word.
 
-These numbers are from the **Browser Use judge prompt**. They do not replace the official number for this run, WebJudge with GPT-6 Luna: **264 of 300 (88.0%)**, in [`../mind2web_judge`](../mind2web_judge/).
+These numbers are from the **Browser Use judge prompt**. They do not replace the official number for this run, WebJudge with GPT-6 Luna: **264 of 300 (88.0%)**, in [`../mind2web`](../mind2web/).
 
 | | Tasks | Passed | Failed | Pass rate |
 |---|---|---|---|---|
