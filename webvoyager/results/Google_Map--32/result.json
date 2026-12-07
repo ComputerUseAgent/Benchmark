@@ -1,0 +1,336 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Google_Map--32",
+  "task": "Search for plumbers available now but not open 24 hours in Orlando, FL.",
+  "agent_final_answer": "Opened Google Maps directly at https://www.google.com/maps/, searched for \"plumbers in Orlando, FL\", and applied the Hours filter to \"Open now\". Verified via \"All filters\" that Google Maps does not offer a \"not open 24 hours\" filter (only Any time, Open now, Open 24 hours, and Open on), so I scanned the \"Open now\" results to isolate and verify Orlando, FL plumbers that are currently open with non-24-hour schedules:\n\n1. **Pompa Plumbing Group** (5.0 ★, 193 reviews)\n   - Address: 750 S Orange Blossom Trl Ste 134, Orlando, FL 32805\n   - Hours: Open now — Sunday–Saturday, 8:00 AM–10:00 PM (not open 24 hours)\n   - Phone: (407) 759-4079 | Website: https://pompaflorida.com/\n\n2. **RooterMan Orlando Florida** (5.0 ★, 23 reviews)\n   - Address: 12001 Research Pkwy, Orlando, FL 32826\n   - Hours: Open now — Sunday–Saturday, 5:00 AM–11:00 PM (not open 24 hours)\n   - Phone: (321) 328-9202 | Website: https://www.rooterman.com/orlando/area-served/orlando-fl/\n\nNote: **Bryan Plumbing LLC** (3804 John Young Pkwy #2, Orlando, FL 32804; 4.3 ★, 80 reviews; (407) 299-9006) also appears in the Open now list as \"Open · Closes 12 AM\" because it is not 24/7 overall (Mon–Fri 8:00 AM–4:00 PM), though its expanded schedule shows Open 24 hours on Saturday and Sunday. All other reviewed listings in the Open now feed were listed as \"Open 24 hours\".",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.google.com/maps/",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.google.com/maps/@42.474016,-71.208023,7z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[3] -> type 'plumbers in Orlando, FL' into the text field 'Search Google Maps' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.google.com/maps/@42.474016,-71.208023,7z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[4] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.google.com/maps/search/plumbers+in+Orlando,+FL/@42.474016,-71.208023,7z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "WAIT page -> wait 3 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.google.com/maps/search/plumbers+in+Orlando,+FL/@28.4589879,-82.0689791,9z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[17] -> click the button 'Hours' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://www.google.com/maps/search/plumbers+in+Orlando,+FL/@28.4589879,-82.0689791,9z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[6] -> click the radio button 'Open now' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://www.google.com/maps/search/plumbers+in+Orlando,+FL/@28.4589879,-82.0689791,9z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[35] -> click the button 'Apply' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://www.google.com/maps/search/plumbers+in+Orlando,+FL/@28.4589879,-82.0689791,9z/data=!4m3!2m2!5m1!2e1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[18] -> click the button 'All filters' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://www.google.com/maps/search/plumbers+in+Orlando,+FL/@28.4582238,-82.0689941,9z/data=!4m3!2m2!5m1!2e1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[14] -> click the button 'Done' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://www.google.com/maps/search/plumbers+in+Orlando,+FL/@28.4582238,-82.0689941,9z/data=!4m3!2m2!5m1!2e1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[47] -> scroll the text 'Choice Plumbing Orlando' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://www.google.com/maps/search/plumbers+in+Orlando,+FL/@28.4582238,-82.0689941,9z/data=!4m3!2m2!5m1!2e1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[63] -> scroll the text 'Harvey Baker Plumbing, Inc' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://www.google.com/maps/search/plumbers+in+Orlando,+FL/@28.4582238,-82.0689941,9z/data=!4m3!2m2!5m1!2e1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[47] -> scroll the text 'Rainaldi Home Services' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://www.google.com/maps/search/plumbers+in+Orlando,+FL/@28.4582238,-82.0689941,9z/data=!4m3!2m2!5m1!2e1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[59] -> scroll the text 'Roto-Rooter Plumbing & Water Cleanup' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://www.google.com/maps/search/plumbers+in+Orlando,+FL/@28.4582238,-82.0689941,9z/data=!4m3!2m2!5m1!2e1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[49] -> scroll the text 'Associated Piping Services Inc.' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://www.google.com/maps/search/plumbers+in+Orlando,+FL/@28.4582238,-82.0689941,9z/data=!4m3!2m2!5m1!2e1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[58] -> scroll the text 'Michael's Plumbing of Central Florida' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://www.google.com/maps/search/plumbers+in+Orlando,+FL/@28.4582238,-82.0689941,9z/data=!4m3!2m2!5m1!2e1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[43] -> scroll the text 'Hers & His Plumbing Services' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://www.google.com/maps/search/plumbers+in+Orlando,+FL/@28.4582238,-82.0689941,9z/data=!4m3!2m2!5m1!2e1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[53] -> scroll the text 'The Drain Daddy of Orlando LLC' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://www.google.com/maps/search/plumbers+in+Orlando,+FL/@28.4582238,-82.0689941,9z/data=!4m3!2m2!5m1!2e1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[46] -> click the link 'Bryan Plumbing LLC' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://www.google.com/maps/place/Bryan+Plumbing+LLC/@28.4582238,-82.0689941,9z/data=!4m12!1m4!2m3!1splumbers+in+Orlando,+FL!5m1!2e1!3m6!1s0x88e77a089eb52f9b:0xfb8e1e752757441!8m2!3d28.5835213!4d-81.417117!15sChdwbHVtYmVycyBpbiBPcmxhbmRvLCBGTFoYIhZwbHVtYmVycyBpbiBvcmxhbmRvIGZskgEHcGx1bWJlcpoBI0NoWkRTVWhOTUc5blMwVkpRMEZuU1VSMmF6azJia1YzRUFF4AEA-gEECG0QPA!16s%2Fg%2F1thsgrj7?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[109] -> click the button 'Hours Open · Closes 12 AM Show open hours for the week' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://www.google.com/maps/place/Bryan+Plumbing+LLC/@28.4582238,-82.0689941,9z/data=!4m12!1m4!2m3!1splumbers+in+Orlando,+FL!5m1!2e1!3m6!1s0x88e77a089eb52f9b:0xfb8e1e752757441!8m2!3d28.5835213!4d-81.417117!15sChdwbHVtYmVycyBpbiBPcmxhbmRvLCBGTFoYIhZwbHVtYmVycyBpbiBvcmxhbmRvIGZskgEHcGx1bWJlcpoBI0NoWkRTVWhOTUc5blMwVkpRMEZuU1VSMmF6azJia1YzRUFF4AEA-gEECG0QPA!16s%2Fg%2F1thsgrj7?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[62] -> scroll the text 'First Quality Plumbing' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://www.google.com/maps/place/Bryan+Plumbing+LLC/@28.4582238,-82.0689941,9z/data=!4m12!1m4!2m3!1splumbers+in+Orlando,+FL!5m1!2e1!3m6!1s0x88e77a089eb52f9b:0xfb8e1e752757441!8m2!3d28.5835213!4d-81.417117!15sChdwbHVtYmVycyBpbiBPcmxhbmRvLCBGTFoYIhZwbHVtYmVycyBpbiBvcmxhbmRvIGZskgEHcGx1bWJlcpoBI0NoWkRTVWhOTUc5blMwVkpRMEZuU1VSMmF6azJia1YzRUFF4AEA-gEECG0QPA!16s%2Fg%2F1thsgrj7?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[54] -> scroll the text 'R.J. Kielty Plumbing, Air Conditioning and Electric' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://www.google.com/maps/place/Bryan+Plumbing+LLC/@28.4582238,-82.0689941,9z/data=!4m12!1m4!2m3!1splumbers+in+Orlando,+FL!5m1!2e1!3m6!1s0x88e77a089eb52f9b:0xfb8e1e752757441!8m2!3d28.5835213!4d-81.417117!15sChdwbHVtYmVycyBpbiBPcmxhbmRvLCBGTFoYIhZwbHVtYmVycyBpbiBvcmxhbmRvIGZskgEHcGx1bWJlcpoBI0NoWkRTVWhOTUc5blMwVkpRMEZuU1VSMmF6azJia1YzRUFF4AEA-gEECG0QPA!16s%2Fg%2F1thsgrj7?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[111] -> scroll the button 'Address: 3804 John Young Pkwy #2, Orlando, FL 32804' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://www.google.com/maps/place/Bryan+Plumbing+LLC/@28.4582238,-82.0689941,9z/data=!4m12!1m4!2m3!1splumbers+in+Orlando,+FL!5m1!2e1!3m6!1s0x88e77a089eb52f9b:0xfb8e1e752757441!8m2!3d28.5835213!4d-81.417117!15sChdwbHVtYmVycyBpbiBPcmxhbmRvLCBGTFoYIhZwbHVtYmVycyBpbiBvcmxhbmRvIGZskgEHcGx1bWJlcpoBI0NoWkRTVWhOTUc5blMwVkpRMEZuU1VSMmF6azJia1YzRUFF4AEA-gEECG0QPA!16s%2Fg%2F1thsgrj7?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[54] -> scroll the text 'Orlando City Plumbing' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 23,
+      "screenshot": "0023.jpg",
+      "url": "https://www.google.com/maps/place/Bryan+Plumbing+LLC/@28.4582238,-82.0689941,9z/data=!4m12!1m4!2m3!1splumbers+in+Orlando,+FL!5m1!2e1!3m6!1s0x88e77a089eb52f9b:0xfb8e1e752757441!8m2!3d28.5835213!4d-81.417117!15sChdwbHVtYmVycyBpbiBPcmxhbmRvLCBGTFoYIhZwbHVtYmVycyBpbiBvcmxhbmRvIGZskgEHcGx1bWJlcpoBI0NoWkRTVWhOTUc5blMwVkpRMEZuU1VSMmF6azJia1YzRUFF4AEA-gEECG0QPA!16s%2Fg%2F1thsgrj7?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[90] -> click the button 'Close' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 24,
+      "screenshot": "0024.jpg",
+      "url": "https://www.google.com/maps/search/plumbers+in+Orlando,+FL/@28.4582238,-82.0689941,9z/data=!4m3!2m2!5m1!2e1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[52] -> scroll the text 'Jeff's KB&B Plumbing' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 25,
+      "screenshot": "0025.jpg",
+      "url": "https://www.google.com/maps/search/plumbers+in+Orlando,+FL/@28.4582238,-82.0689941,9z/data=!4m3!2m2!5m1!2e1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[63] -> click the link 'Pompa Plumbing Group' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 26,
+      "screenshot": "0026.jpg",
+      "url": "https://www.google.com/maps/place/Pompa+Plumbing+Group/@28.4582238,-82.0689941,9z/data=!4m12!1m4!2m3!1splumbers+in+Orlando,+FL!5m1!2e1!3m6!1s0x88e77b72bb64586b:0xbca69563a08b48bf!8m2!3d28.5108941!4d-81.4016894!15sChdwbHVtYmVycyBpbiBPcmxhbmRvLCBGTFoYIhZwbHVtYmVycyBpbiBvcmxhbmRvIGZskgEHcGx1bWJlcpoBJENoZERTVWhOTUc5blMwVkpRMEZuVFVSUk5XSnhZM1JCUlJBQuABAPoBBAggEEU!16s%2Fg%2F11vybvykm3?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[109] -> click the button 'Hours Open · Closes 10 PM Show open hours for the week' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 27,
+      "screenshot": "0027.jpg",
+      "url": "https://www.google.com/maps/place/Pompa+Plumbing+Group/@28.4582238,-82.0689941,9z/data=!4m12!1m4!2m3!1splumbers+in+Orlando,+FL!5m1!2e1!3m6!1s0x88e77b72bb64586b:0xbca69563a08b48bf!8m2!3d28.5108941!4d-81.4016894!15sChdwbHVtYmVycyBpbiBPcmxhbmRvLCBGTFoYIhZwbHVtYmVycyBpbiBvcmxhbmRvIGZskgEHcGx1bWJlcpoBJENoZERTVWhOTUc5blMwVkpRMEZuVFVSUk5XSnhZM1JCUlJBQuABAPoBBAggEEU!16s%2Fg%2F11vybvykm3?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[54] -> scroll the text 'Lapin Services' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 28,
+      "screenshot": "0028.jpg",
+      "url": "https://www.google.com/maps/place/Pompa+Plumbing+Group/@28.4582238,-82.0689941,9z/data=!4m12!1m4!2m3!1splumbers+in+Orlando,+FL!5m1!2e1!3m6!1s0x88e77b72bb64586b:0xbca69563a08b48bf!8m2!3d28.5108941!4d-81.4016894!15sChdwbHVtYmVycyBpbiBPcmxhbmRvLCBGTFoYIhZwbHVtYmVycyBpbiBvcmxhbmRvIGZskgEHcGx1bWJlcpoBJENoZERTVWhOTUc5blMwVkpRMEZuVFVSUk5XSnhZM1JCUlJBQuABAPoBBAggEEU!16s%2Fg%2F11vybvykm3?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[61] -> scroll the text 'LocalPro Plumbing Of Orlando' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 29,
+      "screenshot": "0029.jpg",
+      "url": "https://www.google.com/maps/place/Pompa+Plumbing+Group/@28.4582238,-82.0689941,9z/data=!4m12!1m4!2m3!1splumbers+in+Orlando,+FL!5m1!2e1!3m6!1s0x88e77b72bb64586b:0xbca69563a08b48bf!8m2!3d28.5108941!4d-81.4016894!15sChdwbHVtYmVycyBpbiBPcmxhbmRvLCBGTFoYIhZwbHVtYmVycyBpbiBvcmxhbmRvIGZskgEHcGx1bWJlcpoBJENoZERTVWhOTUc5blMwVkpRMEZuVFVSUk5XSnhZM1JCUlJBQuABAPoBBAggEEU!16s%2Fg%2F11vybvykm3?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[109] -> scroll the button 'Address: 750 S Orange Blossom Trl Ste 134, Orlando, FL 32805' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 30,
+      "screenshot": "0030.jpg",
+      "url": "https://www.google.com/maps/place/Pompa+Plumbing+Group/@28.4582238,-82.0689941,9z/data=!4m12!1m4!2m3!1splumbers+in+Orlando,+FL!5m1!2e1!3m6!1s0x88e77b72bb64586b:0xbca69563a08b48bf!8m2!3d28.5108941!4d-81.4016894!15sChdwbHVtYmVycyBpbiBPcmxhbmRvLCBGTFoYIhZwbHVtYmVycyBpbiBvcmxhbmRvIGZskgEHcGx1bWJlcpoBJENoZERTVWhOTUc5blMwVkpRMEZuVFVSUk5XSnhZM1JCUlJBQuABAPoBBAggEEU!16s%2Fg%2F11vybvykm3?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[59] -> scroll the text 'Florida Best Plumbing LLC' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 31,
+      "screenshot": "0031.jpg",
+      "url": "https://www.google.com/maps/place/Pompa+Plumbing+Group/@28.4582238,-82.0689941,9z/data=!4m12!1m4!2m3!1splumbers+in+Orlando,+FL!5m1!2e1!3m6!1s0x88e77b72bb64586b:0xbca69563a08b48bf!8m2!3d28.5108941!4d-81.4016894!15sChdwbHVtYmVycyBpbiBPcmxhbmRvLCBGTFoYIhZwbHVtYmVycyBpbiBvcmxhbmRvIGZskgEHcGx1bWJlcpoBJENoZERTVWhOTUc5blMwVkpRMEZuVFVSUk5XSnhZM1JCUlJBQuABAPoBBAggEEU!16s%2Fg%2F11vybvykm3?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[56] -> scroll the text 'Jaffe Plumbing' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 32,
+      "screenshot": "0032.jpg",
+      "url": "https://www.google.com/maps/place/Pompa+Plumbing+Group/@28.4582238,-82.0689941,9z/data=!4m12!1m4!2m3!1splumbers+in+Orlando,+FL!5m1!2e1!3m6!1s0x88e77b72bb64586b:0xbca69563a08b48bf!8m2!3d28.5108941!4d-81.4016894!15sChdwbHVtYmVycyBpbiBPcmxhbmRvLCBGTFoYIhZwbHVtYmVycyBpbiBvcmxhbmRvIGZskgEHcGx1bWJlcpoBJENoZERTVWhOTUc5blMwVkpRMEZuVFVSUk5XSnhZM1JCUlJBQuABAPoBBAggEEU!16s%2Fg%2F11vybvykm3?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 33,
+      "screenshot": "0033.jpg",
+      "url": "https://www.google.com/maps/place/Pompa+Plumbing+Group/@28.4582238,-82.0689941,9z/data=!4m12!1m4!2m3!1splumbers+in+Orlando,+FL!5m1!2e1!3m6!1s0x88e77b72bb64586b:0xbca69563a08b48bf!8m2!3d28.5108941!4d-81.4016894!15sChdwbHVtYmVycyBpbiBPcmxhbmRvLCBGTFoYIhZwbHVtYmVycyBpbiBvcmxhbmRvIGZskgEHcGx1bWJlcpoBJENoZERTVWhOTUc5blMwVkpRMEZuVFVSUk5XSnhZM1JCUlJBQuABAPoBBAggEEU!16s%2Fg%2F11vybvykm3?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[57] -> scroll the text 'Plumbing Wizard' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 34,
+      "screenshot": "0034.jpg",
+      "url": "https://www.google.com/maps/place/Pompa+Plumbing+Group/@28.4582238,-82.0689941,9z/data=!4m12!1m4!2m3!1splumbers+in+Orlando,+FL!5m1!2e1!3m6!1s0x88e77b72bb64586b:0xbca69563a08b48bf!8m2!3d28.5108941!4d-81.4016894!15sChdwbHVtYmVycyBpbiBPcmxhbmRvLCBGTFoYIhZwbHVtYmVycyBpbiBvcmxhbmRvIGZskgEHcGx1bWJlcpoBJENoZERTVWhOTUc5blMwVkpRMEZuVFVSUk5XSnhZM1JCUlJBQuABAPoBBAggEEU!16s%2Fg%2F11vybvykm3?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[59] -> scroll the text 'Blue Green Plumbing Services pro' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 35,
+      "screenshot": "0035.jpg",
+      "url": "https://www.google.com/maps/place/Pompa+Plumbing+Group/@28.4582238,-82.0689941,9z/data=!4m12!1m4!2m3!1splumbers+in+Orlando,+FL!5m1!2e1!3m6!1s0x88e77b72bb64586b:0xbca69563a08b48bf!8m2!3d28.5108941!4d-81.4016894!15sChdwbHVtYmVycyBpbiBPcmxhbmRvLCBGTFoYIhZwbHVtYmVycyBpbiBvcmxhbmRvIGZskgEHcGx1bWJlcpoBJENoZERTVWhOTUc5blMwVkpRMEZuVFVSUk5XSnhZM1JCUlJBQuABAPoBBAggEEU!16s%2Fg%2F11vybvykm3?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[65] -> scroll the text 'Delta Plumbing Services Orlando FL' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 36,
+      "screenshot": "0036.jpg",
+      "url": "https://www.google.com/maps/place/Pompa+Plumbing+Group/@28.4582238,-82.0689941,9z/data=!4m12!1m4!2m3!1splumbers+in+Orlando,+FL!5m1!2e1!3m6!1s0x88e77b72bb64586b:0xbca69563a08b48bf!8m2!3d28.5108941!4d-81.4016894!15sChdwbHVtYmVycyBpbiBPcmxhbmRvLCBGTFoYIhZwbHVtYmVycyBpbiBvcmxhbmRvIGZskgEHcGx1bWJlcpoBJENoZERTVWhOTUc5blMwVkpRMEZuVFVSUk5XSnhZM1JCUlJBQuABAPoBBAggEEU!16s%2Fg%2F11vybvykm3?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[64] -> click the link 'RooterMan Orlando Florida' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 37,
+      "screenshot": "0037.jpg",
+      "url": "https://www.google.com/maps/place/RooterMan+Orlando+Florida/@28.4582238,-82.0689941,9z/data=!3m1!5s0x88e76862522afbb1:0x776880d688072715!4m12!1m4!2m3!1splumbers+in+Orlando,+FL!5m1!2e1!3m6!1s0x8276176cfd792db5:0x8b7050dfdf774559!8m2!3d28.5891979!4d-81.2053976!15sChdwbHVtYmVycyBpbiBPcmxhbmRvLCBGTFoYIhZwbHVtYmVycyBpbiBvcmxhbmRvIGZskgEHcGx1bWJlcpoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQyMW9UMkZIVm1oWk1XTXdWVWhvWm1Wc2FHRlhWVTE0VmxST1VFMUhZeEFC4AEA-gEECAAQTA!16s%2Fg%2F11l6ys50kk?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[108] -> click the button 'Hours Open · Closes 11 PM Show open hours for the week' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 38,
+      "screenshot": "0038.jpg",
+      "url": "https://www.google.com/maps/place/RooterMan+Orlando+Florida/@28.4582238,-82.0689941,9z/data=!3m1!5s0x88e76862522afbb1:0x776880d688072715!4m12!1m4!2m3!1splumbers+in+Orlando,+FL!5m1!2e1!3m6!1s0x8276176cfd792db5:0x8b7050dfdf774559!8m2!3d28.5891979!4d-81.2053976!15sChdwbHVtYmVycyBpbiBPcmxhbmRvLCBGTFoYIhZwbHVtYmVycyBpbiBvcmxhbmRvIGZskgEHcGx1bWJlcpoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQyMW9UMkZIVm1oWk1XTXdWVWhvWm1Wc2FHRlhWVTE0VmxST1VFMUhZeEFC4AEA-gEECAAQTA!16s%2Fg%2F11l6ys50kk?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[105] -> scroll the button 'Address: 12001 Research Pkwy, Orlando, FL 32826' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 39,
+      "screenshot": "0039.jpg",
+      "url": "https://www.google.com/maps/place/RooterMan+Orlando+Florida/@28.4582238,-82.0689941,9z/data=!3m1!5s0x88e76862522afbb1:0x776880d688072715!4m12!1m4!2m3!1splumbers+in+Orlando,+FL!5m1!2e1!3m6!1s0x8276176cfd792db5:0x8b7050dfdf774559!8m2!3d28.5891979!4d-81.2053976!15sChdwbHVtYmVycyBpbiBPcmxhbmRvLCBGTFoYIhZwbHVtYmVycyBpbiBvcmxhbmRvIGZskgEHcGx1bWJlcpoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQyMW9UMkZIVm1oWk1XTXdWVWhvWm1Wc2FHRlhWVTE0VmxST1VFMUhZeEFC4AEA-gEECAAQTA!16s%2Fg%2F11l6ys50kk?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[57] -> scroll the text 'Orlando Water Heater Pros' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 40,
+      "screenshot": "0040.jpg",
+      "url": "https://www.google.com/maps/place/RooterMan+Orlando+Florida/@28.4582238,-82.0689941,9z/data=!3m1!5s0x88e76862522afbb1:0x776880d688072715!4m12!1m4!2m3!1splumbers+in+Orlando,+FL!5m1!2e1!3m6!1s0x8276176cfd792db5:0x8b7050dfdf774559!8m2!3d28.5891979!4d-81.2053976!15sChdwbHVtYmVycyBpbiBPcmxhbmRvLCBGTFoYIhZwbHVtYmVycyBpbiBvcmxhbmRvIGZskgEHcGx1bWJlcpoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQyMW9UMkZIVm1oWk1XTXdWVWhvWm1Wc2FHRlhWVTE0VmxST1VFMUhZeEFC4AEA-gEECAAQTA!16s%2Fg%2F11l6ys50kk?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TASK_COMPLETE -> ANSWER: Opened Google Maps directly at https://www.google.com/maps/, searched for \"plumbers in Orlando, FL\", and applied the Hours filter to \"Open now\". Verified via \"All filters\" that Google Maps does not offer a \"not open 24 hours\" filter (only Any time, Open now, Open 24 hours, and Open on), so I scanned the \"Open now\" results to isolate and verify Orlando, FL plumbers that are currently open with non-24-hour schedules:\n\n1. **Pompa Plumbing Group** (5.0 ★, 193 reviews)\n   - Address: 750 S Orange Blossom Trl Ste 134, Orlando, FL 32805\n   - Hours: Open now — Sunday–Saturday, 8:00 AM–10:00 PM (not open 24 hours)\n   - Phone: (407) 759-4079 | Website: https://pompaflorida.com/\n\n2. **RooterMan Orlando Florida** (5.0 ★, 23 reviews)\n   - Address: 12001 Research Pkwy, Orlando, FL 32826\n   - Hours: Open now — Sunday–Saturday, 5:00 AM–11:00 PM (not open 24 hours)\n   - Phone: (321) 328-9202 | Website: https://www.rooterman.com/orlando/area-served/orlando-fl/\n\nNote: **Bryan Plumbing LLC** (3804 John Young Pkwy #2, Orlando, FL 32804; 4.3 ★, 80 reviews; (407) 299-9006) also appears in the Open now list as \"Open · Closes 12 AM\" because it is not 24/7 overall (Mon–Fri 8:00 AM–4:00 PM), though its expanded schedule shows Open 24 hours on Saturday and Sunday. All other reviewed listings in the Open now feed were listed as \"Open 24 hours\".",
+      "thought": null
+    }
+  ]
+}

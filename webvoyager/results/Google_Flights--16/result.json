@@ -1,0 +1,312 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Google_Flights--16",
+  "task": "Find the cheapest one-way flight from New York to Tokyo departing on January 15, 2027, and provide the airline and total flight duration.",
+  "agent_final_answer": "On Google Flights (https://www.google.com/travel/flights/), the cheapest one-way flight from New York to Tokyo departing on Friday, January 15, 2027 is **$777** (Economy), with a 3-way tie at that lowest fare under the **Cheapest** tab:\n\n1. **Shortest duration among the $777 options — Turkish Airlines (TK 2 + TK 50)**\n   - **Airline:** Turkish Airlines\n   - **Total flight duration:** **22 hr 25 min** (9 hr 55 min JFK → IST + 1 hr 15 min layover in Istanbul + 11 hr 15 min IST → NRT)\n   - **Route & Times:** New York (JFK) → Tokyo Narita (NRT), departing Fri, Jan 15, 2027 at 8:15 PM – arriving Sun, Jan 17, 2027 at 8:40 AM (1 stop in IST)\n   - **Price:** $777\n\nAlso tied for cheapest at **$777**:\n2. **Turkish Airlines & ANA (TK 2 + NH 220)**\n   - **Airlines:** Turkish Airlines, ANA\n   - **Total flight duration:** **25 hr 55 min** (9 hr 55 min JFK → IST + 4 hr 50 min layover in IST + 11 hr 10 min IST → HND)\n   - **Route & Times:** New York (JFK) → Tokyo Haneda (HND), departing Fri, Jan 15, 2027 at 8:15 PM – arriving Sun, Jan 17, 2027 at 12:10 PM (1 stop in IST)\n   - **Price:** $777\n\n3. **Turkish Airlines (TK 30 + TK 300)**\n   - **Airline:** Turkish Airlines\n   - **Total flight duration:** **28 hr 45 min** (9 hr 35 min EWR → IST + 7 hr 55 min layover in IST + 11 hr 15 min IST → NRT)\n   - **Route & Times:** Newark (EWR) → Tokyo Narita (NRT), departing Fri, Jan 15, 2027 at 12:25 AM – arriving Sat, Jan 16, 2027 at 7:10 PM (1 stop in IST)\n   - **Price:** $777\n\n(Note: Google Flights' \"Sorted by: Price\" menu option returned a server error for this query, so all results were verified directly under the active \"Cheapest from $777\" tab, where prices ascend strictly from $777 to $788, $799, $871, and up.)",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.google.com/travel/flights/",
+      "action": "page -> NAVIGATE -> open https://www.google.com/travel/flights/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.google.com/travel/flights/",
+      "action": "CLICK element[13] -> click the combobox 'Round trip' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.google.com/travel/flights/",
+      "action": "CLICK element[17] -> click the option 'One way' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.google.com/travel/flights/",
+      "action": "CLICK element[21] -> click the text field 'Where from?' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoAQAFIAXABggELCP___________wGYAQI&tfu=KgIIAw",
+      "action": "TYPE element[19] -> type 'New York' into the text field 'Where from?' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoAQAFIAXABggELCP___________wGYAQI&tfu=KgIIAw",
+      "action": "CLICK element[19] -> click the text field 'Where from?' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoAQAFIAXABggELCP___________wGYAQI&tfu=KgIIAw",
+      "action": "PRESS_KEY page -> press end | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoAQAFIAXABggELCP___________wGYAQI&tfu=KgIIAw",
+      "action": "PRESS_KEY page -> press space | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoAQAFIAXABggELCP___________wGYAQI&tfu=KgIIAw",
+      "action": "PRESS_KEY page -> press backspace | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoAQAFIAXABggELCP___________wGYAQI&tfu=KgIIAw",
+      "action": "CLICK element[22] -> click the option 'New York' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoAQAFIAXABggELCP___________wGYAQI&tfu=KgIIAw",
+      "action": "CLICK element[18] -> click the text field 'Where to?' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoPag0IAxIJL20vMDJfMjg2QAFIAXABggELCP___________wGYAQI&tfu=KgIIAw",
+      "action": "TYPE element[19] -> type 'Tokyo' into the text field 'Where to?' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoPag0IAxIJL20vMDJfMjg2QAFIAXABggELCP___________wGYAQI&tfu=KgIIAw",
+      "action": "PRESS_KEY page -> press space | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoPag0IAxIJL20vMDJfMjg2QAFIAXABggELCP___________wGYAQI&tfu=KgIIAw",
+      "action": "PRESS_KEY page -> press backspace | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoPag0IAxIJL20vMDJfMjg2QAFIAXABggELCP___________wGYAQI&tfu=KgIIAw",
+      "action": "CLICK element[23] -> click the option 'Tokyo, Japan' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoPag0IAxIJL20vMDJfMjg2QAFIAXABggELCP___________wGYAQI&tfu=KgIIAw",
+      "action": "CLICK element[38] -> click the text field 'Departure' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARodag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg&tfu=KgIIAw",
+      "action": "CLICK element[61] -> click the gridcell 'Friday, January 15, 2027' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARodag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg&tfu=KgIIAw",
+      "action": "CLICK element[101] -> click the button 'Done.' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARopEgoyMDI3LTAxLTE1ag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg&tfu=KgIIAw",
+      "action": "CLICK element[21] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhopEgoyMDI3LTAxLTE1ag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg",
+      "action": "CLICK element[35] -> click the tab 'Cheapest from 777 US dollars Learn more about ranking' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhopEgoyMDI3LTAxLTE1ag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg",
+      "action": "CLICK element[36] -> click the tab 'Cheapest from 777 US dollars Learn more about ranking' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhopEgoyMDI3LTAxLTE1ag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg&tfu=EgoIABAAGAAgAigB",
+      "action": "WAIT page -> wait 4 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhopEgoyMDI3LTAxLTE1ag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg&tfu=EgoIABAAGAAgAigB",
+      "action": "CLICK element[46] -> click the button 'Sorted by top flights, Change sort order.' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 23,
+      "screenshot": "0023.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhopEgoyMDI3LTAxLTE1ag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg&tfu=EgoIABAAGAAgAigB",
+      "action": "CLICK element[49] -> click the menuitemradio 'Price' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 24,
+      "screenshot": "0024.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhopEgoyMDI3LTAxLTE1ag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg&tfu=EgoIAhAAGAAgAigB",
+      "action": "CLICK element[34] -> click the button 'Reload' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 25,
+      "screenshot": "0025.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhopEgoyMDI3LTAxLTE1ag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg",
+      "action": "page -> NAVIGATE -> open https://www.google.com/travel/flights/search?tfs=CBwQAhopEgoyMDI3LTAxLTE1ag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 26,
+      "screenshot": "0026.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhopEgoyMDI3LTAxLTE1ag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg",
+      "action": "CLICK element[46] -> click the button 'Sorted by top flights, Change sort order.' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 27,
+      "screenshot": "0027.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhopEgoyMDI3LTAxLTE1ag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg",
+      "action": "CLICK element[49] -> click the menuitemradio 'Price' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 28,
+      "screenshot": "0028.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhopEgoyMDI3LTAxLTE1ag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg&tfu=EgoIABAAGAAgAigB",
+      "action": "page -> NAVIGATE -> open https://www.google.com/travel/flights/search?tfs=CBwQAhopEgoyMDI3LTAxLTE1ag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg&tfu=E… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 29,
+      "screenshot": "0029.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhopEgoyMDI3LTAxLTE1ag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg&tfu=EgoIABAAGAAgAigB",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 30,
+      "screenshot": "0030.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhopEgoyMDI3LTAxLTE1ag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg&tfu=EgoIABAAGAAgAigB",
+      "action": "CLICK element[79] -> click the button 'Flight details. Leaves Newark Liberty International Airport at 12:25 AM on Frid…' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 31,
+      "screenshot": "0031.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhopEgoyMDI3LTAxLTE1ag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg&tfu=EgoIABAAGAAgAigB",
+      "action": "CLICK element[53] -> click the button 'Flight details. Leaves Newark Liberty International Airport at 12:25 AM on Frid…' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 32,
+      "screenshot": "0032.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhopEgoyMDI3LTAxLTE1ag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg&tfu=EgoIABAAGAAgAigB",
+      "action": "CLICK element[87] -> click the button 'Flight details. Leaves John F. Kennedy International Airport at 8:15 PM on Frid…' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 33,
+      "screenshot": "0033.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhopEgoyMDI3LTAxLTE1ag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg&tfu=EgoIABAAGAAgAigB",
+      "action": "CLICK element[55] -> click the button 'Flight details. Leaves John F. Kennedy International Airport at 8:15 PM on Frid…' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 34,
+      "screenshot": "0034.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhopEgoyMDI3LTAxLTE1ag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg&tfu=EgoIABAAGAAgAigB",
+      "action": "CLICK element[90] -> click the button 'Flight details. Leaves John F. Kennedy International Airport at 8:15 PM on Frid…' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 35,
+      "screenshot": "0035.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhopEgoyMDI3LTAxLTE1ag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg&tfu=EgoIABAAGAAgAigB",
+      "action": "CLICK element[66] -> click the button 'Flight details. Leaves John F. Kennedy International Airport at 8:15 PM on Frid…' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 36,
+      "screenshot": "0036.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhopEgoyMDI3LTAxLTE1ag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg&tfu=EgoIABAAGAAgAigB",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 37,
+      "screenshot": "0037.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhopEgoyMDI3LTAxLTE1ag0IAxIJL20vMDJfMjg2cgwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg&tfu=EgoIABAAGAAgAigB",
+      "action": "TASK_COMPLETE -> ANSWER: On Google Flights (https://www.google.com/travel/flights/), the cheapest one-way flight from New York to Tokyo departing on Friday, January 15, 2027 is **$777** (Economy), with a 3-way tie at that lowest fare under the **Cheapest** tab:\n\n1. **Shortest duration among the $777 options — Turkish Airlines (TK 2 + TK 50)**\n   - **Airline:** Turkish Airlines\n   - **Total flight duration:** **22 hr 25 min** (9 hr 55 min JFK → IST + 1 hr 15 min layover in Istanbul + 11 hr 15 min IST → NRT)\n   - **Route & Times:** New York (JFK) → Tokyo Narita (NRT), departing Fri, Jan 15, 2027 at 8:15 PM – arriving Sun, Jan 17, 2027 at 8:40 AM (1 stop in IST)\n   - **Price:** $777\n\nAlso tied for cheapest at **$777**:\n2. **Turkish Airlines & ANA (TK 2 + NH 220)**\n   - **Airlines:** Turkish Airlines, ANA\n   - **Total flight duration:** **25 hr 55 min** (9 hr 55 min JFK → IST + 4 hr 50 min layover in IST + 11 hr 10 min IST → HND)\n   - **Route & Times:** New York (JFK) → Tokyo Haneda (HND), departing Fri, Jan 15, 2027 at 8:15 PM – arriving Sun, Jan 17, 2027 at 12:10 PM (1 stop in IST)\n   - **Price:** $777\n\n3. **Turkish Airlines (TK 30 + TK 300)**\n   - **Airline:** Turkish Airlines\n   - **Total flight duration:** **28 hr 45 min** (9 hr 35 min EWR → IST + 7 hr 55 min layover in IST + 11 hr 15 min IST → NRT)\n   - **Route & Times:** Newark (EWR) → Tokyo Narita (NRT), departing Fri, Jan 15, 2027 at 12:25 AM – arriving Sat, Jan 16, 2027 at 7:10 PM (1 stop in IST)\n   - **Price:** $777\n\n(Note: Google Flights' \"Sorted by: Price\" menu option returned a server error for this query, so all results were verified directly under the active \"Cheapest from $777\" tab, where prices ascend strictly from $777 to $788, $799, $871, and up.)",
+      "thought": null
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "task_id": "ESPN--18",
+  "webvoyager_id": "ESPN--18",
+  "judge": "WebVoyager auto-eval prompt with Alumnium's current-year lines (Alumnium vanilla)",
+  "model": "gpt-5.5",
+  "max_imgs": 1,
+  "task": "How many sports leagues can you choose from on the ESPN home page?",
+  "answer": "On the ESPN home page (https://www.espn.com/), the top scoreboard's **\"Select league\"** dropdown (labeled **\"Top Events\"** by default) lets you choose from **23 specific sports leagues/tours/competitions** out of **25 total dropdown options** (**24** if excluding only the default \"Top Events\" option).\n\n### Breakdown of the \"Select league\" dropdown (25 total options):\n- **23 specific sports leagues/tours/competitions:**\n  1. NCAAF\n  2. NBA\n  3. NCAAM\n  4. NCAAW\n  5. NHL\n  6. NFL\n  7. PGA Tour\n  8. Women's NCAA Volleyball\n  9. LPGA Tour\n  10. Tennis (W)\n  11. Tennis (M)\n  12. UFC\n  13. W Champs (CONCACAF Women's Championship)\n  14. PLL (Lacrosse)\n  15. NLL (Lacrosse)\n  16. NASCAR\n  17. F1\n  18. Women's NCAA soccer\n  19. Men's NCAA soccer\n  20. MLB\n  21. Premier League\n  22. LALIGA\n  23. MLS\n- **2 aggregate views** (not single leagues; both carry `data-id=\"0\"` and no `data-sport` in ESPN's selector):\n  - Top Events (default)\n  - Top Soccer\n\n*(For reference, no other league selector appears on the home page—the left sidebar and logged-out profile menu require signing in to manage favorites, and the main black navigation bar lists 7 top-level sports/league links—NFL, NBA, NCAAF, NHL, Soccer, MLB, Golf—plus 32 items under \"More Sports\", many of which are broad sports or non-league categories such as Gaming, Olympics, Recruiting, and Sports Betting.)*",
+  "screenshots": [
+    "0015.jpg"
+  ],
+  "judged_at": "2026-12-06T04:54:35",
+  "predicted_label": 1,
+  "verdict": "SUCCESS",
+  "response": "The task asks: “How many sports leagues can you choose from on the ESPN home page?”\n\nThe screenshot shows the ESPN homepage with the “Top Events” dropdown opened, displaying selectable league/sport options such as NLL, NASCAR, F1, NCAA soccer, MLB, Premier League, LALIGA, and MLS. The screenshot only shows part of the dropdown, so it does not independently verify the full count.\n\nThe result response directly answers the question by identifying the relevant ESPN homepage dropdown and stating that there are **23 specific sports leagues/tours/competitions** selectable, with **25 total dropdown options** if including aggregate/default options like “Top Events” and “Top Soccer.” This is a clear and relevant answer, and there is no contradiction between the screenshot and the response.\n\nVerdict: **SUCCESS**",
+  "judge_called": true
+}

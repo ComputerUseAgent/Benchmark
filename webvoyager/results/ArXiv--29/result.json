@@ -1,0 +1,176 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "ArXiv--29",
+  "task": "On ArXiv, search for papers with 'Neural Network Optimization' in the title published in 2023, and provide the number of such papers.",
+  "agent_final_answer": "Starting from https://arxiv.org/, I opened ArXiv Advanced Search and searched for papers with the exact phrase `\"Neural Network Optimization\"` in the Title published in 2023 (all subjects, cross-listed included).\n\n**Result:**\n- **12 papers** are returned by ArXiv's exact-phrase Title search (`title=\"Neural Network Optimization\"`) for **2023** under both **Announcement date** (`announced_date_first`) and **Submission date (original)** (`submitted_date_first`) — the exact same 12 papers (`arXiv:2301.07710` through `arXiv:2312.03028`), all originally submitted and announced in 2023.\n- Because ArXiv applies stemming and hyphen normalization even inside double quotes, auditing all 12 titles shows:\n  - **6 papers** contain the exact phrase `Neural Network Optimization` (case-insensitive) in their title:\n    1. `arXiv:2311.04163` — *Outliers with Opposing Signals Have an Outsized Effect on Neural Network Optimization* (Nov 2023)\n    2. `arXiv:2309.01824` — *On the fly Deep Neural Network Optimization Control for Low-Power Computer Vision* (Sep 2023)\n    3. `arXiv:2307.13744` — *mL-BFGS: A Momentum-based L-BFGS for Distributed Large-Scale Neural Network Optimization* (Jul 2023)\n    4. `arXiv:2303.07153` — *SA-CNN: Application to text categorization issues using simulated annealing-based convolutional neural network optimization* (Mar 2023)\n    5. `arXiv:2303.01913` — *Bespoke: A Block-Level Neural Network Optimization Framework for Low-Cost Deployment* (Mar 2023)\n    6. `arXiv:2302.14690` — *On the existence of minimizers in shallow residual ReLU neural network optimization landscapes* (v1 Feb 2023; announced Mar 2023)\n  - **1 additional paper** (**7** total if hyphenated form is counted) uses `neural-network optimization`:\n    7. `arXiv:2311.01794` — *When linear inversion fails: neural-network optimization for sparse-ray travel-time tomography of a volcanic edifice* (Nov 2023)\n  - **5 remaining papers** match via ArXiv's stemming/pluralization (`Neural Networks Optimization`: `2306.11922`; `Neural Network Optimized`: `2312.03028`, `2301.07710`; `neural networks optimized`: `2310.07908`; `Neural Networks Optimal`: `2310.00526`).\n\n*(Note: Using ArXiv's default **Submission date (most recent)** filter instead returns **11** results, as it includes 2 papers originally published in 2022 that were revised in 2023 and excludes 3 papers published in 2023 that were later revised in 2024–2025.)*",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://arxiv.org/",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://arxiv.org/",
+      "action": "CLICK element[5] -> click the link 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://arxiv.org/",
+      "action": "CLICK element[13] -> click the link 'Advanced search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://arxiv.org/search/advanced",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://arxiv.org/search/advanced",
+      "action": "CLICK element[10] -> click the radio button 'Specific year' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://arxiv.org/search/advanced",
+      "action": "TYPE element[12] -> type '2023' into the text field 'Enter four digit year' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://arxiv.org/search/advanced",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://arxiv.org/search/advanced",
+      "action": "TYPE element[13] -> type '\"Neural Network Optimization\"' into the text field 'Search term' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://arxiv.org/search/advanced",
+      "action": "CLICK element[17] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=%22Neural+Network+Optimization%22&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=specific_year&date-year=2023&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=hide&size=50&order=-announced_date_first",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=%22Neural+Network+Optimization%22&terms-0-field=title&classification-p… in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=%22Neural+Network+Optimization%22&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=specific_year&date-year=2023&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=hide&size=50&order=-announced_date_first",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=%22Neural+Network+Optimization%22&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=specific_year&date-year=2023&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=hide&size=50&order=-announced_date_first",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=%22Neural+Network+Optimization%22&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=specific_year&date-year=2023&date-from_date=&date-to_date=&date-date_type=submitted_date_first&abstracts=hide&size=50&order=-announced_date_first",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=%22Neural+Network+Optimization%22&terms-0-field=title&classification-p… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=%22Neural+Network+Optimization%22&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=specific_year&date-year=2023&date-from_date=&date-to_date=&date-date_type=announced_date_first&abstracts=hide&size=50&order=-announced_date_first",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=%22Neural+Network+Optimization%22&terms-0-field=title&classification-p… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=%22Neural+Network+Optimization%22&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=specific_year&date-year=2023&date-from_date=&date-to_date=&date-date_type=announced_date_first&abstracts=hide&size=50&order=-announced_date_first",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=%22Neural+Network+Optimization%22&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=specific_year&date-year=2023&date-from_date=&date-to_date=&date-date_type=announced_date_first&abstracts=hide&size=50&order=-announced_date_first",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=%22Neural+Network+Optimization%22&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=specific_year&date-year=2023&date-from_date=&date-to_date=&date-date_type=announced_date_first&abstracts=hide&size=50&order=-announced_date_first",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=Neural+Network+Optimization&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=specific_year&date-year=2023&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=hide&size=50&order=-announced_date_first",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=Neural+Network+Optimization&terms-0-field=title&classification-physics… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=%22Neural+Network+Optimization%22&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=specific_year&date-year=2023&date-from_date=&date-to_date=&date-date_type=announced_date_first&abstracts=show&size=50&order=-announced_date_first",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=%22Neural+Network+Optimization%22&terms-0-field=title&classification-p… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": null,
+      "action": "page -> NAVIGATE -> close tab [1] ('Advanced Search / arXiv e-print repository') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=%22Neural+Network+Optimization%22&terms-0-field=title&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=specific_year&date-year=2023&date-from_date=&date-to_date=&date-date_type=announced_date_first&abstracts=show&size=50&order=-announced_date_first",
+      "action": "TASK_COMPLETE -> ANSWER: Starting from https://arxiv.org/, I opened ArXiv Advanced Search and searched for papers with the exact phrase `\"Neural Network Optimization\"` in the Title published in 2023 (all subjects, cross-listed included).\n\n**Result:**\n- **12 papers** are returned by ArXiv's exact-phrase Title search (`title=\"Neural Network Optimization\"`) for **2023** under both **Announcement date** (`announced_date_first`) and **Submission date (original)** (`submitted_date_first`) — the exact same 12 papers (`arXiv:2301.07710` through `arXiv:2312.03028`), all originally submitted and announced in 2023.\n- Because ArXiv applies stemming and hyphen normalization even inside double quotes, auditing all 12 titles shows:\n  - **6 papers** contain the exact phrase `Neural Network Optimization` (case-insensitive) in their title:\n    1. `arXiv:2311.04163` — *Outliers with Opposing Signals Have an Outsized Effect on Neural Network Optimization* (Nov 2023)\n    2. `arXiv:2309.01824` — *On the fly Deep Neural Network Optimization Control for Low-Power Computer Vision* (Sep 2023)\n    3. `arXiv:2307.13744` — *mL-BFGS: A Momentum-based L-BFGS for Distributed Large-Scale Neural Network Optimization* (Jul 2023)\n    4. `arXiv:2303.07153` — *SA-CNN: Application to text categorization issues using simulated annealing-based convolutional neural network optimization* (Mar 2023)\n    5. `arXiv:2303.01913` — *Bespoke: A Block-Level Neural Network Optimization Framework for Low-Cost Deployment* (Mar 2023)\n    6. `arXiv:2302.14690` — *On the existence of minimizers in shallow residual ReLU neural network optimization landscapes* (v1 Feb 2023; announced Mar 2023)\n  - **1 additional paper** (**7** total if hyphenated form is counted) uses `neural-network optimization`:\n    7. `arXiv:2311.01794` — *When linear inversion fails: neural-network optimization for sparse-ray travel-time tomography of a volcanic edifice* (Nov 2023)\n  - **5 remaining papers** match via ArXiv's stemming/pluralization (`Neural Networks Optimization`: `2306.11922`; `Neural Network Optimized`: `2312.03028`, `2301.07710`; `neural networks optimized`: `2310.07908`; `Neural Networks Optimal`: `2310.00526`).\n\n*(Note: Using ArXiv's default **Submission date (most recent)** filter instead returns **11** results, as it includes 2 papers originally published in 2022 that were revised in 2023 and excludes 3 papers published in 2023 that were later revised in 2024–2025.)*",
+      "thought": null
+    }
+  ]
+}

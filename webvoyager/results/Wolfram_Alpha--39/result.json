@@ -1,0 +1,80 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Wolfram_Alpha--39",
+  "task": "Use Wolfram alpha to write the expression of the ellipse x^2 + 3 y^2 = 4 rotated 33 degrees counterclockwise.",
+  "agent_final_answer": "Using Wolfram Alpha (starting from https://www.wolframalpha.com/ with the query `rotate x^2 + 3 y^2 = 4 by 33 degrees counterclockwise`), the expression of the ellipse $x^2 + 3y^2 = 4$ rotated $33^\\circ$ counterclockwise about the origin $(0, 0)$ is:\n\n**Exact expression (as returned by Wolfram Alpha's \"Transformed curve\" pod):**\n$$x^2\\left(\\sin\\left(\\frac{2\\pi}{15}\\right) - 2\\right) + 2xy\\cos\\left(\\frac{2\\pi}{15}\\right) + 4 = y^2\\left(2 + \\sin\\left(\\frac{2\\pi}{15}\\right)\\right)$$\n\n**Equivalent standard conic form:**\n$$\\left(2 - \\sin\\left(\\frac{2\\pi}{15}\\right)\\right)x^2 - 2\\cos\\left(\\frac{2\\pi}{15}\\right)xy + \\left(2 + \\sin\\left(\\frac{2\\pi}{15}\\right)\\right)y^2 = 4$$\n(equivalently, $(2 - \\cos 66^\\circ)x^2 - 2\\sin 66^\\circ\\, xy + (2 + \\cos 66^\\circ)y^2 = 4$)\n\n**Approximate decimal form (computed via Wolfram Alpha):**\n$$1.59326\\,x^2 - 1.82709\\,xy + 2.40674\\,y^2 = 4$$\n\nWolfram Alpha's Input interpretation, Rotation matrix $\\begin{pmatrix} 0.838671 & -0.544639 \\\\ 0.544639 & 0.838671 \\end{pmatrix}$, and Visual representation plot all confirm the $33^\\circ$ counterclockwise rotation of $x^2 + 3y^2 = 4$.\n\nResult URL: https://www.wolframalpha.com/input?i=rotate+x%5E2+%2B+3+y%5E2+%3D+4+by+33+degrees+counterclockwise",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.wolframalpha.com/",
+      "action": "page -> NAVIGATE -> open https://www.wolframalpha.com/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.wolframalpha.com/",
+      "action": "TYPE element[9] -> type 'rotate x^2 + 3 y^2 = 4 by 33 degrees counterclockwise' into the textbox 'WolframAlpha input field' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.wolframalpha.com/",
+      "action": "CLICK element[10] -> click the button 'Compute input button' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.wolframalpha.com/input?i=rotate+x%5E2+%2B+3+y%5E2+%3D+4+by+33+degrees+counterclockwise",
+      "action": "WAIT page -> wait 3 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.wolframalpha.com/input?i=rotate+x%5E2+%2B+3+y%5E2+%3D+4+by+33+degrees+counterclockwise",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://www.wolframalpha.com/input?i=N%5B%282+-+sin%282+pi%2F15%29%29+x%5E2+-+2+cos%282+pi%2F15%29+x+y+%2B+%282+%2B+sin%282+pi%2F15%29%29+y%5E2+%3D%3D+4%5D",
+      "action": "page -> NAVIGATE -> open https://www.wolframalpha.com/input?i=N%5B%282+-+sin%282+pi%2F15%29%29+x%5E2+-+2+cos%282+pi%2F15%29+x+y+%2B+%282+%2B+sin%282+pi%2F15%29%29+y%5E2+%3D%3… in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://www.wolframalpha.com/input?i=N%5B%282+-+sin%282+pi%2F15%29%29+x%5E2+-+2+cos%282+pi%2F15%29+x+y+%2B+%282+%2B+sin%282+pi%2F15%29%29+y%5E2+%3D%3D+4%5D",
+      "action": "WAIT page -> wait 3 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": null,
+      "action": "page -> NAVIGATE -> close tab [2] ('N[(2 - sin(2 pi/15)) x^2 - 2 cos(2 pi/15) x y + (2 + sin(2…') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://www.wolframalpha.com/input?i=rotate+x%5E2+%2B+3+y%5E2+%3D+4+by+33+degrees+counterclockwise",
+      "action": "TASK_COMPLETE -> ANSWER: Using Wolfram Alpha (starting from https://www.wolframalpha.com/ with the query `rotate x^2 + 3 y^2 = 4 by 33 degrees counterclockwise`), the expression of the ellipse $x^2 + 3y^2 = 4$ rotated $33^\\circ$ counterclockwise about the origin $(0, 0)$ is:\n\n**Exact expression (as returned by Wolfram Alpha's \"Transformed curve\" pod):**\n$$x^2\\left(\\sin\\left(\\frac{2\\pi}{15}\\right) - 2\\right) + 2xy\\cos\\left(\\frac{2\\pi}{15}\\right) + 4 = y^2\\left(2 + \\sin\\left(\\frac{2\\pi}{15}\\right)\\right)$$\n\n**Equivalent standard conic form:**\n$$\\left(2 - \\sin\\left(\\frac{2\\pi}{15}\\right)\\right)x^2 - 2\\cos\\left(\\frac{2\\pi}{15}\\right)xy + \\left(2 + \\sin\\left(\\frac{2\\pi}{15}\\right)\\right)y^2 = 4$$\n(equivalently, $(2 - \\cos 66^\\circ)x^2 - 2\\sin 66^\\circ\\, xy + (2 + \\cos 66^\\circ)y^2 = 4$)\n\n**Approximate decimal form (computed via Wolfram Alpha):**\n$$1.59326\\,x^2 - 1.82709\\,xy + 2.40674\\,y^2 = 4$$\n\nWolfram Alpha's Input interpretation, Rotation matrix $\\begin{pmatrix} 0.838671 & -0.544639 \\\\ 0.544639 & 0.838671 \\end{pmatrix}$, and Visual representation plot all confirm the $33^\\circ$ counterclockwise rotation of $x^2 + 3y^2 = 4$.\n\nResult URL: https://www.wolframalpha.com/input?i=rotate+x%5E2+%2B+3+y%5E2+%3D+4+by+33+degrees+counterclockwise",
+      "thought": null
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Coursera--30",
+  "task": "Locate the course 'Modern Art & Ideas' on Coursera offered by The Museum of Modern Art. Find out the percentage (rounded) of 3-star ratings in the reviews and note which star level has the lowest percentage.",
+  "agent_final_answer": "Opened https://www.coursera.org/, searched for and located the course **Modern Art & Ideas** offered by **The Museum of Modern Art (MoMA)** (https://www.coursera.org/learn/modern-art-ideas and its reviews page https://www.coursera.org/learn/modern-art-ideas/reviews).\n\nBased on the overall rating breakdown (4.8 stars across 6,981 reviews):\n- **5 stars:** 83.11%\n- **4 stars:** 13.17%\n- **3 stars:** 2.42%\n- **2 stars:** 0.63%\n- **1 star:** 0.65%\n\n**Findings:**\n- **Percentage of 3-star ratings (rounded):** **2%** (exact: **2.42%**; rounded to one decimal place: **2.4%**)\n- **Star level with the lowest percentage:** **2 stars** (**0.63%**, slightly lower than 1 star at **0.65%**)",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.coursera.org/",
+      "action": "page -> NAVIGATE -> open https://www.coursera.org/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.coursera.org/",
+      "action": "TYPE element[15] -> type 'Modern Art & Ideas' into the text field 'Search catalog' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.coursera.org/",
+      "action": "CLICK element[16] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.coursera.org/search?query=Modern%20Art%20%26%20Ideas",
+      "action": "CLICK element[29] -> click the link 'Modern Art & Ideas, offered by The Museum of Modern Art, COURSE' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.coursera.org/learn/modern-art-ideas",
+      "action": "page -> NAVIGATE -> switch to the open tab [2] | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://www.coursera.org/learn/modern-art-ideas",
+      "action": "CLICK element[44] -> click the button 'Close chat' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://www.coursera.org/learn/modern-art-ideas",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://www.coursera.org/learn/modern-art-ideas",
+      "action": "CLICK element[26] -> click the link 'Reviews' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://www.coursera.org/learn/modern-art-ideas#reviews",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://www.coursera.org/learn/modern-art-ideas#reviews",
+      "action": "CLICK element[21] -> click the link 'View more reviews' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://www.coursera.org/learn/modern-art-ideas/reviews",
+      "action": "TASK_COMPLETE -> ANSWER: Opened https://www.coursera.org/, searched for and located the course **Modern Art & Ideas** offered by **The Museum of Modern Art (MoMA)** (https://www.coursera.org/learn/modern-art-ideas and its reviews page https://www.coursera.org/learn/modern-art-ideas/reviews).\n\nBased on the overall rating breakdown (4.8 stars across 6,981 reviews):\n- **5 stars:** 83.11%\n- **4 stars:** 13.17%\n- **3 stars:** 2.42%\n- **2 stars:** 0.63%\n- **1 star:** 0.65%\n\n**Findings:**\n- **Percentage of 3-star ratings (rounded):** **2%** (exact: **2.42%**; rounded to one decimal place: **2.4%**)\n- **Star level with the lowest percentage:** **2 stars** (**0.63%**, slightly lower than 1 star at **0.65%**)",
+      "thought": null
+    }
+  ]
+}

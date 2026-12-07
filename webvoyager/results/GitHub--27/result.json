@@ -1,0 +1,64 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "GitHub--27",
+  "task": "Find a Ruby repository on GitHub that has been updated in the past 3 days and has at least 1000 stars.",
+  "agent_final_answer": "Found a qualifying Ruby repository on GitHub starting directly from https://github.com/ (using GitHub's search for `language:Ruby stars:>=1000`):\n\n- **Repository:** `rails/rails` (Ruby on Rails)\n- **URL:** https://github.com/rails/rails\n- **Language:** Ruby (98.1%, verified in the repository's Languages section)\n- **Stars:** 59.2k (59,222 stars — well above the 1,000-star minimum)\n- **Last updated:** Within the past 3 days (GitHub search showed \"Updated 1 hour ago\"; the repository page confirmed latest commit `e21ce57` \"Merge pull request #60179 from rails/fxn/assert-true-and-false\" from **2 hours ago** on Dec 6, 2026)",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://github.com/",
+      "action": "page -> NAVIGATE -> open https://github.com/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://github.com/",
+      "action": "CLICK element[12] -> click the button 'Search or jump to, type / to search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://github.com/",
+      "action": "TYPE element[26] -> type 'language:Ruby stars:>=1000' into the text field 'Search or jump to' and press Enter | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://github.com/search?q=language%3ARuby+stars%3A%3E%3D1000&type=repositories",
+      "action": "CLICK element[66] -> click the link 'rails/rails' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://github.com/rails/rails",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://github.com/rails/rails",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://github.com/rails/rails",
+      "action": "TASK_COMPLETE -> ANSWER: Found a qualifying Ruby repository on GitHub starting directly from https://github.com/ (using GitHub's search for `language:Ruby stars:>=1000`):\n\n- **Repository:** `rails/rails` (Ruby on Rails)\n- **URL:** https://github.com/rails/rails\n- **Language:** Ruby (98.1%, verified in the repository's Languages section)\n- **Stars:** 59.2k (59,222 stars — well above the 1,000-star minimum)\n- **Last updated:** Within the past 3 days (GitHub search showed \"Updated 1 hour ago\"; the repository page confirmed latest commit `e21ce57` \"Merge pull request #60179 from rails/fxn/assert-true-and-false\" from **2 hours ago** on Dec 6, 2026)",
+      "thought": null
+    }
+  ]
+}

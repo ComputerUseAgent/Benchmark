@@ -1,0 +1,112 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "ArXiv--33",
+  "task": "Query ArXiv for the latest research article in the category of Systems and Control under Computer Science. Summarize the main objective or hypothesis presented in the paper and provide the names of the authors.",
+  "agent_final_answer": "Started from https://arxiv.org/ and navigated via Computer Science → Systems and Control (`/list/cs.SY/recent`, which is aliased on ArXiv to `eess.SY`). Verified against both `/list/cs.SY/recent` and `/list/cs.SY/new` (covering all 18 new submissions and 12 cross-lists announced on Fri, 4 Dec 2026) that the latest research article is:\n\n- **Title:** How and Why to Train Your Control Barrier-Value Function\n- **arXiv ID / URL:** `arXiv:2612.06244` (https://arxiv.org/abs/2612.06244?context=cs.SY)\n- **Category:** Systems and Control (`cs.SY` / `eess.SY`)\n- **Submitted / Announced:** Thu, 3 Dec 2026 18:40:01 UTC (announced Fri, 4 Dec 2026)\n\n### Authors\n- Manuel Hess\n- Matthew Kim\n- Dylan Hirsch\n- Azra Begzadic\n- Jorge Cortes\n- Soeren Hohmann\n- Sylvia Herbert\n\n### Summary of Main Objective and Hypothesis\n- **Problem:** Approximation errors in learned Control Barrier Functions (CBFs) can make the Quadratic Program (QP) of a safety filter infeasible. Relaxing the barrier condition with a slack variable restores feasibility, but can allow the system to drift toward obstacles—a trade-off to which standard Hamilton-Jacobi (HJ) reachability and reinforcement learning (RL) CBF methods are especially vulnerable because they lack recovery guarantees outside the certified safe set.\n- **Core Hypothesis & Main Objective:** The paper proposes using RL to learn **Control Barrier-Value Functions (CBVFs)** instead of standard CBFs, hypothesizing and demonstrating that CBVFs ease this feasibility-vs.-safety (slack-drift) trade-off due to their desirable recovery properties outside the certified set.\n- **Approach & Validation:** Because the Bellman equation for CBVFs does not contract, the authors solve it with finite-horizon RL to obtain a time-dependent value function, then freeze the learned value function at a time selected via empirical residuals to produce a time-invariant safety filter. They also theoretically derive the amount of obstacle padding required to preserve safety given a slack value and an upper bound on learning error, illustrating the benefit on a Dubins car example and demonstrating scalability and competitive performance on systems with up to 16 states.",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://arxiv.org/",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://arxiv.org/",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://arxiv.org/",
+      "action": "CLICK element[114] -> click the link 'Computing Research Repository Systems and Control' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://arxiv.org/list/cs.SY/recent",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/list/cs.SY/recent in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://arxiv.org/abs/2612.06244",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/abs/2612.06244 in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://arxiv.org/abs/2612.06244",
+      "action": "CLICK element[30] -> click the link 'next >' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://arxiv.org/prevnext?id=2612.06244&function=next&context=eess.SY",
+      "action": "page -> GO_BACK -> go back to the previous page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://arxiv.org/list/cs.SY/new",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/list/cs.SY/new in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://arxiv.org/list/cs.SY/new",
+      "action": "CLICK element[11] -> click the link 'Replacements' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://arxiv.org/list/cs.SY/new",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://arxiv.org/abs/2612.06244",
+      "action": "page -> NAVIGATE -> switch to the open tab [2] ('[2612.06244] How and Why to Train Your Control Barrier-Valu…') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://arxiv.org/abs/2612.06244",
+      "action": "CLICK element[37] -> click the link 'cs.SY' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://arxiv.org/abs/2612.06244?context=cs.SY",
+      "action": "TASK_COMPLETE -> ANSWER: Started from https://arxiv.org/ and navigated via Computer Science → Systems and Control (`/list/cs.SY/recent`, which is aliased on ArXiv to `eess.SY`). Verified against both `/list/cs.SY/recent` and `/list/cs.SY/new` (covering all 18 new submissions and 12 cross-lists announced on Fri, 4 Dec 2026) that the latest research article is:\n\n- **Title:** How and Why to Train Your Control Barrier-Value Function\n- **arXiv ID / URL:** `arXiv:2612.06244` (https://arxiv.org/abs/2612.06244?context=cs.SY)\n- **Category:** Systems and Control (`cs.SY` / `eess.SY`)\n- **Submitted / Announced:** Thu, 3 Dec 2026 18:40:01 UTC (announced Fri, 4 Dec 2026)\n\n### Authors\n- Manuel Hess\n- Matthew Kim\n- Dylan Hirsch\n- Azra Begzadic\n- Jorge Cortes\n- Soeren Hohmann\n- Sylvia Herbert\n\n### Summary of Main Objective and Hypothesis\n- **Problem:** Approximation errors in learned Control Barrier Functions (CBFs) can make the Quadratic Program (QP) of a safety filter infeasible. Relaxing the barrier condition with a slack variable restores feasibility, but can allow the system to drift toward obstacles—a trade-off to which standard Hamilton-Jacobi (HJ) reachability and reinforcement learning (RL) CBF methods are especially vulnerable because they lack recovery guarantees outside the certified safe set.\n- **Core Hypothesis & Main Objective:** The paper proposes using RL to learn **Control Barrier-Value Functions (CBVFs)** instead of standard CBFs, hypothesizing and demonstrating that CBVFs ease this feasibility-vs.-safety (slack-drift) trade-off due to their desirable recovery properties outside the certified set.\n- **Approach & Validation:** Because the Bellman equation for CBVFs does not contract, the authors solve it with finite-horizon RL to obtain a time-dependent value function, then freeze the learned value function at a time selected via empirical residuals to produce a time-invariant safety filter. They also theoretically derive the amount of obstacle padding required to preserve safety given a slack value and an upper bound on learning error, illustrating the benefit on a Dubins car example and demonstrating scalability and competitive performance on systems with up to 16 states.",
+      "thought": null
+    }
+  ]
+}

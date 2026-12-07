@@ -80,19 +80,26 @@ Online-Mind2Web has 300 tasks on 136 live websites. AutoCua's browser agent ran 
 
 In the public files each step keeps its url, action and status. The agent's free-text thought for each step is left out (set to `null`).
 
+## WebVoyager
+
+AutoCua on [WebVoyager](https://github.com/MinorJerry/WebVoyager): 608 tasks on 15 live websites, one run from 5 to 7 December 2026 with Gemini 4 Neon.
+
+- [`webvoyager/`](webvoyager/): the Alumnium vanilla judge on GPT-5.5, self-judged. 99.8% (607 / 608), with the 11 dropped tasks listed and explained.
+
 ## Licence and credits
 
 - The results in this repo are licensed under [CC BY 4.0](LICENSE).
 - The task texts come from Online-Mind2Web by the OSU NLP Group (CC BY 4.0). Online-Mind2Web is derived from Mind2Web, so please cite both (below).
 - The Browser Use judge prompt is from [browser-use/online-mind2web](https://github.com/browser-use/online-mind2web), MIT License, Copyright (c) 2026 Browser Use.
 - The WebJudge prompts inside `judge.json` (`system_msg`) are from the Online-Mind2Web code, MIT License, Copyright (c) 2025 OSU Natural Language Processing.
+- The WebVoyager task texts come from [WebVoyager](https://github.com/MinorJerry/WebVoyager) (Apache-2.0), some as updated in [omxyz/webvoyager](https://github.com/omxyz/webvoyager).
 - Other agents' numbers belong to the teams that published them and are linked in the tables above.
 
 Full notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Citation
 
-If you use these results, please cite Online-Mind2Web and Mind2Web.
+If you use these results, please cite Online-Mind2Web and Mind2Web, and WebVoyager for the WebVoyager results.
 
 ```bibtex
 @article{xue2025illusionprogressassessingcurrent,
@@ -112,5 +119,12 @@ If you use these results, please cite Online-Mind2Web and Mind2Web.
   title = {Mind2Web: Towards a Generalist Agent for the Web},
   volume = {36},
   year = {2023}
+}
+
+@article{he2024webvoyager,
+  title={WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models},
+  author={He, Hongliang and Yao, Wenlin and Ma, Kaixin and Yu, Wenhao and Dai, Yong and Zhang, Hongming and Lan, Zhenzhong and Yu, Dong},
+  journal={arXiv preprint arXiv:2401.13919},
+  year={2024}
 }
 ```

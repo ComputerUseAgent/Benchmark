@@ -1,0 +1,17 @@
+{
+  "task_id": "ArXiv--14",
+  "webvoyager_id": "ArXiv--14",
+  "judge": "WebVoyager auto-eval prompt with Alumnium's current-year lines (Alumnium vanilla)",
+  "model": "gpt-5.5",
+  "max_imgs": 1,
+  "task": "On ArXiv, how many articles have 'SimCSE' in the article and are originally announced in October 2023?",
+  "answer": "There are **4** articles on ArXiv that have `'SimCSE'` in the article (`All fields`, `all=SimCSE`) and were **originally announced in October 2023**:\n\n1. **arXiv:2310.19349** — *Japanese SimCSE Technical Report* (Submitted 30 October, 2023; originally announced October 2023)\n2. **arXiv:2310.17690** — *Non-contrastive sentence representations via self-supervision* (Submitted 26 October, 2023; originally announced October 2023)\n3. **arXiv:2310.10962** — *Large Language Models can Contrastively Refine their Generation for Better Sentence Representation Learning* (v1 submitted 16 October, 2023; originally announced October 2023)\n4. **arXiv:2310.06918** — *Improving Contrastive Learning of Sentence Embeddings with Focal-InfoNCE* (v1 submitted 10 October, 2023; originally announced October 2023)\n\n**Verification notes:**\n- Started from `https://arxiv.org/` and used ArXiv Advanced Search (`terms-0-field=all`, `terms-0-term=SimCSE`, `date-date_type=announced_date_first`, all subjects included).\n- Verified in two ways: (1) querying all of 2023 (`2023-01` to `2023-12`, 17 results sorted newest-first) showed exactly these 4 October 2023 articles strictly between #1 (`arXiv:2311.03881`, November 2023) and #6 (`arXiv:2309.13080`, September 2023); and (2) querying `2023-10` to `2023-11` (`announced_date_first`, where ArXiv treats the upper-bound month exclusively—`2023-10` to `2023-10` returns 0) directly returned `Showing 1–4 of 4 results`, all originally announced in October 2023.\n- Also checked ArXiv's separate Full Text Search (`search.arxiv.org`), which has no date/announcement-date filter and caps date-sorted results at 200 recent hits, so `All fields` in ArXiv Advanced Search is the broadest searchable scope supporting the October 2023 announcement-date filter.",
+  "screenshots": [
+    "0029.jpg"
+  ],
+  "judged_at": "2026-12-06T04:52:14",
+  "predicted_label": 1,
+  "verdict": "SUCCESS",
+  "response": "The task asked for the number of ArXiv articles containing “SimCSE” and originally announced in October 2023.\n\nThe result response gives a clear count: **4** articles, and lists four ArXiv IDs with titles and announcement dates. The screenshot supports this by showing ArXiv search results numbered **3** and **4**, both containing highlighted “SimCSE” in the abstract and both marked as “originally announced October 2023.” It also partially shows another October 2023 result above, consistent with the response’s list. Although the screenshot does not show the search header or all four entries, the response provides the missing details and there is no contradiction between the screenshot and response.\n\nThe response directly answers the question and includes reasonable verification details about using ArXiv Advanced Search with the announced-date filter.\n\n**Verdict: SUCCESS**",
+  "judge_called": true
+}

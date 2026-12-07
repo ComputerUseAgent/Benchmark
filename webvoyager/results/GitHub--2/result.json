@@ -1,0 +1,72 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "GitHub--2",
+  "task": "Look for the trending Python repositories on GitHub with most stars.",
+  "agent_final_answer": "Started at https://github.com/, navigated to GitHub Trending Repositories (https://github.com/trending), and filtered by Language: Python (https://github.com/trending/python?since=daily, default Date range: Today, Spoken Language: Any).\n\nNote: GitHub's Trending page does not provide a built-in \"Most stars\" sort control (only Spoken Language, Language, and Date range), so all 14 trending Python repositories listed today were collected and verified to rank them by star count.\n\n### Trending Python Repositories on GitHub Today — Ranked by Total Stars\n1. **nextlevelbuilder/ui-ux-pro-max-skill** — **159,262 stars** (536 stars today, 16,768 forks)\n   - https://github.com/nextlevelbuilder/ui-ux-pro-max-skill\n   - An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.\n2. **debpalash/VoiceStudio** — **123,396 stars** (738 stars today — #1 by stars today, 13,822 forks)\n   - https://github.com/debpalash/VoiceStudio\n   - VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.\n3. **karpathy/autoresearch** — **101,379 stars** (246 stars today, 13,879 forks)\n   - https://github.com/karpathy/autoresearch\n   - AI agents running research on single-GPU nanochat training automatically.\n4. **datawhalechina/hello-agents** — **88,776 stars** (69 stars today, 11,098 forks)\n   - https://github.com/datawhalechina/hello-agents\n   - 📚 《从零开始构建智能体》——从零开始的智能体原理与实践教程.\n5. **unslothai/unsloth** — **81,080 stars** (175 stars today, 7,628 forks)\n   - https://github.com/unslothai/unsloth\n   - Local UI to run and train LLMs and diffusion models (GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX, etc.).\n6. **Alishahryar1/free-claude-code** — **77,066 stars** (388 stars today, 12,012 forks) — https://github.com/Alishahryar1/free-claude-code\n7. **ayghri/i-have-adhd** — **64,591 stars** (338 stars today, 3,802 forks) — https://github.com/ayghri/i-have-adhd\n8. **jundot/omlx** — **24,394 stars** (75 stars today, 2,311 forks) — https://github.com/jundot/omlx\n9. **andrewyng/openworker** — **20,691 stars** (456 stars today, 3,014 forks) — https://github.com/andrewyng/openworker\n10. **AgriciDaniel/claude-obsidian** — **16,969 stars** (25 stars today, 1,655 forks) — https://github.com/AgriciDaniel/claude-obsidian\n11. **Jakeschincariol/instagram-agent-skill** — **12,188 stars** (185 stars today, 1,891 forks) — https://github.com/Jakeschincariol/instagram-agent-skill\n12. **ethanplusai/sellbird** — **8,477 stars** (180 stars today, 1,782 forks) — https://github.com/ethanplusai/sellbird\n13. **lightseekorg/tokenspeed** — **3,024 stars** (9 stars today, 444 forks) — https://github.com/lightseekorg/tokenspeed\n14. **figma/mcp-server-guide** — **2,337 stars** (36 stars today, 257 forks) — https://github.com/figma/mcp-server-guide\n\n### Top 5 by Stars Gained Today\n1. **debpalash/VoiceStudio** — **738 stars today** (123,396 total)\n2. **nextlevelbuilder/ui-ux-pro-max-skill** — **536 stars today** (159,262 total)\n3. **andrewyng/openworker** — **456 stars today** (20,691 total)\n4. **Alishahryar1/free-claude-code** — **388 stars today** (77,066 total)\n5. **ayghri/i-have-adhd** — **338 stars today** (64,591 total)",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://github.com/",
+      "action": "page -> NAVIGATE -> open https://github.com/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://github.com/trending",
+      "action": "page -> NAVIGATE -> open https://github.com/trending in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://github.com/trending",
+      "action": "CLICK element[27] -> click the button 'Language: Any' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://github.com/trending",
+      "action": "TYPE element[29] -> type 'Python' into the text field 'Type or choose a language' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://github.com/trending/python?since=daily",
+      "action": "page -> NAVIGATE -> open https://github.com/trending/python?since=daily in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://github.com/trending/python?since=daily",
+      "action": "RUN_SCRIPT page -> run a script on the page: const a = document.querySelector('main article h2 a, main h2 a'); const up = []; for (let e = a; e… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://github.com/trending/python?since=daily",
+      "action": "RUN_SCRIPT page -> read the page with a scrape script: const all = [...document.body.querySelectorAll('main article.Box-row')]; const num = s => { const m… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://github.com/trending/python?since=daily",
+      "action": "TASK_COMPLETE -> ANSWER: Started at https://github.com/, navigated to GitHub Trending Repositories (https://github.com/trending), and filtered by Language: Python (https://github.com/trending/python?since=daily, default Date range: Today, Spoken Language: Any).\n\nNote: GitHub's Trending page does not provide a built-in \"Most stars\" sort control (only Spoken Language, Language, and Date range), so all 14 trending Python repositories listed today were collected and verified to rank them by star count.\n\n### Trending Python Repositories on GitHub Today — Ranked by Total Stars\n1. **nextlevelbuilder/ui-ux-pro-max-skill** — **159,262 stars** (536 stars today, 16,768 forks)\n   - https://github.com/nextlevelbuilder/ui-ux-pro-max-skill\n   - An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.\n2. **debpalash/VoiceStudio** — **123,396 stars** (738 stars today — #1 by stars today, 13,822 forks)\n   - https://github.com/debpalash/VoiceStudio\n   - VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.\n3. **karpathy/autoresearch** — **101,379 stars** (246 stars today, 13,879 forks)\n   - https://github.com/karpathy/autoresearch\n   - AI agents running research on single-GPU nanochat training automatically.\n4. **datawhalechina/hello-agents** — **88,776 stars** (69 stars today, 11,098 forks)\n   - https://github.com/datawhalechina/hello-agents\n   - 📚 《从零开始构建智能体》——从零开始的智能体原理与实践教程.\n5. **unslothai/unsloth** — **81,080 stars** (175 stars today, 7,628 forks)\n   - https://github.com/unslothai/unsloth\n   - Local UI to run and train LLMs and diffusion models (GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX, etc.).\n6. **Alishahryar1/free-claude-code** — **77,066 stars** (388 stars today, 12,012 forks) — https://github.com/Alishahryar1/free-claude-code\n7. **ayghri/i-have-adhd** — **64,591 stars** (338 stars today, 3,802 forks) — https://github.com/ayghri/i-have-adhd\n8. **jundot/omlx** — **24,394 stars** (75 stars today, 2,311 forks) — https://github.com/jundot/omlx\n9. **andrewyng/openworker** — **20,691 stars** (456 stars today, 3,014 forks) — https://github.com/andrewyng/openworker\n10. **AgriciDaniel/claude-obsidian** — **16,969 stars** (25 stars today, 1,655 forks) — https://github.com/AgriciDaniel/claude-obsidian\n11. **Jakeschincariol/instagram-agent-skill** — **12,188 stars** (185 stars today, 1,891 forks) — https://github.com/Jakeschincariol/instagram-agent-skill\n12. **ethanplusai/sellbird** — **8,477 stars** (180 stars today, 1,782 forks) — https://github.com/ethanplusai/sellbird\n13. **lightseekorg/tokenspeed** — **3,024 stars** (9 stars today, 444 forks) — https://github.com/lightseekorg/tokenspeed\n14. **figma/mcp-server-guide** — **2,337 stars** (36 stars today, 257 forks) — https://github.com/figma/mcp-server-guide\n\n### Top 5 by Stars Gained Today\n1. **debpalash/VoiceStudio** — **738 stars today** (123,396 total)\n2. **nextlevelbuilder/ui-ux-pro-max-skill** — **536 stars today** (159,262 total)\n3. **andrewyng/openworker** — **456 stars today** (20,691 total)\n4. **Alishahryar1/free-claude-code** — **388 stars today** (77,066 total)\n5. **ayghri/i-have-adhd** — **338 stars today** (64,591 total)",
+      "thought": null
+    }
+  ]
+}

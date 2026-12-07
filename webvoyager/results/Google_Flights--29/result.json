@@ -1,0 +1,264 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Google_Flights--29",
+  "task": "Compare the prices and total travel time of non-stop flights from Mexico City to Frankfurt, departing on July 5, 2027, and returning on July 15, 2027.",
+  "agent_final_answer": "On Google Flights (Round trip, Economy, 1 adult, Nonstop filter applied) for **Mexico City to Frankfurt (FRA)** departing **Monday, July 5, 2027** and returning **Thursday, July 15, 2027**, there is **only 1 non-stop flight option in each direction**, both operated by **Lufthansa** (so there are no competing non-stop airlines to compare on travel time, while 4 booking providers offer different prices for this itinerary):\n\n### Non-Stop Itinerary & Travel Time\n- **Outbound (Mon, Jul 5, 2027): Lufthansa LH 499** (Economy, Boeing 747)\n  - **Departure:** 7:50 PM from Mexico City International Airport Benito Juárez (MEX)\n  - **Arrival:** 2:50 PM+1 (Tue, Jul 6, 2027) at Frankfurt Airport (FRA)\n  - **Travel time:** **11 hr** (Nonstop, overnight; noted as often delayed by 30+ min; 623 kg CO2e)\n- **Return (Thu, Jul 15, 2027): Lufthansa LH 498** (Economy, Boeing 747)\n  - **Departure:** 1:30 PM from Frankfurt Airport (FRA)\n  - **Arrival:** 5:30 PM (Thu, Jul 15, 2027) at Mexico City International Airport Benito Juárez (MEX)\n  - **Travel time:** **12 hr** (Nonstop; 633 kg CO2e)\n- **Total Round-Trip Travel Time:** **23 hr** (11 hr outbound + 12 hr return)\n\n### Price Comparison (Round Trip, Economy, 1 Adult — taxes & fees included)\n*Baggage noted on Google Flights: 1 free carry-on; 1st checked bag $176.*\n1. **Gotogate:** **$1,437** *(tied for lowest total price)*\n2. **Flightnetwork:** **$1,437** *(tied for lowest total price)*\n3. **Lufthansa (Airline direct):** **$1,446** *(equiv. MX$28,565 — +$9 vs. lowest OTA; headline price shown on search results)*\n4. **Travomint:** **$1,603** *(equiv. MX$31,682 — +$166 vs. lowest OTA, +$157 vs. Lufthansa direct)*\n\n**Price insights:** Google Flights rates **$1,437** as **typical** for Economy (similar trips to Frankfurt am Main usually cost **$1,300–$2,100**).\n\n*(Note: Searching the generic city entity \"Frankfurt am Main\" on Google Flights returned a persistent \"Oops, something went wrong.\" error, while searching Mexico City to Frankfurt Airport `FRA` returned the verified results above.)*",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.google.com/travel/flights/",
+      "action": "page -> NAVIGATE -> open https://www.google.com/travel/flights/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.google.com/travel/flights/",
+      "action": "TYPE element[16] -> type 'Mexico City' into the text field 'Where from?' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.google.com/travel/flights/",
+      "action": "CLICK element[17] -> click the text field 'Where from?' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.google.com/travel/flights/",
+      "action": "CLICK element[23] -> click the option 'Mexico City, Mexico' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.google.com/travel/flights/",
+      "action": "CLICK element[18] -> click the text field 'Where to?' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoOagwIAxIIL20vMDRzcWoaDnIMCAMSCC9tLzA0c3FqQAFIAXABggELCP___________wGYAQE&tfu=KgIIAw",
+      "action": "TYPE element[19] -> type 'Frankfurt' into the text field 'Where to?' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoOagwIAxIIL20vMDRzcWoaDnIMCAMSCC9tLzA0c3FqQAFIAXABggELCP___________wGYAQE&tfu=KgIIAw",
+      "action": "CLICK element[23] -> click the option 'Frankfurt am Main, Germany' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoOagwIAxIIL20vMDRzcWoaDnIMCAMSCC9tLzA0c3FqQAFIAXABggELCP___________wGYAQE&tfu=KgIIAw",
+      "action": "CLICK element[36] -> click the text field 'Departure' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARocagwIAxIIL20vMDRzcWpyDAgDEggvbS8wMnowahocagwIAxIIL20vMDJ6MGpyDAgDEggvbS8wNHNxakABSAFwAYIBCwj___________8BmAEB&tfu=KgIIAw",
+      "action": "CLICK element[101] -> click the button 'Next' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARocagwIAxIIL20vMDRzcWpyDAgDEggvbS8wMnowahocagwIAxIIL20vMDJ6MGpyDAgDEggvbS8wNHNxakABSAFwAYIBCwj___________8BmAEB&tfu=KgIIAw",
+      "action": "CLICK element[101] -> click the button 'Next' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARocagwIAxIIL20vMDRzcWpyDAgDEggvbS8wMnowahocagwIAxIIL20vMDJ6MGpyDAgDEggvbS8wNHNxakABSAFwAYIBCwj___________8BmAEB&tfu=KgIIAw",
+      "action": "CLICK element[101] -> click the button 'Next' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARocagwIAxIIL20vMDRzcWpyDAgDEggvbS8wMnowahocagwIAxIIL20vMDJ6MGpyDAgDEggvbS8wNHNxakABSAFwAYIBCwj___________8BmAEB&tfu=KgIIAw",
+      "action": "CLICK element[269] -> click the button 'Next' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARocagwIAxIIL20vMDRzcWpyDAgDEggvbS8wMnowahocagwIAxIIL20vMDJ6MGpyDAgDEggvbS8wNHNxakABSAFwAYIBCwj___________8BmAEB&tfu=KgIIAw",
+      "action": "CLICK element[269] -> click the button 'Next' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARocagwIAxIIL20vMDRzcWpyDAgDEggvbS8wMnowahocagwIAxIIL20vMDJ6MGpyDAgDEggvbS8wNHNxakABSAFwAYIBCwj___________8BmAEB&tfu=KgIIAw",
+      "action": "CLICK element[269] -> click the button 'Next' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARocagwIAxIIL20vMDRzcWpyDAgDEggvbS8wMnowahocagwIAxIIL20vMDJ6MGpyDAgDEggvbS8wNHNxakABSAFwAYIBCwj___________8BmAEB&tfu=KgIIAw",
+      "action": "CLICK element[161] -> click the gridcell 'Monday, July 5, 2027' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARocagwIAxIIL20vMDRzcWpyDAgDEggvbS8wMnowahocagwIAxIIL20vMDJ6MGpyDAgDEggvbS8wNHNxakABSAFwAYIBCwj___________8BmAEB&tfu=KgIIAw",
+      "action": "CLICK element[171] -> click the gridcell 'Thursday, July 15, 2027' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARocagwIAxIIL20vMDRzcWpyDAgDEggvbS8wMnowahocagwIAxIIL20vMDJ6MGpyDAgDEggvbS8wNHNxakABSAFwAYIBCwj___________8BmAEB&tfu=KgIIAw",
+      "action": "CLICK element[215] -> click the button 'Done.' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARooEgoyMDI3LTA3LTA1agwIAxIIL20vMDRzcWpyDAgDEggvbS8wMnowahooEgoyMDI3LTA3LTE1agwIAxIIL20vMDJ6MGpyDAgDEggvbS8wNHNxakABSAFwAYIBCwj___________8BmAEB&tfu=KgIIAw",
+      "action": "CLICK element[23] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA3LTA1agwIAxIIL20vMDRzcWpyDAgDEggvbS8wMnowahooEgoyMDI3LTA3LTE1agwIAxIIL20vMDJ6MGpyDAgDEggvbS8wNHNxakABSAFwAYIBCwj___________8BmAEB",
+      "action": "CLICK element[35] -> click the button 'Reload' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA3LTA1agwIAxIIL20vMDRzcWpyDAgDEggvbS8wMnowahooEgoyMDI3LTA3LTE1agwIAxIIL20vMDJ6MGpyDAgDEggvbS8wNHNxakABSAFwAYIBCwj___________8BmAEB",
+      "action": "CLICK element[24] -> click the button 'Stops, Not selected' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA3LTA1agwIAxIIL20vMDRzcWpyDAgDEggvbS8wMnowahooEgoyMDI3LTA3LTE1agwIAxIIL20vMDJ6MGpyDAgDEggvbS8wNHNxakABSAFwAYIBCwj___________8BmAEB",
+      "action": "CLICK element[37] -> click the LabelText 'Nonstop only' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA3LTA1agwIAxIIL20vMDRzcWpyDAgDEggvbS8wMnowahooEgoyMDI3LTA3LTE1agwIAxIIL20vMDJ6MGpyDAgDEggvbS8wNHNxakABSAFwAYIBCwj___________8BmAEB",
+      "action": "CLICK element[34] -> click the button 'Close dialog' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTA1KABqDAgDEggvbS8wNHNxanIMCAMSCC9tLzAyejBqGioSCjIwMjctMDctMTUoAGoMCAMSCC9tLzAyejBqcgwIAxIIL20vMDRzcWpAAUgBcAGCAQsI____________AZgBAQ&tfu=EgYIABAAGAA",
+      "action": "page -> REFRESH -> reload the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 23,
+      "screenshot": "0023.jpg",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FRA+from+MEX+on+2027-07-05+through+2027-07-15+nonstop",
+      "action": "page -> NAVIGATE -> open https://www.google.com/travel/flights?q=Flights+to+FRA+from+MEX+on+2027-07-05+through+2027-07-15+nonstop in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 24,
+      "screenshot": "0024.jpg",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FRA+from+MEX+on+2027-07-05+through+2027-07-15+nonstop",
+      "action": "CLICK element[82] -> click the button 'Flight details. Leaves Mexico City International Airport Benito Juárez at 7:50…' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 25,
+      "screenshot": "0025.jpg",
+      "url": "https://www.google.com/travel/flights?q=Flights+to+FRA+from+MEX+on+2027-07-05+through+2027-07-15+nonstop",
+      "action": "CLICK element[78] -> click the button 'Select flight' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 26,
+      "screenshot": "0026.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhpGEgoyMDI3LTA3LTA1Ih8KA01FWBIKMjAyNy0wNy0wNRoDRlJBKgJMSDIDNDk5KABqDAgCEggvbS8wNHNxanIHCAESA0ZSQRolEgoyMDI3LTA3LTE1KABqBwgBEgNGUkFyDAgCEggvbS8wNHNxakABSAFwAYIBCwj___________8BmAEB&tfu=CmxDalJJVUZwamQwTnNTMGRIVlZsQlQxRTRMVUZDUnkwdExTMHRMUzB0TFMxMmQyRnJPRUZCUVVGQlIzTldZMDVaUXkwdFUydEJFZ1ZNU0RRNU9Sb0xDUHJvQ0JBQ0dnTlZVMFE0SEhENjZBZz0SAggAIgA",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 27,
+      "screenshot": "0027.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhpGEgoyMDI3LTA3LTA1Ih8KA01FWBIKMjAyNy0wNy0wNRoDRlJBKgJMSDIDNDk5KABqDAgCEggvbS8wNHNxanIHCAESA0ZSQRolEgoyMDI3LTA3LTE1KABqBwgBEgNGUkFyDAgCEggvbS8wNHNxakABSAFwAYIBCwj___________8BmAEB&tfu=CmxDalJJVUZwamQwTnNTMGRIVlZsQlQxRTRMVUZDUnkwdExTMHRMUzB0TFMxMmQyRnJPRUZCUVVGQlIzTldZMDVaUXkwdFUydEJFZ1ZNU0RRNU9Sb0xDUHJvQ0JBQ0dnTlZVMFE0SEhENjZBZz0SAggAIgA",
+      "action": "CLICK element[63] -> click the button 'Flight details. Leaves Frankfurt Airport at 1:30 PM on Thursday, July 15 and ar…' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 28,
+      "screenshot": "0028.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhpGEgoyMDI3LTA3LTA1Ih8KA01FWBIKMjAyNy0wNy0wNRoDRlJBKgJMSDIDNDk5KABqDAgCEggvbS8wNHNxanIHCAESA0ZSQRolEgoyMDI3LTA3LTE1KABqBwgBEgNGUkFyDAgCEggvbS8wNHNxakABSAFwAYIBCwj___________8BmAEB&tfu=CmxDalJJVUZwamQwTnNTMGRIVlZsQlQxRTRMVUZDUnkwdExTMHRMUzB0TFMxMmQyRnJPRUZCUVVGQlIzTldZMDVaUXkwdFUydEJFZ1ZNU0RRNU9Sb0xDUHJvQ0JBQ0dnTlZVMFE0SEhENjZBZz0SAggAIgA",
+      "action": "CLICK element[61] -> click the button 'Select flight' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 29,
+      "screenshot": "0029.jpg",
+      "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpGEgoyMDI3LTA3LTA1Ih8KA01FWBIKMjAyNy0wNy0wNRoDRlJBKgJMSDIDNDk5KABqDAgCEggvbS8wNHNxanIHCAESA0ZSQRpGEgoyMDI3LTA3LTE1Ih8KA0ZSQRIKMjAyNy0wNy0xNRoDTUVYKgJMSDIDNDk4KABqBwgBEgNGUkFyDAgCEggvbS8wNHNxakABSAFwAYIBCwj___________8BmAEB&tfu=CnBDalJJY1ZGaFlWWjNRMlZHVWtWQlMwZHRUWGRDUnkwdExTMHRMUzB0TFhaMGFtSXhOa0ZCUVVGQlIzTldZMVozVGtSNk1HdEJFZ2RNU0RRNU9DTXhHZ3NJK2VnSUVBSWFBMVZUUkRnY2NQbm9DQT09EgIIACIA",
+      "action": "WAIT page -> wait 3 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 30,
+      "screenshot": "0030.jpg",
+      "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpGEgoyMDI3LTA3LTA1Ih8KA01FWBIKMjAyNy0wNy0wNRoDRlJBKgJMSDIDNDk5KABqDAgCEggvbS8wNHNxanIHCAESA0ZSQRpGEgoyMDI3LTA3LTE1Ih8KA0ZSQRIKMjAyNy0wNy0xNRoDTUVYKgJMSDIDNDk4KABqBwgBEgNGUkFyDAgCEggvbS8wNHNxakABSAFwAYIBCwj___________8BmAEB&tfu=CnBDalJJY1ZGaFlWWjNRMlZHVWtWQlMwZHRUWGRDUnkwdExTMHRMUzB0TFhaMGFtSXhOa0ZCUVVGQlIzTldZMVozVGtSNk1HdEJFZ2RNU0RRNU9DTXhHZ3NJK2VnSUVBSWFBMVZUUkRnY2NQbm9DQT09EgIIACIA",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 31,
+      "screenshot": "0031.jpg",
+      "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpGEgoyMDI3LTA3LTA1Ih8KA01FWBIKMjAyNy0wNy0wNRoDRlJBKgJMSDIDNDk5KABqDAgCEggvbS8wNHNxanIHCAESA0ZSQRpGEgoyMDI3LTA3LTE1Ih8KA0ZSQRIKMjAyNy0wNy0xNRoDTUVYKgJMSDIDNDk4KABqBwgBEgNGUkFyDAgCEggvbS8wNHNxakABSAFwAYIBCwj___________8BmAEB&tfu=CnBDalJJY1ZGaFlWWjNRMlZHVWtWQlMwZHRUWGRDUnkwdExTMHRMUzB0TFhaMGFtSXhOa0ZCUVVGQlIzTldZMVozVGtSNk1HdEJFZ2RNU0RRNU9DTXhHZ3NJK2VnSUVBSWFBMVZUUkRnY2NQbm9DQT09EgIIACIA",
+      "action": "TASK_COMPLETE -> ANSWER: On Google Flights (Round trip, Economy, 1 adult, Nonstop filter applied) for **Mexico City to Frankfurt (FRA)** departing **Monday, July 5, 2027** and returning **Thursday, July 15, 2027**, there is **only 1 non-stop flight option in each direction**, both operated by **Lufthansa** (so there are no competing non-stop airlines to compare on travel time, while 4 booking providers offer different prices for this itinerary):\n\n### Non-Stop Itinerary & Travel Time\n- **Outbound (Mon, Jul 5, 2027): Lufthansa LH 499** (Economy, Boeing 747)\n  - **Departure:** 7:50 PM from Mexico City International Airport Benito Juárez (MEX)\n  - **Arrival:** 2:50 PM+1 (Tue, Jul 6, 2027) at Frankfurt Airport (FRA)\n  - **Travel time:** **11 hr** (Nonstop, overnight; noted as often delayed by 30+ min; 623 kg CO2e)\n- **Return (Thu, Jul 15, 2027): Lufthansa LH 498** (Economy, Boeing 747)\n  - **Departure:** 1:30 PM from Frankfurt Airport (FRA)\n  - **Arrival:** 5:30 PM (Thu, Jul 15, 2027) at Mexico City International Airport Benito Juárez (MEX)\n  - **Travel time:** **12 hr** (Nonstop; 633 kg CO2e)\n- **Total Round-Trip Travel Time:** **23 hr** (11 hr outbound + 12 hr return)\n\n### Price Comparison (Round Trip, Economy, 1 Adult — taxes & fees included)\n*Baggage noted on Google Flights: 1 free carry-on; 1st checked bag $176.*\n1. **Gotogate:** **$1,437** *(tied for lowest total price)*\n2. **Flightnetwork:** **$1,437** *(tied for lowest total price)*\n3. **Lufthansa (Airline direct):** **$1,446** *(equiv. MX$28,565 — +$9 vs. lowest OTA; headline price shown on search results)*\n4. **Travomint:** **$1,603** *(equiv. MX$31,682 — +$166 vs. lowest OTA, +$157 vs. Lufthansa direct)*\n\n**Price insights:** Google Flights rates **$1,437** as **typical** for Economy (similar trips to Frankfurt am Main usually cost **$1,300–$2,100**).\n\n*(Note: Searching the generic city entity \"Frankfurt am Main\" on Google Flights returned a persistent \"Oops, something went wrong.\" error, while searching Mexico City to Frankfurt Airport `FRA` returned the verified results above.)*",
+      "thought": null
+    }
+  ]
+}

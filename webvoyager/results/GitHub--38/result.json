@@ -1,0 +1,192 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "GitHub--38",
+  "task": "Identify and report the most popular (by stars) open-source repo related to cybersecurity on GitHub.",
+  "agent_final_answer": "Starting directly from https://github.com/, I searched and cross-checked GitHub repositories and topics sorted by **Most stars** (`q=cybersecurity`, `topics/cybersecurity`, `q=security`, `topics/security`, and `hacking OR pentesting OR infosec OR osint OR malware`) and inspected the top candidate repositories directly on their GitHub pages.\n\n### Most Popular Open-Source Cybersecurity Repository (under GitHub's `cybersecurity` search & topic, and #1 open-source cybersecurity software tool)\n- **Repository:** `sherlock-project/sherlock`\n- **URL:** https://github.com/sherlock-project/sherlock\n- **Stars:** **121,635** (displayed as `122k` on the repo header) | **Forks:** 13.8k\n- **License / Status:** MIT license, Public (active Python CLI codebase)\n- **Description:** *\"Hunt down social media accounts by username across social networks\"*\n- **Relevant Topics:** `cybersecurity`, `infosec`, `pentesting`, `osint`, `redteam`, `forensics`, `cti`, `information-gathering`, `reconnaissance`\n- **Ranking:** **#1** in both GitHub repository search for `cybersecurity` (207k repos, sorted by Most stars) and GitHub's official `topics/cybersecurity` page (55,290 repos, sorted by Most stars), ahead of #2 `usestrix/strix` (79,393 stars) and #3 `WerWolv/ImHex` (56,212 stars).\n\n### Broader Context (Curated Markdown Resource Lists Under `security` / `hacking` Tags)\nIf non-code curated Markdown awesome-lists tagged `security` / `hacking` (rather than `cybersecurity`) are also counted under \"related to cybersecurity\":\n1. **`trimstray/the-book-of-secret-knowledge`** (https://github.com/trimstray/the-book-of-secret-knowledge) — **264,108 stars** (`264.1k`), 15.1k forks, **MIT license**, Public. A Markdown collection of lists, manuals, cheatsheets, and tools *\"aimed towards System and Network administrators, DevOps, Pentesters, and Security Researchers\"* (broad IT/sysadmin/DevOps + security resource list; tagged `security`, `hacking`, `pentesters`, `security-researchers`, `linux`, `devops`, `sysops`).\n2. **`Hack-with-Github/Awesome-Hacking`** (https://github.com/Hack-with-Github/Awesome-Hacking) — **127,515 stars** (`127.5k`), 11.1k forks, **CC0-1.0 license**, Public. A Markdown collection of awesome lists dedicated specifically *\"for hackers, pentesters and security researchers\"* (tagged `security`, `hacking`, `penetration-testing`, `bug-bounty`, `fuzzing`, `reverse-engineering`).\n\n*(Note: Two higher-starred repositories surfaced in broad `security` searches were inspected and excluded as not primarily cybersecurity repos: `morluto/rea` at 491,458 stars / MIT, whose README describes it as an AI coding-agent reverse-engineering tool for understanding and rebuilding features of apps, games, and websites; and `affaan-m/ECC` at 317,735 stars, a Claude Code AI agent harness.)*",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://github.com/",
+      "action": "page -> NAVIGATE -> open https://github.com/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://github.com/",
+      "action": "CLICK element[12] -> click the button 'Search or jump to, type / to search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://github.com/search?q=cybersecurity&type=repositories&s=stars&o=desc",
+      "action": "page -> NAVIGATE -> open https://github.com/search?q=cybersecurity&type=repositories&s=stars&o=desc in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://github.com/topics/cybersecurity",
+      "action": "page -> NAVIGATE -> open https://github.com/topics/cybersecurity in a new tab | FAILED",
+      "thought": null,
+      "action_status": "FAILED"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://github.com/topics/cybersecurity",
+      "action": "page -> NAVIGATE -> open https://github.com/topics/cybersecurity in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://github.com/topics/cybersecurity",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://github.com/search?q=security&type=repositories&s=stars&o=desc",
+      "action": "page -> NAVIGATE -> open https://github.com/search?q=security&type=repositories&s=stars&o=desc in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://github.com/search?q=security&type=repositories&s=stars&o=desc",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://github.com/morluto/rea",
+      "action": "page -> NAVIGATE -> open https://github.com/morluto/rea in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://github.com/morluto/rea",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://github.com/morluto/rea",
+      "action": "CLICK element[95] -> click the link 'Readme' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://github.com/topics/security",
+      "action": "page -> NAVIGATE -> open https://github.com/topics/security in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://github.com/topics/security",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://github.com/topics/security",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://github.com/search?q=hacking+OR+pentesting+OR+infosec+OR+cyber-security+OR+%22cyber+security%22+OR+malware+OR+osint&type=repositories&s=stars&o=desc",
+      "action": "page -> NAVIGATE -> open https://github.com/search?q=hacking+OR+pentesting+OR+infosec+OR+cyber-security+OR+%22cyber+security%22+OR+malware+OR+osint&type=repositories&s=stars&… in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://github.com/search?q=stars%3A%3E120000&type=repositories&s=stars&o=desc",
+      "action": "page -> NAVIGATE -> open https://github.com/search?q=stars%3A%3E120000&type=repositories&s=stars&o=desc in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://github.com/search?q=hacking+OR+pentesting+OR+infosec+OR+osint+OR+malware&type=repositories&s=stars&o=desc",
+      "action": "page -> NAVIGATE -> open https://github.com/search?q=hacking+OR+pentesting+OR+infosec+OR+osint+OR+malware&type=repositories&s=stars&o=desc in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://github.com/search?q=hacking+OR+pentesting+OR+infosec+OR+osint+OR+malware&type=repositories&s=stars&o=desc",
+      "action": "CLICK element[68] -> click the link 'trimstray/the-book-of-secret-knowledge' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://github.com/trimstray/the-book-of-secret-knowledge",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://github.com/trimstray/the-book-of-secret-knowledge",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://github.com/Hack-with-Github/Awesome-Hacking",
+      "action": "page -> NAVIGATE -> open https://github.com/Hack-with-Github/Awesome-Hacking in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://github.com/sherlock-project/sherlock",
+      "action": "page -> NAVIGATE -> open https://github.com/sherlock-project/sherlock in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://github.com/sherlock-project/sherlock",
+      "action": "TASK_COMPLETE -> ANSWER: Starting directly from https://github.com/, I searched and cross-checked GitHub repositories and topics sorted by **Most stars** (`q=cybersecurity`, `topics/cybersecurity`, `q=security`, `topics/security`, and `hacking OR pentesting OR infosec OR osint OR malware`) and inspected the top candidate repositories directly on their GitHub pages.\n\n### Most Popular Open-Source Cybersecurity Repository (under GitHub's `cybersecurity` search & topic, and #1 open-source cybersecurity software tool)\n- **Repository:** `sherlock-project/sherlock`\n- **URL:** https://github.com/sherlock-project/sherlock\n- **Stars:** **121,635** (displayed as `122k` on the repo header) | **Forks:** 13.8k\n- **License / Status:** MIT license, Public (active Python CLI codebase)\n- **Description:** *\"Hunt down social media accounts by username across social networks\"*\n- **Relevant Topics:** `cybersecurity`, `infosec`, `pentesting`, `osint`, `redteam`, `forensics`, `cti`, `information-gathering`, `reconnaissance`\n- **Ranking:** **#1** in both GitHub repository search for `cybersecurity` (207k repos, sorted by Most stars) and GitHub's official `topics/cybersecurity` page (55,290 repos, sorted by Most stars), ahead of #2 `usestrix/strix` (79,393 stars) and #3 `WerWolv/ImHex` (56,212 stars).\n\n### Broader Context (Curated Markdown Resource Lists Under `security` / `hacking` Tags)\nIf non-code curated Markdown awesome-lists tagged `security` / `hacking` (rather than `cybersecurity`) are also counted under \"related to cybersecurity\":\n1. **`trimstray/the-book-of-secret-knowledge`** (https://github.com/trimstray/the-book-of-secret-knowledge) — **264,108 stars** (`264.1k`), 15.1k forks, **MIT license**, Public. A Markdown collection of lists, manuals, cheatsheets, and tools *\"aimed towards System and Network administrators, DevOps, Pentesters, and Security Researchers\"* (broad IT/sysadmin/DevOps + security resource list; tagged `security`, `hacking`, `pentesters`, `security-researchers`, `linux`, `devops`, `sysops`).\n2. **`Hack-with-Github/Awesome-Hacking`** (https://github.com/Hack-with-Github/Awesome-Hacking) — **127,515 stars** (`127.5k`), 11.1k forks, **CC0-1.0 license**, Public. A Markdown collection of awesome lists dedicated specifically *\"for hackers, pentesters and security researchers\"* (tagged `security`, `hacking`, `penetration-testing`, `bug-bounty`, `fuzzing`, `reverse-engineering`).\n\n*(Note: Two higher-starred repositories surfaced in broad `security` searches were inspected and excluded as not primarily cybersecurity repos: `morluto/rea` at 491,458 stars / MIT, whose README describes it as an AI coding-agent reverse-engineering tool for understanding and rebuilding features of apps, games, and websites; and `affaan-m/ECC` at 317,735 stars, a Claude Code AI agent harness.)*",
+      "thought": null
+    }
+  ]
+}

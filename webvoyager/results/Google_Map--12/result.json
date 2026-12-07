@@ -1,0 +1,184 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Google_Map--12",
+  "task": "Find 5 places that serve burgers near 44012 zip code and sort these 5 places by highest rating.",
+  "agent_final_answer": "Opened https://www.google.com/maps/ directly and searched for \"burgers near 44012\" (Avon Lake, OH 44012). Checked Google Maps' All filters panel (Price, Rating at least, Hours, and Cuisine) and confirmed there is no built-in \"Sort by rating\" control. Verified 5 places near zip code 44012 that serve burgers (all matched Google Maps' Hamburger filter with burger featured photos on their listings) and sorted them from highest rating to lowest rating:\n\n1. **Edacious Kitchen + Bar** — **4.7** (200 reviews)\n   - Category: New American restaurant\n   - Address: 33451 Lake Rd, Avon Lake, OH 44012\n\n2. **Jake's On Lake** — **4.6** (1,803 reviews)\n   - Category: American restaurant (description notes \"Lake Erie perch & burgers\")\n   - Address: 32485 Lake Rd, Avon Lake, OH 44012\n\n3. **Parker's Grille & Tavern** — **4.5** (821 reviews)\n   - Category: Restaurant\n   - Address: 32858 Walker Rd, Avon Lake, OH 44012\n\n4. **3rd Base Bar & Grill** — **4.4** (378 reviews)\n   - Category: Bar & grill\n   - Address: 118 Moore Rd, Avon Lake, OH 44012\n\n5. **Hecks of Avon** — **4.3** (1,155 reviews)\n   - Category: Restaurant\n   - Address: 35546 Detroit Rd, Avon, OH 44011 (immediately adjacent to 44012)",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.google.com/maps/",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.google.com/maps/@40.826095,-73.5683375,7z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[3] -> type 'burgers near 44012' into the text field 'Search Google Maps' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.google.com/maps/@40.826095,-73.5683375,7z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[4] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.google.com/maps/search/burgers+near+44012/@41.4827949,-82.032082,13z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[32] -> click the button 'All filters' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.google.com/maps/search/burgers+near+44012/@41.4827949,-82.032082,13z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[24] -> scroll the radiogroup 'Cuisine' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://www.google.com/maps/search/burgers+near+44012/@41.4827949,-82.032082,13z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[22] -> scroll the radiogroup 'Cuisine' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://www.google.com/maps/search/burgers+near+44012/@41.4827949,-82.032082,13z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[11] -> click the button 'Back' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://www.google.com/maps/search/burgers+near+44012/@41.4827949,-82.032082,13z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[54] -> scroll the link 'Parker's Grille & Tavern' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://www.google.com/maps/search/burgers+near+44012/@41.4827949,-82.032082,13z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[57] -> scroll the link 'Hecks of Avon' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://www.google.com/maps/search/burgers+near+44012/@41.4827949,-82.032082,13z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[45] -> click the link '3rd Base Bar & Grill' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://www.google.com/maps/place/3rd+Base+Bar+%26+Grill/@41.504394,-82.1234477,13z/data=!4m10!1m2!2m1!1sburgers+near+44012!3m6!1s0x8830855dea1fd475:0x95ffdccb7aaa6c3b!8m2!3d41.504394!4d-82.04723!15sChJidXJnZXJzIG5lYXIgNDQwMTJaFCISYnVyZ2VycyBuZWFyIDQ0MDEykgENYmFyX2FuZF9ncmlsbJoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQyNVNkMVJYYUROa01UbE1UbTF6TWxSSFVURk1WVXByVTBjMWNWb3lZeEFC4AEA-gEECF0QMw!16s%2Fg%2F1tctg7n_?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[63] -> scroll the link 'Hecks of Avon' up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://www.google.com/maps/place/3rd+Base+Bar+%26+Grill/@41.504394,-82.1234477,13z/data=!4m10!1m2!2m1!1sburgers+near+44012!3m6!1s0x8830855dea1fd475:0x95ffdccb7aaa6c3b!8m2!3d41.504394!4d-82.04723!15sChJidXJnZXJzIG5lYXIgNDQwMTJaFCISYnVyZ2VycyBuZWFyIDQ0MDEykgENYmFyX2FuZF9ncmlsbJoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQyNVNkMVJYYUROa01UbE1UbTF6TWxSSFVURk1WVXByVTBjMWNWb3lZeEFC4AEA-gEECF0QMw!16s%2Fg%2F1tctg7n_?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[55] -> click the link 'Jake's On Lake' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://www.google.com/maps/place/Jake's+On+Lake/@41.504394,-82.1234477,13z/data=!4m10!1m2!2m1!1sburgers+near+44012!3m6!1s0x88308fafcfbbcea9:0xeeaf892fc4913e55!8m2!3d41.513449!4d-82.005831!15sChJidXJnZXJzIG5lYXIgNDQwMTJaFCISYnVyZ2VycyBuZWFyIDQ0MDEykgETYW1lcmljYW5fcmVzdGF1cmFudJoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQydEdjMDFHVG1sT00wSkZWRVk1VEUxNldtNWFNVW95VkVWYWNrOUhZeEFC4AEA-gEECAAQKw!16s%2Fg%2F1tq8k5vn?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[57] -> click the link 'Parker's Grille & Tavern' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://www.google.com/maps/place/Parker's+Grille+%26+Tavern/@41.504394,-82.1234477,13z/data=!4m10!1m2!2m1!1sburgers+near+44012!3m6!1s0x88308fe88d480241:0x51ac9585b1ddb67c!8m2!3d41.495123!4d-82.0222371!15sChJidXJnZXJzIG5lYXIgNDQwMTJaFCISYnVyZ2VycyBuZWFyIDQ0MDEykgEKcmVzdGF1cmFudJoBI0NoWkRTVWhOTUc5blMwVkpRMEZuU1VOc01YRjFVMlpuRUFF4AEA-gEECHUQQQ!16s%2Fg%2F12qhcp2x5?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[65] -> click the link 'Legacy Restaurant & Grille' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://www.google.com/maps/place/Legacy+Restaurant+%26+Grille/@41.504394,-82.1234477,13z/data=!4m10!1m2!2m1!1sburgers+near+44012!3m6!1s0x8830902b1bf38c1d:0xf93956b2a31c18d4!8m2!3d41.479646!4d-82.0001775!15sChJidXJnZXJzIG5lYXIgNDQwMTJaFCISYnVyZ2VycyBuZWFyIDQ0MDEykgETYW1lcmljYW5fcmVzdGF1cmFudJoBJENoZERTVWhOTUc5blMwVkpRMEZuU1VNek1EUTJNR3RSUlJBQuABAPoBBAgAED0!16s%2Fg%2F1vpfk58s?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[83] -> click the tab 'Reviews for Legacy Restaurant & Grille' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://www.google.com/maps/place/Legacy+Restaurant+%26+Grille/@41.504394,-82.1234477,13z/data=!4m10!1m2!2m1!1sburgers+near+44012!3m6!1s0x8830902b1bf38c1d:0xf93956b2a31c18d4!8m2!3d41.479646!4d-82.0001775!15sChJidXJnZXJzIG5lYXIgNDQwMTJaFCISYnVyZ2VycyBuZWFyIDQ0MDEykgETYW1lcmljYW5fcmVzdGF1cmFudJoBJENoZERTVWhOTUc5blMwVkpRMEZuU1VNek1EUTJNR3RSUlJBQuABAPoBBAgAED0!16s%2Fg%2F1vpfk58s?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[52] -> scroll the link 'Jake's On Lake' up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://www.google.com/maps/place/Legacy+Restaurant+%26+Grille/@41.504394,-82.1234477,13z/data=!4m12!1m2!2m1!1sburgers+near+44012!3m8!1s0x8830902b1bf38c1d:0xf93956b2a31c18d4!8m2!3d41.479646!4d-82.0001775!9m1!1b1!15sChJidXJnZXJzIG5lYXIgNDQwMTJaFCISYnVyZ2VycyBuZWFyIDQ0MDEykgETYW1lcmljYW5fcmVzdGF1cmFudJoBJENoZERTVWhOTUc5blMwVkpRMEZuU1VNek1EUTJNR3RSUlJBQuABAPoBBAgAED0!16s%2Fg%2F1vpfk58s?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[94] -> click the button 'Search reviews' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://www.google.com/maps/place/Legacy+Restaurant+%26+Grille/@41.504394,-82.1234477,13z/data=!4m12!1m2!2m1!1sburgers+near+44012!3m8!1s0x8830902b1bf38c1d:0xf93956b2a31c18d4!8m2!3d41.479646!4d-82.0001775!9m1!1b1!15sChJidXJnZXJzIG5lYXIgNDQwMTJaFCISYnVyZ2VycyBuZWFyIDQ0MDEykgETYW1lcmljYW5fcmVzdGF1cmFudJoBJENoZERTVWhOTUc5blMwVkpRMEZuU1VNek1EUTJNR3RSUlJBQuABAPoBBAgAED0!16s%2Fg%2F1vpfk58s?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[7] -> click the button 'Dismiss' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://www.google.com/maps/place/Legacy+Restaurant+%26+Grille/@41.504394,-82.1234477,13z/data=!4m12!1m2!2m1!1sburgers+near+44012!3m8!1s0x8830902b1bf38c1d:0xf93956b2a31c18d4!8m2!3d41.479646!4d-82.0001775!9m1!1b1!15sChJidXJnZXJzIG5lYXIgNDQwMTJaFCISYnVyZ2VycyBuZWFyIDQ0MDEykgETYW1lcmljYW5fcmVzdGF1cmFudJoBJENoZERTVWhOTUc5blMwVkpRMEZuU1VNek1EUTJNR3RSUlJBQuABAPoBBAgAED0!16s%2Fg%2F1vpfk58s?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[59] -> click the link 'Edacious Kitchen + Bar' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://www.google.com/maps/place/Edacious+Kitchen+%2B+Bar/@41.504394,-82.1234477,13z/data=!4m10!1m2!2m1!1sburgers+near+44012!3m6!1s0x8830858cb5012353:0xd5aaf59bbe27a1fd!8m2!3d41.5047557!4d-82.0478427!15sChJidXJnZXJzIG5lYXIgNDQwMTJaFCISYnVyZ2VycyBuZWFyIDQ0MDEykgEabmV3X3VzX2FtZXJpY2FuX3Jlc3RhdXJhbnSaASNDaFpEU1VoTk1HOW5TMFZKUTBGblRVUkphbHB5UlVoUkVBReABAPoBBAgAEEA!16s%2Fg%2F11kqfp7c03?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[62] -> scroll the link 'Parker's Grille & Tavern' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://www.google.com/maps/place/Edacious+Kitchen+%2B+Bar/@41.504394,-82.1234477,13z/data=!4m10!1m2!2m1!1sburgers+near+44012!3m6!1s0x8830858cb5012353:0xd5aaf59bbe27a1fd!8m2!3d41.5047557!4d-82.0478427!15sChJidXJnZXJzIG5lYXIgNDQwMTJaFCISYnVyZ2VycyBuZWFyIDQ0MDEykgEabmV3X3VzX2FtZXJpY2FuX3Jlc3RhdXJhbnSaASNDaFpEU1VoTk1HOW5TMFZKUTBGblRVUkphbHB5UlVoUkVBReABAPoBBAgAEEA!16s%2Fg%2F11kqfp7c03?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[66] -> click the link 'Hecks of Avon' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://www.google.com/maps/place/Hecks+of+Avon/@41.504394,-82.1234477,13z/data=!4m10!1m2!2m1!1sburgers+near+44012!3m6!1s0x88309045d12371e5:0x2b40b9556de68f08!8m2!3d41.4579361!4d-82.0107922!15sChJidXJnZXJzIG5lYXIgNDQwMTJaFCISYnVyZ2VycyBuZWFyIDQ0MDEykgEKcmVzdGF1cmFudJoBJENoZERTVWhOTUc5blMwVkpRMEZuU1VSaWIwbGZjVzkzUlJBQuABAPoBBAgAEEY!16s%2Fg%2F11bccc_8_s?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TASK_COMPLETE -> ANSWER: Opened https://www.google.com/maps/ directly and searched for \"burgers near 44012\" (Avon Lake, OH 44012). Checked Google Maps' All filters panel (Price, Rating at least, Hours, and Cuisine) and confirmed there is no built-in \"Sort by rating\" control. Verified 5 places near zip code 44012 that serve burgers (all matched Google Maps' Hamburger filter with burger featured photos on their listings) and sorted them from highest rating to lowest rating:\n\n1. **Edacious Kitchen + Bar** — **4.7** (200 reviews)\n   - Category: New American restaurant\n   - Address: 33451 Lake Rd, Avon Lake, OH 44012\n\n2. **Jake's On Lake** — **4.6** (1,803 reviews)\n   - Category: American restaurant (description notes \"Lake Erie perch & burgers\")\n   - Address: 32485 Lake Rd, Avon Lake, OH 44012\n\n3. **Parker's Grille & Tavern** — **4.5** (821 reviews)\n   - Category: Restaurant\n   - Address: 32858 Walker Rd, Avon Lake, OH 44012\n\n4. **3rd Base Bar & Grill** — **4.4** (378 reviews)\n   - Category: Bar & grill\n   - Address: 118 Moore Rd, Avon Lake, OH 44012\n\n5. **Hecks of Avon** — **4.3** (1,155 reviews)\n   - Category: Restaurant\n   - Address: 35546 Detroit Rd, Avon, OH 44011 (immediately adjacent to 44012)",
+      "thought": null
+    }
+  ]
+}

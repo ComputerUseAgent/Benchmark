@@ -1,0 +1,17 @@
+{
+  "task_id": "GitHub--23",
+  "webvoyager_id": "GitHub--23",
+  "judge": "WebVoyager auto-eval prompt with Alumnium's current-year lines (Alumnium vanilla)",
+  "model": "gpt-5.5",
+  "max_imgs": 1,
+  "task": "Find the wiki page of ohmyzsh on GitHub and tell me how to change the theme of zsh to agnoster.",
+  "answer": "I navigated from https://github.com/ to the official **ohmyzsh/ohmyzsh** repository and found its GitHub Wiki:\n\n- **Oh My Zsh Wiki Home:** https://github.com/ohmyzsh/ohmyzsh/wiki\n- **Themes Page (`agnoster` section):** https://github.com/ohmyzsh/ohmyzsh/wiki/Themes#agnoster\n- **Settings Page (`ZSH_THEME` section):** https://github.com/ohmyzsh/ohmyzsh/wiki/Settings#zsh_theme\n\n### How to change the Zsh theme to `agnoster` (per the Oh My Zsh Wiki)\n\n1. **Set `ZSH_THEME` in `~/.zshrc`:**\n   Open your `~/.zshrc` file and set `ZSH_THEME` to `agnoster` **before** sourcing Oh My Zsh (`source $ZSH/oh-my-zsh.sh`):\n   ```zsh\n   ZSH_THEME=\"agnoster\"\n   ```\n   *(The Settings wiki also shows `ZSH_THEME=agnoster`, and notes that if both a built-in theme and a custom theme share the same name, the custom theme takes precedence.)*\n\n2. **Apply the change:**\n   Save `~/.zshrc` and reload your shell configuration (e.g., run `source ~/.zshrc` or open a new terminal session) so Oh My Zsh sources the updated theme.\n\n3. **Additional setup required for `agnoster` (from the Themes wiki):**\n   - **Install a compatible font for special characters:** Install one of the patched fonts from [Vim-Powerline (`powerline/fonts`)](https://github.com/powerline/fonts), patch your own with [`powerline/fontpatcher`](https://github.com/powerline/fontpatcher), or use a [Nerd Font (`ryanoasis/nerd-fonts`)](https://github.com/ryanoasis/nerd-fonts), and set your terminal emulator to use that font so prompt symbols render properly.\n   - **Optional — hide `user@hostname`:** Set `DEFAULT_USER` to your regular username in `~/.zshrc` to hide `user@hostname` when logged in as yourself locally, or add `prompt_context(){}` to `~/.zshrc` to always hide it.\n   - *(Official `agnoster` theme repo linked on the wiki: https://github.com/agnoster/agnoster-zsh-theme)*",
+  "screenshots": [
+    "0020.jpg"
+  ],
+  "judged_at": "2026-12-07T01:01:27",
+  "predicted_label": 1,
+  "verdict": "SUCCESS",
+  "response": "The task was to find the Oh My Zsh wiki page on GitHub and explain how to change the Zsh theme to `agnoster`.\n\nThe screenshot shows the Oh My Zsh GitHub Wiki, specifically the `Settings` page section for `ZSH_THEME`. It clearly displays the relevant instruction/example:\n\n```zsh\nZSH_THEME=agnoster\n```\n\nThe response also provides the wiki links and explains that the user should edit `~/.zshrc`, set:\n\n```zsh\nZSH_THEME=\"agnoster\"\n```\n\nbefore sourcing Oh My Zsh, then reload the shell configuration. This directly answers the user’s question. The additional notes about fonts and optional prompt behavior are relevant for the `agnoster` theme and do not conflict with the screenshot.\n\nVerdict: **SUCCESS**",
+  "judge_called": true
+}

@@ -1,0 +1,17 @@
+{
+  "task_id": "Google_Map--17",
+  "webvoyager_id": "Google Map--17",
+  "judge": "WebVoyager auto-eval prompt with Alumnium's current-year lines (Alumnium vanilla)",
+  "model": "gpt-5.5",
+  "max_imgs": 1,
+  "task": "Search for locksmiths open now but not open 24 hours in Texas City.",
+  "answer": "Searched Google Maps (starting directly from https://www.google.com/maps/) for locksmiths in Texas City, TX with the **Hours → Open now** filter applied (verified both via direct search `locksmiths in Texas City` and zoomed-in `Nearby → locksmiths` across all of Texas City at 11z, 12z, and 13z). Because Google Maps' Hours filter does not provide a \"not open 24 hours\" toggle, all open-now results were inspected individually:\n\n### Matching Result in Texas City, TX (Open Now, Not Open 24 Hours)\n- **Minute Key** *(Key duplication service — self-service kiosk located inside Lowe's Home Improvement)*\n  - **Address:** 3620 Emmett F Lowry Expy, Texas City, TX 77590\n  - **Hours:** Open now — **Closes soon · 9 PM · Opens 8 AM Sun** (not 24 hours)\n  - **Rating:** 3.7 (7 reviews)\n  - **Phone:** (805) 472-6062\n  - **Website:** https://www.minutekey.com/key-services/texas/texas-city/\n\n### Key Notes & Exclusions\n- **No full-service locksmiths in Texas City are currently open with non-24-hour schedules:** Every open-now traditional locksmith serving Texas City (such as **Biscamps Lock & Key**, **GTX Lock and Key**, **Local Galveston Locksmith**, and **Island Locksmith**) is listed as **Open 24 hours**.\n- **Anytime Lock & Safe Inc.** (`1013 Main St, La Marque, TX 77568`) appeared in the open-now search, but its profile confirms it is in **La Marque** (not Texas City) and lists **no business hours** on Google Maps.\n- **Nearby non-24-hour results outside Texas City** (returned when Google Maps expanded the search radius to neighboring cities):\n  - **KeyMe Locksmiths** — League City (`1920 W League City Pkwy`, `2750 E League City Pkwy`, `250 S Egret Bay Blvd`) and Galveston (`5730 Seawall Blvd`) — Open · Closes 11 PM\n  - **Key Center at The Home Depot** — Galveston (`702 65th St`, Closes soon · 9 PM) and Clear Lake Shores (`507 FM 2094`)\n  - **Minute Key** — Galveston (`702 65th St`, Open · Closes 10 PM)\n  - **Rush Lock Inc** *(Locksmith)* — Pearland/Alvin area (`1933 County Rd 129 Suite B`, Open · Closes 12 AM)",
+  "screenshots": [
+    "0040.jpg"
+  ],
+  "judged_at": "2026-12-06T04:56:27",
+  "predicted_label": 1,
+  "verdict": "SUCCESS",
+  "response": "The task was to search for locksmiths in Texas City that are currently open but are not open 24 hours.\n\nThe screenshot shows Google Maps with the **“Open now”** filter applied for a locksmiths search. The visible top result is **Minute Key**, listed as a **key duplication service** at **3620 Emmett F Lowry Expy**, with hours shown as **“Closes soon · 9 PM · Opens 8 AM Sun”**, which indicates it is open now and not open 24 hours. Other visible results such as **Biscamps Lock & Key** and **KeyMe Locksmiths** are marked **Open 24 hours**, so they do not meet the condition.\n\nThe result response correctly identifies **Minute Key** as the matching result in Texas City and explains that other open-now locksmith results were excluded because they are open 24 hours or outside Texas City. While Minute Key is a key duplication kiosk rather than a full-service locksmith, it appears in the locksmith search results and satisfies the stated open-now/not-24-hours requirement.\n\nVerdict: **SUCCESS**",
+  "judge_called": true
+}

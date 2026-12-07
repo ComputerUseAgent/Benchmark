@@ -1,0 +1,128 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Google_Map--34",
+  "task": "Find a hiking trail within 2 miles of zip code 80202.",
+  "agent_final_answer": "Starting from https://www.google.com/maps/, I found a hiking trail well within 2 miles of zip code 80202:\n\n- **Trail:** Cherry Creek Trail\n- **Google Maps Category:** Hiking area (wheelchair accessible)\n- **Rating:** 4.8 stars (13 reviews)\n- **Address:** 2250 15th St, Denver, CO 80202 (Plus code: QX3R+VR Denver, Colorado)\n- **Distance from zip code 80202:** **0.6 miles** walking (14 min via 16th St/16th St Mall or via 16th St/16th St Mall and Little Raven St; 4 min driving, 8 min cycling, 10 min transit) as verified on Google Maps Directions—and the trail access itself is located inside zip code 80202.",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.google.com/maps/",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.google.com/maps/@42.474016,-71.208023,7z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[3] -> type 'hiking trail near 80202' into the text field 'Search Google Maps' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.google.com/maps/@42.474016,-71.208023,7z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[4] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.google.com/maps/search/hiking+trail+near+80202/@42.474016,-71.208023,7z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.google.com/maps/search/hiking+trail+near+80202/@42.474016,-71.208023,7z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[3] -> type '80202' into the text field 'hiking trail near 80202' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://www.google.com/maps/place/Denver,+CO+80202/",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/place/Denver,+CO+80202/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://www.google.com/maps/place/Denver,+CO+80202/",
+      "action": "WAIT page -> wait 3 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://www.google.com/maps/place/Denver,+CO+80202/@39.7517584,-104.999135,14z/data=!3m1!4b1!4m6!3m5!1s0x876c78c3457a31c1:0x7dbdd1b60a1adf59!8m2!3d39.7541032!4d-105.0002242!16s%2Fm%2F01ztb8n?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[56] -> click the button 'Nearby' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://www.google.com/maps/place/Denver,+CO+80202/@39.7517584,-104.999135,14z/data=!4m6!3m5!1s0x876c78c3457a31c1:0x7dbdd1b60a1adf59!8m2!3d39.7541032!4d-105.0002242!16s%2Fm%2F01ztb8n?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[4] -> type 'hiking trail' into the text field 'Search nearby Denver, CO 80202' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://www.google.com/maps/place/Denver,+CO+80202/@39.7517584,-104.999135,14z/data=!4m6!3m5!1s0x876c78c3457a31c1:0x7dbdd1b60a1adf59!8m2!3d39.7541032!4d-105.0002242!16s%2Fm%2F01ztb8n?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[4] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://www.google.com/maps/search/hiking+trail/@39.7517584,-104.999135,14z/data=!4m7!2m6!3m5!2sDenver,+CO+80202!3s0x876c78c3457a31c1:0x7dbdd1b60a1adf59!4m2!1d-105.0002242!2d39.7541032?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "page -> REFRESH -> reload the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://www.google.com/maps/search/hiking+trail/@39.7517897,-105.0609363,12z/data=!3m1!4b1!4m7!2m6!3m5!2sDenver,+CO+80202!3s0x876c78c3457a31c1:0x7dbdd1b60a1adf59!4m2!1d-105.0002242!2d39.7541032?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[35] -> click the link 'Cherry Creek Trail' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://www.google.com/maps/place/Cherry+Creek+Trail/@39.7546673,-105.1603285,12z/data=!4m16!1m8!2m7!1shiking+trail!3m5!2sDenver,+CO+80202!3s0x876c78c3457a31c1:0x7dbdd1b60a1adf59!4m2!1d-105.0002242!2d39.7541032!3m6!1s0x876c79004b025565:0xd938536cfbda1921!8m2!3d39.7546673!4d-105.0078932!15sCgxoaWtpbmcgdHJhaWxaDiIMaGlraW5nIHRyYWlskgELaGlraW5nX2FyZWGaAURDaTlEUVVsUlFVTnZaRU5vZEhsalJqbHZUMjFTTUZkRVZYbGlla3BKVVROb1QwMUVhRUphUkU1Q1RWaEtVVlp0WXhBQuABAPoBBAgAEB0!16s%2Fg%2F11wr47jpx8?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "page -> REFRESH -> reload the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://www.google.com/maps/dir/Denver,+CO+80202/Cherry+Creek+Trail,+2250+15th+St,+Denver,+CO+80202/",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/dir/Denver,+CO+80202/Cherry+Creek+Trail,+2250+15th+St,+Denver,+CO+80202/ in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://www.google.com/maps/dir/Denver,+CO+80202/Cherry+Creek+Trail,+2250+15th+St,+Denver,+CO+80202/@39.7533893,-105.0092403,16z/data=!3m1!4b1!4m13!4m12!1m5!1m1!1s0x876c78c3457a31c1:0x7dbdd1b60a1adf59!2m2!1d-105.0002242!2d39.7541032!1m5!1m1!1s0x876c79004b025565:0xd938536cfbda1921!2m2!1d-105.0078932!2d39.7546673?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TASK_COMPLETE -> ANSWER: Starting from https://www.google.com/maps/, I found a hiking trail well within 2 miles of zip code 80202:\n\n- **Trail:** Cherry Creek Trail\n- **Google Maps Category:** Hiking area (wheelchair accessible)\n- **Rating:** 4.8 stars (13 reviews)\n- **Address:** 2250 15th St, Denver, CO 80202 (Plus code: QX3R+VR Denver, Colorado)\n- **Distance from zip code 80202:** **0.6 miles** walking (14 min via 16th St/16th St Mall or via 16th St/16th St Mall and Little Raven St; 4 min driving, 8 min cycling, 10 min transit) as verified on Google Maps Directions—and the trail access itself is located inside zip code 80202.",
+      "thought": null
+    }
+  ]
+}

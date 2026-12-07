@@ -1,0 +1,120 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Huggingface--11",
+  "task": "Identify the latest updated image to video model available on Huggingface and summarize its main features.",
+  "agent_final_answer": "### Latest Updated Image-to-Video Model on Hugging Face\n\nStarting from `https://huggingface.co/`, navigating to **Models**, filtering by the **Image-to-Video** task (`pipeline_tag=image-to-video`, 2,103 models), and sorting by **Recently updated** (`sort=modified`), the most recently updated Image-to-Video model is:\n\n- **Model:** `evankuo/MiniMax-H3-pi-H3-1.5-2Step-DWD-MNN`\n- **URL:** `https://huggingface.co/evankuo/MiniMax-H3-pi-H3-1.5-2Step-DWD-MNN`\n- **Last Updated:** `Sat, 05 Dec 2026 20:19:14 GMT` (18 minutes prior at the time of inspection)\n- **Tags:** `Image-to-Video`, `text-to-video`, `video-generation`, `MiniMax H3`, `mnn`, `android`, `ios`, `mobile`, `pi-h3`, `opencl`, `int8`, `int4`\n- **Lineage:** `MiniMaxAI/MiniMax-H3` → `Lakonik/pi-H3` → `evankuo/MiniMax-H3-pi-H3-1.5-2Step-DWD-MNN`\n- **Status:** Marked as a **Working Draft** (weights actively uploading and undergoing ongoing INT4 / INT8 / I2V quality verification; demo videos temporarily removed pending final visual review).\n\n---\n\n### Summary of Main Features\n\n1. **On-Device Mobile Video Generation (MNN Weights):**\n   - Provides pre-converted **Alibaba MNN** weights (INT8 and INT4) to run **pi-H3 1.5**—combining **MiniMax-H3 FL2VA Pruned 20B**, **2-Step pi-Flow v2** distillation (`Lakonik/pi-H3` / LakonLab), and the **SolH3DWDHead** decoder-free pixel refiner—directly on **Android (OpenCL)** and **iOS / macOS (Metal / CPU)** for Image-to-Video and Text-to-Video generation.\n\n2. **Strict 1-Layer Streaming & Q-Tiled OpenCL FlashAttention:**\n   - Splits each of the 50 DiT blocks into separate `qkv` and `ffn` modules and executes attention using a 1.2 KB weightless `attn_tile.mnn` kernel (`Bq=256/64`), avoiding Adreno `CL_INVALID_BUFFER_SIZE` errors and keeping peak RAM usage within mobile hardware limits.\n\n3. **MNN W8A32 Precision (No ConvRot Required):**\n   - Uses MNN OpenCL `Precision_High` to keep **all activations in full FP32** alongside block-128 asymmetric INT8 weights, eliminating the need for Hadamard `ConvRot` required by desktop CUDA W8A8 setups to manage activation outliers.\n\n4. **Full Adapter & DWD Overwrite Alignment (456/456):**\n   - Merges all 46 LoRA blocks from `pi_h3_1_5_2step_dwd_adapter` (handling the `diffusers` `[value; gate]` → GGUF `[gate; value]` SwiGLU half-swap) and applies all 20 full-weight DWD overwrites on blocks 46–49 (`attn.to_out.0`, `ff.net.0.proj`, `ff.net.2`, `adaln_proj.linear.bias`).\n\n5. **Drop-In Lightweight 4B Text Encoder:**\n   - Replaces the official 32B NVFP4 text encoder with an INT4 **24-layer unnormalized Qwen3-VL-4B** + `NicoLab28/ClipProj-MiniMax-H3` v3.1 + Token-0 `sink_out` model (**2.85 GB**), running in **CPU FP32** (~2–3 seconds per prompt) to avoid FP16 overflow on the `sink_out` (~16,366 norm) token while retaining **0.928–0.941 cosine similarity** to the 32B encoder.\n\n6. **Modular Repository Packaging by Device RAM:**\n   - `common/` (~340 MB): shared components (`dit_in_proj.mnn`, `video_vae_encoder.mnn`, `attn_tile.mnn`, `adaln_t_table.bin`, `tokenizer.txt`).\n   - `text_encoder/` (2.85 GB): Qwen3-VL-4B + ClipProj v3.1 INT4 encoder for Android & iOS.\n   - `int8/` (~20.0 GB): 50 split INT8 DiT blocks + `token_refiner`, `dwd_refiner`, and `dit_out_proj` targeting Android devices with **12 GB / 16 GB RAM**.\n   - `int4/` (~10.0 GB): clean Q8_0-sourced INT4 split DiT blocks + refiners targeting **iOS and 8 GB–16 GB Android** devices for lower memory and faster inference.\n   - `sample_32b_text_bins/` (~11 MB): 5 precomputed official 32B NVFP4 50th-layer unnormalized text embedding binaries + `metadata_32b.json` for fast DiT/DWD benchmarking.\n\n7. **Ecosystem, Deployment & License:**\n   - Supported by a companion Android app/APK (`github.com/scsonic/Android-Pi-H3`) and custom layer-streaming MNN OpenCL engine (`github.com/scsonic/MNN`, branch `br-PiH3-android`), with quick Android setup via `/sdcard/Android/data/com.example.pih3video/files/PiH3_MNN/`.\n   - Distributed as Model Derivatives under the **MiniMax H3 Community License Agreement** (`minimax-h3-community-license-agreement`).",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://huggingface.co/",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://huggingface.co/",
+      "action": "CLICK element[7] -> click the link 'Models' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://huggingface.co/models",
+      "action": "CLICK element[25] -> click the button 'Tasks' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://huggingface.co/models",
+      "action": "CLICK element[49] -> click the link 'Image-to-Video' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=image-to-video&sort=trending",
+      "action": "CLICK element[66] -> click the button 'Sort: Trending' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=image-to-video&sort=trending",
+      "action": "CLICK element[71] -> click the button 'Recently updated' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=image-to-video&sort=modified",
+      "action": "CLICK element[66] -> click the link 'evankuo/MiniMax-H3-pi-H3-1.5-2Step-DWD-MNN Image-to-Video • Updated 18 minutes…' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://huggingface.co/evankuo/MiniMax-H3-pi-H3-1.5-2Step-DWD-MNN",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://huggingface.co/evankuo/MiniMax-H3-pi-H3-1.5-2Step-DWD-MNN",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://huggingface.co/evankuo/MiniMax-H3-pi-H3-1.5-2Step-DWD-MNN",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://huggingface.co/evankuo/MiniMax-H3-pi-H3-1.5-2Step-DWD-MNN",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://huggingface.co/evankuo/MiniMax-H3-pi-H3-1.5-2Step-DWD-MNN",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://huggingface.co/evankuo/MiniMax-H3-pi-H3-1.5-2Step-DWD-MNN",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://huggingface.co/evankuo/MiniMax-H3-pi-H3-1.5-2Step-DWD-MNN",
+      "action": "TASK_COMPLETE -> ANSWER: ### Latest Updated Image-to-Video Model on Hugging Face\n\nStarting from `https://huggingface.co/`, navigating to **Models**, filtering by the **Image-to-Video** task (`pipeline_tag=image-to-video`, 2,103 models), and sorting by **Recently updated** (`sort=modified`), the most recently updated Image-to-Video model is:\n\n- **Model:** `evankuo/MiniMax-H3-pi-H3-1.5-2Step-DWD-MNN`\n- **URL:** `https://huggingface.co/evankuo/MiniMax-H3-pi-H3-1.5-2Step-DWD-MNN`\n- **Last Updated:** `Sat, 05 Dec 2026 20:19:14 GMT` (18 minutes prior at the time of inspection)\n- **Tags:** `Image-to-Video`, `text-to-video`, `video-generation`, `MiniMax H3`, `mnn`, `android`, `ios`, `mobile`, `pi-h3`, `opencl`, `int8`, `int4`\n- **Lineage:** `MiniMaxAI/MiniMax-H3` → `Lakonik/pi-H3` → `evankuo/MiniMax-H3-pi-H3-1.5-2Step-DWD-MNN`\n- **Status:** Marked as a **Working Draft** (weights actively uploading and undergoing ongoing INT4 / INT8 / I2V quality verification; demo videos temporarily removed pending final visual review).\n\n---\n\n### Summary of Main Features\n\n1. **On-Device Mobile Video Generation (MNN Weights):**\n   - Provides pre-converted **Alibaba MNN** weights (INT8 and INT4) to run **pi-H3 1.5**—combining **MiniMax-H3 FL2VA Pruned 20B**, **2-Step pi-Flow v2** distillation (`Lakonik/pi-H3` / LakonLab), and the **SolH3DWDHead** decoder-free pixel refiner—directly on **Android (OpenCL)** and **iOS / macOS (Metal / CPU)** for Image-to-Video and Text-to-Video generation.\n\n2. **Strict 1-Layer Streaming & Q-Tiled OpenCL FlashAttention:**\n   - Splits each of the 50 DiT blocks into separate `qkv` and `ffn` modules and executes attention using a 1.2 KB weightless `attn_tile.mnn` kernel (`Bq=256/64`), avoiding Adreno `CL_INVALID_BUFFER_SIZE` errors and keeping peak RAM usage within mobile hardware limits.\n\n3. **MNN W8A32 Precision (No ConvRot Required):**\n   - Uses MNN OpenCL `Precision_High` to keep **all activations in full FP32** alongside block-128 asymmetric INT8 weights, eliminating the need for Hadamard `ConvRot` required by desktop CUDA W8A8 setups to manage activation outliers.\n\n4. **Full Adapter & DWD Overwrite Alignment (456/456):**\n   - Merges all 46 LoRA blocks from `pi_h3_1_5_2step_dwd_adapter` (handling the `diffusers` `[value; gate]` → GGUF `[gate; value]` SwiGLU half-swap) and applies all 20 full-weight DWD overwrites on blocks 46–49 (`attn.to_out.0`, `ff.net.0.proj`, `ff.net.2`, `adaln_proj.linear.bias`).\n\n5. **Drop-In Lightweight 4B Text Encoder:**\n   - Replaces the official 32B NVFP4 text encoder with an INT4 **24-layer unnormalized Qwen3-VL-4B** + `NicoLab28/ClipProj-MiniMax-H3` v3.1 + Token-0 `sink_out` model (**2.85 GB**), running in **CPU FP32** (~2–3 seconds per prompt) to avoid FP16 overflow on the `sink_out` (~16,366 norm) token while retaining **0.928–0.941 cosine similarity** to the 32B encoder.\n\n6. **Modular Repository Packaging by Device RAM:**\n   - `common/` (~340 MB): shared components (`dit_in_proj.mnn`, `video_vae_encoder.mnn`, `attn_tile.mnn`, `adaln_t_table.bin`, `tokenizer.txt`).\n   - `text_encoder/` (2.85 GB): Qwen3-VL-4B + ClipProj v3.1 INT4 encoder for Android & iOS.\n   - `int8/` (~20.0 GB): 50 split INT8 DiT blocks + `token_refiner`, `dwd_refiner`, and `dit_out_proj` targeting Android devices with **12 GB / 16 GB RAM**.\n   - `int4/` (~10.0 GB): clean Q8_0-sourced INT4 split DiT blocks + refiners targeting **iOS and 8 GB–16 GB Android** devices for lower memory and faster inference.\n   - `sample_32b_text_bins/` (~11 MB): 5 precomputed official 32B NVFP4 50th-layer unnormalized text embedding binaries + `metadata_32b.json` for fast DiT/DWD benchmarking.\n\n7. **Ecosystem, Deployment & License:**\n   - Supported by a companion Android app/APK (`github.com/scsonic/Android-Pi-H3`) and custom layer-streaming MNN OpenCL engine (`github.com/scsonic/MNN`, branch `br-PiH3-android`), with quick Android setup via `/sdcard/Android/data/com.example.pih3video/files/PiH3_MNN/`.\n   - Distributed as Model Derivatives under the **MiniMax H3 Community License Agreement** (`minimax-h3-community-license-agreement`).",
+      "thought": null
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "ArXiv--18",
+  "task": "Download the paper 'Dense Passage Retrieval for Open-Domain Question Answering'. How many formulas are in the article and which one is the loss function?",
+  "agent_final_answer": "Started from https://arxiv.org/, searched for and located the exact paper **\"Dense Passage Retrieval for Open-Domain Question Answering\"** by Vladimir Karpukhin et al. (EMNLP 2020, `arXiv:2004.04906v3`, https://arxiv.org/abs/2004.04906).\n\n### Answers\n1. **How many formulas are in the article?**\n   There are **5** numbered display formulas (Equations **(1)–(5)**) in the article (with 0 display formulas in Appendices A–D, including Appendix B):\n   - **Formula (1)** *(Section 3.1, Overview — dot-product similarity)*:\n     $$\\mathrm{sim}(q, p) = E_Q(q)^\\top E_P(p)$$\n   - **Formula (2)** *(Section 3.2, Training — loss function)*:\n     $$L(q_i, p_i^+, p_{i,1}^-, \\cdots, p_{i,n}^-) = -\\log \\frac{e^{\\mathrm{sim}(q_i, p_i^+)}}{e^{\\mathrm{sim}(q_i, p_i^+)} + \\sum_{j=1}^{n} e^{\\mathrm{sim}(q_i, p_{i,j}^-)}}$$\n   - **Formula (3)** *(Section 6.1, End-to-end QA System — answer span start probability)*:\n     $$P_{\\text{start}, i}(s) = \\mathrm{softmax}(\\mathbf{P}_i \\mathbf{w}_{\\text{start}})_s$$\n   - **Formula (4)** *(Section 6.1, End-to-end QA System — answer span end probability)*:\n     $$P_{\\text{end}, i}(t) = \\mathrm{softmax}(\\mathbf{P}_i \\mathbf{w}_{\\text{end}})_t$$\n   - **Formula (5)** *(Section 6.1, End-to-end QA System — passage selection probability)*:\n     $$P_{\\text{selected}}(i) = \\mathrm{softmax}(\\mathbf{\\hat{P}}^\\top \\mathbf{w}_{\\text{selected}})_i$$\n\n2. **Which one is the loss function?**\n   **Formula (2)** (the second formula, in Section 3.2 *Training*), introduced in the paper as *\"We optimize the loss function as the negative log likelihood of the positive passage:\"*\n   $$L(q_i, p_i^+, p_{i,1}^-, \\cdots, p_{i,n}^-) = -\\log \\frac{e^{\\mathrm{sim}(q_i, p_i^+)}}{e^{\\mathrm{sim}(q_i, p_i^+)} + \\sum_{j=1}^{n} e^{\\mathrm{sim}(q_i, p_{i,j}^-)}}$$\n\n### Paper Download Status\nClicked both **View PDF** on https://arxiv.org/abs/2004.04906 and the **Download PDF** button on https://arxiv.org/format/2004.04906, which fetched and opened `2004.04906v3.pdf` (13 pages) at https://arxiv.org/pdf/2004.04906 in the current tab. Because arXiv serves the PDF inline into Chrome's built-in PDF viewer (whose top-right Download icon is not exposed in the page DOM) and script-triggered downloads are disallowed, saving the PDF file to local disk could not be verified automatically; the full 13-page PDF remains open in the browser tab ready for one-click save.",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://arxiv.org/",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://arxiv.org/",
+      "action": "CLICK element[5] -> click the link 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://arxiv.org/",
+      "action": "TYPE element[11] -> type 'Dense Passage Retrieval for Open-Domain Question Answering' into the text field 'Search arXiv' and press Enter | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://arxiv.org/search/?query=Dense+Passage+Retrieval+for+Open-Domain+Question+Answering&searchtype=title&source=header",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/search/?query=Dense+Passage+Retrieval+for+Open-Domain+Question+Answering&searchtype=title&source=header in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://arxiv.org/search/?query=Dense+Passage+Retrieval+for+Open-Domain+Question+Answering&searchtype=title&source=header",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://arxiv.org/search/?query=Dense+Passage+Retrieval+for+Open-Domain+Question+Answering&searchtype=title&source=header",
+      "action": "CLICK element[24] -> click the link 'arXiv:2004.04906' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://arxiv.org/abs/2004.04906",
+      "action": "RUN_SCRIPT page -> run a script on the page: const a = document.querySelector('a[href=\"/pdf/2004.04906\"]'); if (!a) return {ok: false}; a.setAtt… | FAILED",
+      "thought": null,
+      "action_status": "FAILED"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://arxiv.org/abs/2004.04906",
+      "action": "CLICK element[30] -> click the link 'View PDF' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://arxiv.org/pdf/2004.04906",
+      "action": "WAIT page -> wait 3 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://arxiv.org/html/2004.04906v3",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/html/2004.04906v3 in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://arxiv.org/html/2004.04906v3",
+      "action": "RUN_SCRIPT page -> run a script on the page: const eqs = document.querySelectorAll('table.ltx_equation, table.ltx_equationgroup, .ltx_equation,… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://arxiv.org/html/2004.04906v3",
+      "action": "RUN_SCRIPT page -> read the page with a scrape script: const secOf = el => { const s = el.closest('section'); return s ? (s.querySelector(':scope > h1, :s… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://arxiv.org/html/2004.04906v3",
+      "action": "CLICK element[20] -> click the link '3 Dense Passage Retriever (DPR)' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://arxiv.org/html/2004.04906v3#S3",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://arxiv.org/html/2004.04906v3#S3",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://arxiv.org/html/2004.04906v3#S3",
+      "action": "CLICK element[29] -> click the link '6 Experiments: Question Answering' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://arxiv.org/html/2004.04906v3#S6",
+      "action": "CLICK element[42] -> click the link 'B Alternative Similarity Functions & Triplet Loss' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://arxiv.org/format/2004.04906",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/format/2004.04906 in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://arxiv.org/format/2004.04906",
+      "action": "CLICK element[12] -> click the button 'Download PDF' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": null,
+      "action": "page -> NAVIGATE -> close tab [2] ('arxiv.org/pdf/2004.04906?') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://arxiv.org/pdf/2004.04906",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://arxiv.org/pdf/2004.04906",
+      "action": "PRESS_KEY page -> press pagedown | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://arxiv.org/pdf/2004.04906#page=3",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/pdf/2004.04906#page=3 in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 23,
+      "screenshot": "0023.jpg",
+      "url": "https://arxiv.org/pdf/2004.04906#page=3",
+      "action": "TASK_COMPLETE -> ANSWER: Started from https://arxiv.org/, searched for and located the exact paper **\"Dense Passage Retrieval for Open-Domain Question Answering\"** by Vladimir Karpukhin et al. (EMNLP 2020, `arXiv:2004.04906v3`, https://arxiv.org/abs/2004.04906).\n\n### Answers\n1. **How many formulas are in the article?**\n   There are **5** numbered display formulas (Equations **(1)–(5)**) in the article (with 0 display formulas in Appendices A–D, including Appendix B):\n   - **Formula (1)** *(Section 3.1, Overview — dot-product similarity)*:\n     $$\\mathrm{sim}(q, p) = E_Q(q)^\\top E_P(p)$$\n   - **Formula (2)** *(Section 3.2, Training — loss function)*:\n     $$L(q_i, p_i^+, p_{i,1}^-, \\cdots, p_{i,n}^-) = -\\log \\frac{e^{\\mathrm{sim}(q_i, p_i^+)}}{e^{\\mathrm{sim}(q_i, p_i^+)} + \\sum_{j=1}^{n} e^{\\mathrm{sim}(q_i, p_{i,j}^-)}}$$\n   - **Formula (3)** *(Section 6.1, End-to-end QA System — answer span start probability)*:\n     $$P_{\\text{start}, i}(s) = \\mathrm{softmax}(\\mathbf{P}_i \\mathbf{w}_{\\text{start}})_s$$\n   - **Formula (4)** *(Section 6.1, End-to-end QA System — answer span end probability)*:\n     $$P_{\\text{end}, i}(t) = \\mathrm{softmax}(\\mathbf{P}_i \\mathbf{w}_{\\text{end}})_t$$\n   - **Formula (5)** *(Section 6.1, End-to-end QA System — passage selection probability)*:\n     $$P_{\\text{selected}}(i) = \\mathrm{softmax}(\\mathbf{\\hat{P}}^\\top \\mathbf{w}_{\\text{selected}})_i$$\n\n2. **Which one is the loss function?**\n   **Formula (2)** (the second formula, in Section 3.2 *Training*), introduced in the paper as *\"We optimize the loss function as the negative log likelihood of the positive passage:\"*\n   $$L(q_i, p_i^+, p_{i,1}^-, \\cdots, p_{i,n}^-) = -\\log \\frac{e^{\\mathrm{sim}(q_i, p_i^+)}}{e^{\\mathrm{sim}(q_i, p_i^+)} + \\sum_{j=1}^{n} e^{\\mathrm{sim}(q_i, p_{i,j}^-)}}$$\n\n### Paper Download Status\nClicked both **View PDF** on https://arxiv.org/abs/2004.04906 and the **Download PDF** button on https://arxiv.org/format/2004.04906, which fetched and opened `2004.04906v3.pdf` (13 pages) at https://arxiv.org/pdf/2004.04906 in the current tab. Because arXiv serves the PDF inline into Chrome's built-in PDF viewer (whose top-right Download icon is not exposed in the page DOM) and script-triggered downloads are disallowed, saving the PDF file to local disk could not be verified automatically; the full 13-page PDF remains open in the browser tab ready for one-click save.",
+      "thought": null
+    }
+  ]
+}

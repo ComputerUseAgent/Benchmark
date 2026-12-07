@@ -1,0 +1,768 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Google_Map--15",
+  "task": "Find daytime only parking nearest to Madison Square Garden. Summarize what people are saying about it.",
+  "agent_final_answer": "Starting from https://www.google.com/maps/, I located Madison Square Garden (`40.7505045, -73.9934387`) and audited parking facilities in all directions around it (75+ listings across nearby and surrounding-area Google Maps Parking searches).\n\n### Nearest Daytime-Only Parking to Madison Square Garden\n**B&H Photo - Customer Parking**\n- **Address:** 347 W 34th St., New York, NY 10001\n- **Distance from Madison Square Garden:** ~326 meters (~0.2 miles / ~4–5 minute walk northwest of MSG)\n- **Category:** Parking lot\n- **Hours (strictly daytime only):**\n  - **Sunday:** 10:00 AM – 6:00 PM\n  - **Monday – Thursday:** 10:00 AM – 7:00 PM\n  - **Friday:** 10:00 AM – 2:00 PM\n  - **Saturday:** Closed\n- **Important policy note:** This is a **customer-only** lot for B&H Photo shoppers (free with a minimum B&H purchase receipt). Every closer parking garage with listed hours (<326m) is either **Open 24 hours** (e.g., Park N' Lock / 227 W 30th St Garage, Icon Parking One Penn Plaza, Meyers Parking, Parking 415 8th Ave, Dock Parking at PENN 1, City Parking 305 & 315 W 33rd St, Scotia Parking, etc.) or remains open late into the evening/midnight (closest non-24-hour public garages: **SP+ Parking** at 300 W 31st St, 158m, open Sun 8 AM–6 PM and Mon–Wed 7 AM–11 PM; **Quik Park** at 253 W 29th St, 215m, open 7 AM–12 AM; **Icon - QUIK PARK** at 384 8th Ave, 221m, closed Sun and open Mon 6 AM–10 PM). Even extending out to ~713m around MSG, no general-public strictly daytime-only garage appeared on Google Maps.\n\n### Summary of What People Are Saying About It\n- **Overall Rating:** **4.7 / 5 stars** across **26 Google Maps reviews** (24 five-star, 0 four-star, 0 three-star, 1 two-star, and 1 one-star).\n- **Most-mentioned Google Maps review topics:** `staff` (4 mentions) and `receipt` (2 mentions).\n- **Key themes from the 5 visible reviews** *(note: Google Maps' logged-out limited view caps visible reviews at 5 and requires sign-in to sort or load the remaining 21)*:\n  - **Free & easy validation with purchase:** Reviewers highlight that parking is free with a minimum B&H order purchase and describe it as *\"a very easy process\"*—you simply show your purchase receipt to the parking staff to retrieve your car.\n  - **Warm, friendly staff and customer service:** Multiple reviewers praise the lot attendants, describing them as *\"LOVELY staff in the customer lot,\"* citing *\"excellent customer service,\"* and noting they *\"have never had an issue with the attendants.\"*\n  - **Convenience for pickups:** Shoppers call the lot *\"super convenient\"* when driving in to pick up purchases from B&H.\n  - **Isolated negative feedback (wait time):** The lone 1-star review complains about an attendant making them wait 25 minutes outside in freezing cold weather.",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.google.com/maps/",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.google.com/maps/@40.8260949,-73.5683375,7z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[3] -> type 'Madison Square Garden' into the text field 'Search Google Maps' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.google.com/maps/@40.8260949,-73.5683375,7z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[4] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.google.com/maps/place/Madison+Square+Garden/@40.7505045,-73.9960136,17z/data=!3m2!4b1!5s0x89c259ae1540703f:0x93ba42de0ec66b6a!4m6!3m5!1s0x89c25a21fb011c85:0x33df10e49762f8e4!8m2!3d40.7505045!4d-73.9934387!16zL20vMGpfNjY?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[24] -> click the button 'Parking' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7505045,-73.9960136,17z/data=!3m1!4b1!4m7!2m6!3m5!2sMadison+Square+Garden!3s0x89c25a21fb011c85:0x33df10e49762f8e4!4m2!1d-73.9934387!2d40.7505045?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[55] -> scroll the text 'LAZ Parking - The 1 Hotel Brooklyn Bridge Garage' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7505045,-73.9960136,17z/data=!3m1!4b1!4m7!2m6!3m5!2sMadison+Square+Garden!3s0x89c25a21fb011c85:0x33df10e49762f8e4!4m2!1d-73.9934387!2d40.7505045?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[13] -> click the button 'All filters' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7505045,-73.9960136,17z/data=!4m7!2m6!3m5!2sMadison+Square+Garden!3s0x89c25a21fb011c85:0x33df10e49762f8e4!4m2!1d-73.9934387!2d40.7505045?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[16] -> click the button 'Back' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7505045,-73.9960136,17z/data=!4m7!2m6!3m5!2sMadison+Square+Garden!3s0x89c25a21fb011c85:0x33df10e49762f8e4!4m2!1d-73.9934387!2d40.7505045?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[60] -> scroll the text '227 W 30th St Garage' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7505045,-73.9960136,17z/data=!4m7!2m6!3m5!2sMadison+Square+Garden!3s0x89c25a21fb011c85:0x33df10e49762f8e4!4m2!1d-73.9934387!2d40.7505045?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[72] -> scroll the generic 'Directions' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7505045,-73.9960136,17z/data=!4m7!2m6!3m5!2sMadison+Square+Garden!3s0x89c25a21fb011c85:0x33df10e49762f8e4!4m2!1d-73.9934387!2d40.7505045?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[62] -> scroll the generic 'Directions' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7505045,-73.9960136,17z/data=!4m7!2m6!3m5!2sMadison+Square+Garden!3s0x89c25a21fb011c85:0x33df10e49762f8e4!4m2!1d-73.9934387!2d40.7505045?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[64] -> scroll the generic 'Directions' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7505045,-73.9960136,17z/data=!4m7!2m6!3m5!2sMadison+Square+Garden!3s0x89c25a21fb011c85:0x33df10e49762f8e4!4m2!1d-73.9934387!2d40.7505045?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[66] -> click the link 'Park N' Lock' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://www.google.com/maps/search/daytime+only+parking+near+Madison+Square+Garden/@40.7505045,-73.9934387,16z",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/search/daytime+only+parking+near+Madison+Square+Garden/@40.7505045,-73.9934387,16z in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://www.google.com/maps/search/daytime+only+parking+near+Madison+Square+Garden/@40.7505045,-73.9934387,16z",
+      "action": "SCROLL element[62] -> scroll the generic 'Directions' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://www.google.com/maps/search/daytime+only+parking+near+Madison+Square+Garden/@40.7505045,-73.9934387,16z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[2] -> type '\"daytime only\" parking near Madison Square Garden' into the text field 'daytime only parking near Madison Squar…' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://www.google.com/maps/search/daytime+only+parking+near+Madison+Square+Garden/@40.7505045,-73.9934387,16z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[3] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://www.google.com/maps/search/%22daytime+only%22+parking+near+Madison+Square+Garden/@40.7505045,-73.9934387,16z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[3] -> type 'Parking 415 8th Ave Parking' into the text field | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://www.google.com/maps/search/%22daytime+only%22+parking+near+Madison+Square+Garden/@40.7505045,-73.9934387,16z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[4] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://www.google.com/maps/place/Parking+415+8th+Ave+Parking/@40.7505043,-73.9934387,16z/data=!4m6!3m5!1s0x89c259b1db857c7d:0x2aba120db80d6906!8m2!3d40.7503224!4d-73.9952627!16s%2Fg%2F11jz5gqdd1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[3] -> type 'Quik Park 253 W 29th St' into the text field 'Parking 415 8th Ave Parking' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://www.google.com/maps/place/Parking+415+8th+Ave+Parking/@40.7505043,-73.9934387,16z/data=!4m6!3m5!1s0x89c259b1db857c7d:0x2aba120db80d6906!8m2!3d40.7503224!4d-73.9952627!16s%2Fg%2F11jz5gqdd1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[4] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://www.google.com/maps/place/Quik+Park/@40.7503224,-73.9978376,17z/data=!4m6!3m5!1s0x89c259b03224fe95:0x7a2feaba834a5ac2!8m2!3d40.7489769!4d-73.9949923!16s%2Fg%2F1th7z7_q?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[74] -> click the button 'Hours Closed · Opens 7 AM Show open hours for the week' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://www.google.com/maps/place/Quik+Park/@40.7489769,-73.9975672,17z/data=!3m1!4b1!4m6!3m5!1s0x89c259b03224fe95:0x7a2feaba834a5ac2!8m2!3d40.7489769!4d-73.9949923!16s%2Fg%2F1th7z7_q?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[3] -> type 'Metropolis 107 W 31st St New York' into the text field 'Quik Park' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://www.google.com/maps/place/Quik+Park/@40.7489769,-73.9975672,17z/data=!3m1!4b1!4m6!3m5!1s0x89c259b03224fe95:0x7a2feaba834a5ac2!8m2!3d40.7489769!4d-73.9949923!16s%2Fg%2F1th7z7_q?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[4] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 23,
+      "screenshot": "0023.jpg",
+      "url": "https://www.google.com/maps/place/Metropolis/@40.7483404,-73.9922562,17z/data=!3m1!4b1!4m6!3m5!1s0x89c259af2f598ce3:0x1ac932ba00c4db7e!8m2!3d40.7483404!4d-73.9896813!16s%2Fg%2F11f123v55c?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[72] -> click the button 'Hours Closed · Opens 6 AM Show open hours for the week' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 24,
+      "screenshot": "0024.jpg",
+      "url": "https://www.google.com/maps/place/Park+N'+Lock/@40.7505045,-73.9960136,17z/data=!3m1!5s0x89c259ae350b9551:0x547569f890d03158!4m16!1m8!2m7!1sParking!3m5!2sMadison+Square+Garden!3s0x89c25a21fb011c85:0x33df10e49762f8e4!4m2!1d-73.9934387!2d40.7505045!3m6!1s0x89c259ae362009b7:0xce521427e4bc3c9a!8m2!3d40.7495764!4d-73.9933198!15sCgdQYXJraW5nWgkiB3BhcmtpbmeSAQtwYXJraW5nX2xvdJoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQyeFdkRlpHWkhSTk1HaDBVa1ZXYlZGWFdubFNXRkpvVjFkc05GVnJSUkFC4AEA-gEECEgQNQ!16s%2Fg%2F11f656kdb6?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "page -> NAVIGATE -> switch to the open tab [1] ('Park N' Lock - Google Maps') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 25,
+      "screenshot": "0025.jpg",
+      "url": "https://www.google.com/maps/place/Park+N'+Lock/@40.7505045,-73.9960136,17z/data=!3m1!5s0x89c259ae350b9551:0x547569f890d03158!4m16!1m8!2m7!1sParking!3m5!2sMadison+Square+Garden!3s0x89c25a21fb011c85:0x33df10e49762f8e4!4m2!1d-73.9934387!2d40.7505045!3m6!1s0x89c259ae362009b7:0xce521427e4bc3c9a!8m2!3d40.7495764!4d-73.9933198!15sCgdQYXJraW5nWgkiB3BhcmtpbmeSAQtwYXJraW5nX2xvdJoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQyeFdkRlpHWkhSTk1HaDBVa1ZXYlZGWFdubFNXRkpvVjFkc05GVnJSUkFC4AEA-gEECEgQNQ!16s%2Fg%2F11f656kdb6?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[85] -> click the button 'Close' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 26,
+      "screenshot": "0026.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7505045,-73.9960136,17z/data=!4m7!2m6!3m5!2sMadison+Square+Garden!3s0x89c25a21fb011c85:0x33df10e49762f8e4!4m2!1d-73.9934387!2d40.7505045?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "RUN_SCRIPT page -> run a script on the page: const feed = document.querySelector('[role=\"feed\"]'); const arts = feed ? [...feed.querySelectorAll… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 27,
+      "screenshot": "0027.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7505045,-73.9960136,17z/data=!4m7!2m6!3m5!2sMadison+Square+Garden!3s0x89c25a21fb011c85:0x33df10e49762f8e4!4m2!1d-73.9934387!2d40.7505045?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "RUN_SCRIPT page -> read the page with a scrape script: const msgLat = 40.7505045, msgLng = -73.9934387; return [...document.querySelectorAll('[role=\"feed\"… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 28,
+      "screenshot": "0028.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7505045,-73.9960136,17z/data=!4m7!2m6!3m5!2sMadison+Square+Garden!3s0x89c25a21fb011c85:0x33df10e49762f8e4!4m2!1d-73.9934387!2d40.7505045?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "RUN_SCRIPT page -> read the next screens with the scrape script | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 29,
+      "screenshot": "0029.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7505045,-73.9960136,17z/data=!4m8!2m7!3m5!2sMadison+Square+Garden!3s0x89c25a21fb011c85:0x33df10e49762f8e4!4m2!1d-73.9934387!2d40.7505045!6e2?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "RUN_SCRIPT page -> read the next screens with the scrape script | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 30,
+      "screenshot": "0030.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7505045,-73.9960136,17z/data=!4m8!2m7!3m5!2sMadison+Square+Garden!3s0x89c25a21fb011c85:0x33df10e49762f8e4!4m2!1d-73.9934387!2d40.7505045!6e2?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "RUN_SCRIPT page -> read the next screens with the scrape script | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 31,
+      "screenshot": "0031.jpg",
+      "url": "https://www.google.com/maps/place/Metropolis/@40.7483404,-73.9922562,17z/data=!3m1!4b1!4m6!3m5!1s0x89c259af2f598ce3:0x1ac932ba00c4db7e!8m2!3d40.7483404!4d-73.9896813!16s%2Fg%2F11f123v55c?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "page -> NAVIGATE -> switch to the open tab [2] ('Metropolis - Google Maps') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 32,
+      "screenshot": "0032.jpg",
+      "url": "https://www.google.com/maps/place/SP%2B+Parking/data=!4m7!3m6!1s0x89c259a8d9926ec5:0x6862d0c5acc94a91!8m2!3d40.7501601!4d-73.9952614!16s%2Fg%2F1hc5866q6!19sChIJxW6S2ahZwokRkUrJrMXQYmg?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/place/SP%2B+Parking/data=!4m7!3m6!1s0x89c259a8d9926ec5:0x6862d0c5acc94a91!8m2!3d40.7501601!4d-73.9952614!16s%2Fg%2F1hc586… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 33,
+      "screenshot": "0033.jpg",
+      "url": "https://www.google.com/maps/place/SP%2B+Parking/data=!4m7!3m6!1s0x89c259a8d9926ec5:0x6862d0c5acc94a91!8m2!3d40.7501601!4d-73.9952614!16s%2Fg%2F1hc5866q6!19sChIJxW6S2ahZwokRkUrJrMXQYmg?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "CLICK element[71] -> click the button 'Hours Closed · Opens 8 AM Show open hours for the week' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 34,
+      "screenshot": "0034.jpg",
+      "url": "https://www.google.com/maps/place/Icon+-+QUIK+PARK/data=!4m7!3m6!1s0x89c259b0322510fb:0xda6146b5f6f2d544!8m2!3d40.7491321!4d-73.995337!16s%2Fg%2F11gbk1b8bg!19sChIJ-xAlMrBZwokRRNXy9rVGYdo?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/place/Icon+-+QUIK+PARK/data=!4m7!3m6!1s0x89c259b0322510fb:0xda6146b5f6f2d544!8m2!3d40.7491321!4d-73.995337!16s%2Fg%2F11gb… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 35,
+      "screenshot": "0035.jpg",
+      "url": "https://www.google.com/maps/place/Icon+-+QUIK+PARK/data=!4m7!3m6!1s0x89c259b0322510fb:0xda6146b5f6f2d544!8m2!3d40.7491321!4d-73.995337!16s%2Fg%2F11gbk1b8bg!19sChIJ-xAlMrBZwokRRNXy9rVGYdo?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "CLICK element[74] -> click the button 'Hours Closed · Opens 6 AM Mon Show open hours for the week' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 36,
+      "screenshot": "0036.jpg",
+      "url": "https://www.google.com/maps/place/Icon+-+QUIK+PARK/@40.7491321,-73.995337,17z/data=!3m1!4b1!4m6!3m5!1s0x89c259b0322510fb:0xda6146b5f6f2d544!8m2!3d40.7491321!4d-73.995337!16s%2Fg%2F11gbk1b8bg?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[3] -> type 'MTP Parking 320 W 30th St' into the text field 'Icon - QUIK PARK' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 37,
+      "screenshot": "0037.jpg",
+      "url": "https://www.google.com/maps/place/Icon+-+QUIK+PARK/@40.7491321,-73.995337,17z/data=!3m1!4b1!4m6!3m5!1s0x89c259b0322510fb:0xda6146b5f6f2d544!8m2!3d40.7491321!4d-73.995337!16s%2Fg%2F11gbk1b8bg?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[4] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 38,
+      "screenshot": "0038.jpg",
+      "url": "https://www.google.com/maps/place/MTP+Parking+-+30+Operating+LLC+Garage/@40.7491321,-73.995337,17z/data=!4m6!3m5!1s0x89c259004e6e7879:0xfa4cc4905c88272f!8m2!3d40.74995!4d-73.9964588!16s%2Fg%2F11yb1qn58j?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[75] -> click the button 'Hours Closed · Opens 9 AM Show open hours for the week' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 39,
+      "screenshot": "0039.jpg",
+      "url": "https://www.google.com/maps/place/Parking/data=!4m7!3m6!1s0x89c259af00f4aeb7:0xf517adb47b3d72d!8m2!3d40.7484771!4d-73.9911523!16s%2Fg%2F11cp5w717g!19sChIJt670AK9ZwokRLdezR9t6UQ8?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/place/Parking/data=!4m7!3m6!1s0x89c259af00f4aeb7:0xf517adb47b3d72d!8m2!3d40.7484771!4d-73.9911523!16s%2Fg%2F11cp5w717g!19… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 40,
+      "screenshot": "0040.jpg",
+      "url": "https://www.google.com/maps/place/Parking/data=!4m7!3m6!1s0x89c259af00f4aeb7:0xf517adb47b3d72d!8m2!3d40.7484771!4d-73.9911523!16s%2Fg%2F11cp5w717g!19sChIJt670AK9ZwokRLdezR9t6UQ8?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "CLICK element[74] -> click the button 'Hours Closed · Opens 6 AM Show open hours for the week' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 41,
+      "screenshot": "0041.jpg",
+      "url": "https://www.google.com/maps/place/City+Parking/data=!4m7!3m6!1s0x89c2597689fe5dc7:0x3b54d4832af2e62a!8m2!3d40.7488933!4d-73.9899767!16s%2Fg%2F11w9ny_pbv!19sChIJx13-iXZZwokRKubyKoPUVDs?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/place/City+Parking/data=!4m7!3m6!1s0x89c2597689fe5dc7:0x3b54d4832af2e62a!8m2!3d40.7488933!4d-73.9899767!16s%2Fg%2F11w9ny_… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 42,
+      "screenshot": "0042.jpg",
+      "url": "https://www.google.com/maps/place/City+Parking/data=!4m7!3m6!1s0x89c2597689fe5dc7:0x3b54d4832af2e62a!8m2!3d40.7488933!4d-73.9899767!16s%2Fg%2F11w9ny_pbv!19sChIJx13-iXZZwokRKubyKoPUVDs?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "CLICK element[76] -> click the button 'Hours Closed · Opens 6 AM Show open hours for the week' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 43,
+      "screenshot": "0043.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7505045,-73.9960136,17z/data=!4m8!2m7!3m5!2sMadison+Square+Garden!3s0x89c25a21fb011c85:0x33df10e49762f8e4!4m2!1d-73.9934387!2d40.7505045!6e2?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "page -> NAVIGATE -> switch to the open tab [1] ('Parking - Google Maps') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 44,
+      "screenshot": "0044.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7505045,-73.9960136,17z/data=!4m8!2m7!3m5!2sMadison+Square+Garden!3s0x89c25a21fb011c85:0x33df10e49762f8e4!4m2!1d-73.9934387!2d40.7505045!6e2?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "RUN_SCRIPT page -> read the page with a scrape script: const msgLat = 40.7505045, msgLng = -73.9934387; return [...document.querySelectorAll('[role=\"feed\"… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 45,
+      "screenshot": "0045.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7505045,-73.9960136,17z/data=!4m8!2m7!3m5!2sMadison+Square+Garden!3s0x89c25a21fb011c85:0x33df10e49762f8e4!4m2!1d-73.9934387!2d40.7505045!6e2?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "RUN_SCRIPT page -> read the next screens with the scrape script | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 46,
+      "screenshot": "0046.jpg",
+      "url": "https://www.google.com/maps/place/City+Parking/@40.7488933,-73.9899767,17z/data=!3m1!4b1!4m6!3m5!1s0x89c2597689fe5dc7:0x3b54d4832af2e62a!8m2!3d40.7488933!4d-73.9899767!16s%2Fg%2F11w9ny_pbv?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "page -> NAVIGATE -> switch to the open tab [2] ('City Parking - Google Maps') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 47,
+      "screenshot": "0047.jpg",
+      "url": "https://www.google.com/maps/place/B%26H+Photo+-+Customer+Parking/data=!4m7!3m6!1s0x89c2594211197da5:0xa389290f4f9ebaf4!8m2!3d40.7531022!4d-73.9952344!16s%2Fg%2F11svj5hh7r!19sChIJpX0ZEUJZwokR9LqeTw8piaM?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/place/B%26H+Photo+-+Customer+Parking/data=!4m7!3m6!1s0x89c2594211197da5:0xa389290f4f9ebaf4!8m2!3d40.7531022!4d-73.9952344… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 48,
+      "screenshot": "0048.jpg",
+      "url": "https://www.google.com/maps/place/B%26H+Photo+-+Customer+Parking/data=!4m7!3m6!1s0x89c2594211197da5:0xa389290f4f9ebaf4!8m2!3d40.7531022!4d-73.9952344!16s%2Fg%2F11svj5hh7r!19sChIJpX0ZEUJZwokR9LqeTw8piaM?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "CLICK element[71] -> click the button 'Hours Closed · Opens 10 AM Show open hours for the week' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 49,
+      "screenshot": "0049.jpg",
+      "url": "https://www.google.com/maps/place/B%26H+Photo+-+Customer+Parking/@40.7531022,-73.9952344,17z/data=!3m1!4b1!4m6!3m5!1s0x89c2594211197da5:0xa389290f4f9ebaf4!8m2!3d40.7531022!4d-73.9952344!16s%2Fg%2F11svj5hh7r?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[69] -> scroll the generic '347 W 34th St., New York, NY 10001' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 50,
+      "screenshot": "0050.jpg",
+      "url": "https://www.google.com/maps/place/B%26H+Photo+-+Customer+Parking/@40.7531022,-73.9952344,17z/data=!3m1!4b1!4m6!3m5!1s0x89c2594211197da5:0xa389290f4f9ebaf4!8m2!3d40.7531022!4d-73.9952344!16s%2Fg%2F11svj5hh7r?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[69] -> scroll the generic 'bhphotovideo.com' up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 51,
+      "screenshot": "0051.jpg",
+      "url": "https://www.google.com/maps/place/B%26H+Photo+-+Customer+Parking/@40.7531022,-73.9952344,17z/data=!3m1!4b1!4m6!3m5!1s0x89c2594211197da5:0xa389290f4f9ebaf4!8m2!3d40.7531022!4d-73.9952344!16s%2Fg%2F11svj5hh7r?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[55] -> click the tab 'Reviews for B&H Photo - Customer Parking' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 52,
+      "screenshot": "0052.jpg",
+      "url": "https://www.google.com/maps/place/B%26H+Photo+-+Customer+Parking/@40.7531022,-73.9952344,17z/data=!4m8!3m7!1s0x89c2594211197da5:0xa389290f4f9ebaf4!8m2!3d40.7531022!4d-73.9952344!9m1!1b1!16s%2Fg%2F11svj5hh7r?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "RUN_SCRIPT page -> run a script on the page: const els = [...document.querySelectorAll('[data-review-id]')]; const tags = {}; for (const e of el… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 53,
+      "screenshot": "0053.jpg",
+      "url": "https://www.google.com/maps/place/B%26H+Photo+-+Customer+Parking/@40.7531022,-73.9952344,17z/data=!4m8!3m7!1s0x89c2594211197da5:0xa389290f4f9ebaf4!8m2!3d40.7531022!4d-73.9952344!9m1!1b1!16s%2Fg%2F11svj5hh7r?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "RUN_SCRIPT page -> read the page with a scrape script: return [...document.querySelectorAll('div[data-review-id][aria-label]')].map(el => { const author =… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 54,
+      "screenshot": "0054.jpg",
+      "url": "https://www.google.com/maps/place/West+30th+Garage+LLC/data=!4m7!3m6!1s0x89c259b1a1670cfb:0x7bd4e27c2c45244e!8m2!3d40.7509143!4d-73.9976503!16s%2Fg%2F11f3shw6yk!19sChIJ-wxnobFZwokRTiRFLHzi1Hs?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/place/West+30th+Garage+LLC/data=!4m7!3m6!1s0x89c259b1a1670cfb:0x7bd4e27c2c45244e!8m2!3d40.7509143!4d-73.9976503!16s%2Fg%2… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 55,
+      "screenshot": "0055.jpg",
+      "url": "https://www.google.com/maps/place/West+30th+Garage+LLC/data=!4m7!3m6!1s0x89c259b1a1670cfb:0x7bd4e27c2c45244e!8m2!3d40.7509143!4d-73.9976503!16s%2Fg%2F11f3shw6yk!19sChIJ-wxnobFZwokRTiRFLHzi1Hs?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "CLICK element[75] -> click the button 'Hours Opens soon · 6 AM Show open hours for the week' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 56,
+      "screenshot": "0056.jpg",
+      "url": "https://www.google.com/maps/place/AZ+Parking/data=!4m7!3m6!1s0x89c259a91a9272f7:0x61247bce88cb6b66!8m2!3d40.7486813!4d-73.986831!16s%2Fg%2F11c1tfgn49!19sChIJ93KSGqlZwokRZmvLiM57JGE?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/place/AZ+Parking/data=!4m7!3m6!1s0x89c259a91a9272f7:0x61247bce88cb6b66!8m2!3d40.7486813!4d-73.986831!16s%2Fg%2F11c1tfgn49… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 57,
+      "screenshot": "0057.jpg",
+      "url": "https://www.google.com/maps/place/AZ+Parking/data=!4m7!3m6!1s0x89c259a91a9272f7:0x61247bce88cb6b66!8m2!3d40.7486813!4d-73.986831!16s%2Fg%2F11c1tfgn49!19sChIJ93KSGqlZwokRZmvLiM57JGE?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "CLICK element[76] -> click the button 'Hours Closed · Opens 10 AM Show open hours for the week' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 58,
+      "screenshot": "0058.jpg",
+      "url": "https://www.google.com/maps/place/AZ+Parking/@40.7486813,-73.986831,17z/data=!3m1!4b1!4m6!3m5!1s0x89c259a91a9272f7:0x61247bce88cb6b66!8m2!3d40.7486813!4d-73.986831!16s%2Fg%2F11c1tfgn49?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[72] -> scroll the generic '35 W 33rd St, New York, NY 10001' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 59,
+      "screenshot": "0059.jpg",
+      "url": "https://www.google.com/maps/place/227+W+30th+St+Garage/data=!4m7!3m6!1s0x89c259ae35056ced:0x91820644450c726c!8m2!3d40.749289!4d-73.9934302!16s%2Fg%2F11gd685qz_!19sChIJ7WwFNa5ZwokRbHIMRUQGgpE?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/place/227+W+30th+St+Garage/data=!4m7!3m6!1s0x89c259ae35056ced:0x91820644450c726c!8m2!3d40.749289!4d-73.9934302!16s%2Fg%2F… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 60,
+      "screenshot": "0060.jpg",
+      "url": "https://www.google.com/maps/place/16+Penn+Plaza+Garage/data=!4m7!3m6!1s0x89c259ac2ce3ac77:0xbab87c5081ae4000!8m2!3d40.7518434!4d-73.9916933!16s%2Fg%2F11f3sclf3n!19sChIJd6zjLKxZwokRAECugVB8uLo?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/place/16+Penn+Plaza+Garage/data=!4m7!3m6!1s0x89c259ac2ce3ac77:0xbab87c5081ae4000!8m2!3d40.7518434!4d-73.9916933!16s%2Fg%2… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 61,
+      "screenshot": "0061.jpg",
+      "url": "https://www.google.com/maps/place/Quik+Park/data=!4m7!3m6!1s0x89c259573c05b4a1:0xc4ec6ddd53013dfa!8m2!3d40.7522121!4d-73.9948278!16s%2Fg%2F11h3nj0r8l!19sChIJobQFPFdZwokR-j0BU91t7MQ?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/place/Quik+Park/data=!4m7!3m6!1s0x89c259573c05b4a1:0xc4ec6ddd53013dfa!8m2!3d40.7522121!4d-73.9948278!16s%2Fg%2F11h3nj0r8l… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 62,
+      "screenshot": "0062.jpg",
+      "url": "https://www.google.com/maps/place/217-221+W+29th+St+Parking/data=!4m7!3m6!1s0x89c259afc42a718f:0x455e2dca76373061!8m2!3d40.7484139!4d-73.9936569!16s%2Fg%2F11f_p394t2!19sChIJj3EqxK9ZwokRYTA3dsotXkU?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/place/217-221+W+29th+St+Parking/data=!4m7!3m6!1s0x89c259afc42a718f:0x455e2dca76373061!8m2!3d40.7484139!4d-73.9936569!16s%… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 63,
+      "screenshot": "0063.jpg",
+      "url": "https://www.google.com/maps/place/356+W+30th+St+Parking/data=!4m7!3m6!1s0x89c259b1a1a7a51d:0xb1c35066ddf686c1!8m2!3d40.7510392!4d-73.9971547!16s%2Fg%2F11f3scq7z9!19sChIJHaWnobFZwokRwYb23WZQw7E?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/place/356+W+30th+St+Parking/data=!4m7!3m6!1s0x89c259b1a1a7a51d:0xb1c35066ddf686c1!8m2!3d40.7510392!4d-73.9971547!16s%2Fg%… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 64,
+      "screenshot": "0064.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7515,-73.9910,16z",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/search/Parking/@40.7515,-73.9910,16z in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 65,
+      "screenshot": "0065.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7515,-73.9910,16z",
+      "action": "RUN_SCRIPT page -> read the page with a scrape script: const msgLat = 40.7505045, msgLng = -73.9934387; return [...document.querySelectorAll('[role=\"feed\"… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 66,
+      "screenshot": "0066.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7515,-73.991,16z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "RUN_SCRIPT page -> read the next screens with the scrape script | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 67,
+      "screenshot": "0067.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7515,-73.991,16z/data=!4m2!2m1!6e2?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "RUN_SCRIPT page -> read the next screens with the scrape script | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 68,
+      "screenshot": "0068.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7515,-73.991,16z/data=!4m2!2m1!6e2?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "RUN_SCRIPT page -> read the next screens with the scrape script | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 69,
+      "screenshot": "0069.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7515,-73.991,16z/data=!4m2!2m1!6e2?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "RUN_SCRIPT page -> read the next screens with the scrape script | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 70,
+      "screenshot": "0070.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7515,-73.991,16z/data=!4m2!2m1!6e2?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "RUN_SCRIPT page -> read the page with a scrape script: const msgLat = 40.7505045, msgLng = -73.9934387; return [...document.querySelectorAll('[role=\"feed\"… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 71,
+      "screenshot": "0071.jpg",
+      "url": "https://www.google.com/maps/place/Park+It+Management/data=!4m7!3m6!1s0x89c259baa1d41e5b:0xf34b7b688429942!8m2!3d40.7466209!4d-73.9962458!16s%2Fg%2F1tfc7jlb!19sChIJWx7UobpZwokRQplCiLa3NA8?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/place/Park+It+Management/data=!4m7!3m6!1s0x89c259baa1d41e5b:0xf34b7b688429942!8m2!3d40.7466209!4d-73.9962458!16s%2Fg%2F1t… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 72,
+      "screenshot": "0072.jpg",
+      "url": "https://www.google.com/maps/place/Park+It+Management/data=!4m7!3m6!1s0x89c259baa1d41e5b:0xf34b7b688429942!8m2!3d40.7466209!4d-73.9962458!16s%2Fg%2F1tfc7jlb!19sChIJWx7UobpZwokRQplCiLa3NA8?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "CLICK element[71] -> click the button 'Hours Closed · Opens 9 AM Mon Show open hours for the week' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 73,
+      "screenshot": "0073.jpg",
+      "url": "https://www.google.com/maps/place/Park+It+Management/@40.7466209,-73.9962458,17z/data=!3m1!4b1!4m6!3m5!1s0x89c259baa1d41e5b:0xf34b7b688429942!8m2!3d40.7466209!4d-73.9962458!16s%2Fg%2F1tfc7jlb?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[56] -> click the tab 'Reviews for Park It Management' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 74,
+      "screenshot": "0074.jpg",
+      "url": "https://www.google.com/maps/place/Park+It+Management/@40.7466209,-73.9962458,17z/data=!4m8!3m7!1s0x89c259baa1d41e5b:0xf34b7b688429942!8m2!3d40.7466209!4d-73.9962458!9m1!1b1!16s%2Fg%2F1tfc7jlb?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[94] -> click the button 'See more' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 75,
+      "screenshot": "0075.jpg",
+      "url": "https://www.google.com/maps/place/Park+It+Management/@40.7466209,-73.9962458,17z/data=!4m8!3m7!1s0x89c259baa1d41e5b:0xf34b7b688429942!8m2!3d40.7466209!4d-73.9962458!9m1!1b1!16s%2Fg%2F1tfc7jlb?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "RUN_SCRIPT page -> read the page with a scrape script: return [...document.querySelectorAll('div[data-review-id][aria-label]')].map(el => { const author =… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 76,
+      "screenshot": "0076.jpg",
+      "url": "https://www.google.com/maps/place/Park+It+Management/@40.7466209,-73.9962458,17z/data=!4m8!3m7!1s0x89c259baa1d41e5b:0xf34b7b688429942!8m2!3d40.7466209!4d-73.9962458!9m1!1b1!16s%2Fg%2F1tfc7jlb?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "RUN_SCRIPT page -> read the next screens with the scrape script | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 77,
+      "screenshot": "0077.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7520,-73.9910,17z",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/search/Parking/@40.7520,-73.9910,17z in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 78,
+      "screenshot": "0078.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.7520,-73.9910,17z",
+      "action": "CLICK element[4] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 79,
+      "screenshot": "0079.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.752,-73.991,17z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[3] -> type 'Parking near W 35th St & 7th Ave New York' into the text field 'Parking' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 80,
+      "screenshot": "0080.jpg",
+      "url": "https://www.google.com/maps/search/Parking/@40.752,-73.991,17z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[4] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 81,
+      "screenshot": "0081.jpg",
+      "url": "https://www.google.com/maps/search/Parking+near+W+35th+St+%26+7th+Ave+New+York/@40.752,-73.991,17z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "RUN_SCRIPT page -> read the page with a scrape script: const msgLat = 40.7505045, msgLng = -73.9934387; return [...document.querySelectorAll('[role=\"feed\"… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 82,
+      "screenshot": "0082.jpg",
+      "url": "https://www.google.com/maps/search/Parking+near+W+35th+St+%26+7th+Ave+New+York/@40.752,-73.991,17z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "RUN_SCRIPT page -> read the next screens with the scrape script | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 83,
+      "screenshot": "0083.jpg",
+      "url": "https://www.google.com/maps/search/Parking+near+W+35th+St+%26+7th+Ave+New+York/@40.752,-73.991,17z/data=!4m2!2m1!6e2?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "RUN_SCRIPT page -> read the next screens with the scrape script | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 84,
+      "screenshot": "0084.jpg",
+      "url": "https://www.google.com/maps/place/City+Parking/data=!4m7!3m6!1s0x89c259f9ce525e51:0xf41cc4dfec82a04b!8m2!3d40.7479247!4d-73.9878076!16s%2Fg%2F11y7c2cdlr!19sChIJUV5SzvlZwokRS6CC7N_EHPQ?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/place/City+Parking/data=!4m7!3m6!1s0x89c259f9ce525e51:0xf41cc4dfec82a04b!8m2!3d40.7479247!4d-73.9878076!16s%2Fg%2F11y7c2c… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 85,
+      "screenshot": "0085.jpg",
+      "url": "https://www.google.com/maps/place/City+Parking/data=!4m7!3m6!1s0x89c259f9ce525e51:0xf41cc4dfec82a04b!8m2!3d40.7479247!4d-73.9878076!16s%2Fg%2F11y7c2cdlr!19sChIJUV5SzvlZwokRS6CC7N_EHPQ?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "CLICK element[76] -> click the button 'Hours Opens soon · 6 AM Show open hours for the week' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 86,
+      "screenshot": "0086.jpg",
+      "url": "https://www.google.com/maps/place/NYC+Parking+1010+6th+Avenue+Garage+Corp./data=!4m7!3m6!1s0x89c259aa4c22c597:0x74be5867391beaef!8m2!3d40.7519757!4d-73.9855929!16s%2Fg%2F1tgx2yph!19sChIJl8UiTKpZwokR7-obOWdYvnQ?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/place/NYC+Parking+1010+6th+Avenue+Garage+Corp./data=!4m7!3m6!1s0x89c259aa4c22c597:0x74be5867391beaef!8m2!3d40.7519757!4d-… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 87,
+      "screenshot": "0087.jpg",
+      "url": "https://www.google.com/maps/place/NYC+Parking+1010+6th+Avenue+Garage+Corp./data=!4m7!3m6!1s0x89c259aa4c22c597:0x74be5867391beaef!8m2!3d40.7519757!4d-73.9855929!16s%2Fg%2F1tgx2yph!19sChIJl8UiTKpZwokR7-obOWdYvnQ?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "CLICK element[76] -> click the button 'Hours Closed · Opens 7 AM Show open hours for the week' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 88,
+      "screenshot": "0088.jpg",
+      "url": "https://www.google.com/maps/place/Parking/data=!4m7!3m6!1s0x89c259f15dbf2f37:0xb4496e62f736e6d9!8m2!3d40.7552515!4d-73.9991184!16s%2Fg%2F11l1n54z53!19sChIJNy-_XfFZwokR2eY292JuSbQ?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/place/Parking/data=!4m7!3m6!1s0x89c259f15dbf2f37:0xb4496e62f736e6d9!8m2!3d40.7552515!4d-73.9991184!16s%2Fg%2F11l1n54z53!1… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 89,
+      "screenshot": "0089.jpg",
+      "url": "https://www.google.com/maps/place/Parking/data=!4m7!3m6!1s0x89c259f15dbf2f37:0xb4496e62f736e6d9!8m2!3d40.7552515!4d-73.9991184!16s%2Fg%2F11l1n54z53!19sChIJNy-_XfFZwokR2eY292JuSbQ?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "CLICK element[73] -> click the button 'Hours Closed · Opens 9 AM Show open hours for the week' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 90,
+      "screenshot": "0090.jpg",
+      "url": "https://www.google.com/maps/place/B%26H+Photo+-+Customer+Parking/data=!4m7!3m6!1s0x89c2594211197da5:0xa389290f4f9ebaf4!8m2!3d40.7531022!4d-73.9952344!16s%2Fg%2F11svj5hh7r!19sChIJpX0ZEUJZwokR9LqeTw8piaM?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/place/B%26H+Photo+-+Customer+Parking/data=!4m7!3m6!1s0x89c2594211197da5:0xa389290f4f9ebaf4!8m2!3d40.7531022!4d-73.9952344… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 91,
+      "screenshot": "0091.jpg",
+      "url": "https://www.google.com/maps/place/B%26H+Photo+-+Customer+Parking/data=!4m7!3m6!1s0x89c2594211197da5:0xa389290f4f9ebaf4!8m2!3d40.7531022!4d-73.9952344!16s%2Fg%2F11svj5hh7r!19sChIJpX0ZEUJZwokR9LqeTw8piaM?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
+      "action": "CLICK element[26] -> click the tab 'Reviews for B&H Photo - Customer Parking' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 92,
+      "screenshot": "0092.jpg",
+      "url": "https://www.google.com/maps/place/B%26H+Photo+-+Customer+Parking/@40.7531022,-73.9952344,17z/data=!4m8!3m7!1s0x89c2594211197da5:0xa389290f4f9ebaf4!8m2!3d40.7531022!4d-73.9952344!9m1!1b1!16s%2Fg%2F11svj5hh7r?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[63] -> click the button 'Sort reviews' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 93,
+      "screenshot": "0093.jpg",
+      "url": "https://www.google.com/maps/place/B%26H+Photo+-+Customer+Parking/@40.7531022,-73.9952344,17z/data=!4m8!3m7!1s0x89c2594211197da5:0xa389290f4f9ebaf4!8m2!3d40.7531022!4d-73.9952344!9m1!1b1!16s%2Fg%2F11svj5hh7r?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[6] -> click the button 'Dismiss' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 94,
+      "screenshot": "0094.jpg",
+      "url": "https://www.google.com/maps/place/B%26H+Photo+-+Customer+Parking/@40.7531022,-73.9952344,17z/data=!4m8!3m7!1s0x89c2594211197da5:0xa389290f4f9ebaf4!8m2!3d40.7531022!4d-73.9952344!9m1!1b1!16s%2Fg%2F11svj5hh7r?authuser=0&hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TASK_COMPLETE -> ANSWER: Starting from https://www.google.com/maps/, I located Madison Square Garden (`40.7505045, -73.9934387`) and audited parking facilities in all directions around it (75+ listings across nearby and surrounding-area Google Maps Parking searches).\n\n### Nearest Daytime-Only Parking to Madison Square Garden\n**B&H Photo - Customer Parking**\n- **Address:** 347 W 34th St., New York, NY 10001\n- **Distance from Madison Square Garden:** ~326 meters (~0.2 miles / ~4–5 minute walk northwest of MSG)\n- **Category:** Parking lot\n- **Hours (strictly daytime only):**\n  - **Sunday:** 10:00 AM – 6:00 PM\n  - **Monday – Thursday:** 10:00 AM – 7:00 PM\n  - **Friday:** 10:00 AM – 2:00 PM\n  - **Saturday:** Closed\n- **Important policy note:** This is a **customer-only** lot for B&H Photo shoppers (free with a minimum B&H purchase receipt). Every closer parking garage with listed hours (<326m) is either **Open 24 hours** (e.g., Park N' Lock / 227 W 30th St Garage, Icon Parking One Penn Plaza, Meyers Parking, Parking 415 8th Ave, Dock Parking at PENN 1, City Parking 305 & 315 W 33rd St, Scotia Parking, etc.) or remains open late into the evening/midnight (closest non-24-hour public garages: **SP+ Parking** at 300 W 31st St, 158m, open Sun 8 AM–6 PM and Mon–Wed 7 AM–11 PM; **Quik Park** at 253 W 29th St, 215m, open 7 AM–12 AM; **Icon - QUIK PARK** at 384 8th Ave, 221m, closed Sun and open Mon 6 AM–10 PM). Even extending out to ~713m around MSG, no general-public strictly daytime-only garage appeared on Google Maps.\n\n### Summary of What People Are Saying About It\n- **Overall Rating:** **4.7 / 5 stars** across **26 Google Maps reviews** (24 five-star, 0 four-star, 0 three-star, 1 two-star, and 1 one-star).\n- **Most-mentioned Google Maps review topics:** `staff` (4 mentions) and `receipt` (2 mentions).\n- **Key themes from the 5 visible reviews** *(note: Google Maps' logged-out limited view caps visible reviews at 5 and requires sign-in to sort or load the remaining 21)*:\n  - **Free & easy validation with purchase:** Reviewers highlight that parking is free with a minimum B&H order purchase and describe it as *\"a very easy process\"*—you simply show your purchase receipt to the parking staff to retrieve your car.\n  - **Warm, friendly staff and customer service:** Multiple reviewers praise the lot attendants, describing them as *\"LOVELY staff in the customer lot,\"* citing *\"excellent customer service,\"* and noting they *\"have never had an issue with the attendants.\"*\n  - **Convenience for pickups:** Shoppers call the lot *\"super convenient\"* when driving in to pick up purchases from B&H.\n  - **Isolated negative feedback (wait time):** The lone 1-star review complains about an attendant making them wait 25 minutes outside in freezing cold weather.",
+      "thought": null
+    }
+  ]
+}

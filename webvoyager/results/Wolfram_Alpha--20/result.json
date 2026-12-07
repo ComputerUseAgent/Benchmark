@@ -1,0 +1,56 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Wolfram_Alpha--20",
+  "task": "Compute the integral of 3e^(2x) from x=0 to x=5.",
+  "agent_final_answer": "Opened https://www.wolframalpha.com/ and computed the definite integral of 3e^(2x) from x=0 to x=5:\n\n- **Exact value:** (3/2)(e^10 - 1)\n- **Approximate decimal value:** 33038.1986922101 (expanded via \"More digits\" on Wolfram|Alpha)\n\nResult page: https://www.wolframalpha.com/input?i=integrate+3e%5E%282x%29+from+x%3D0+to+x%3D5",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.wolframalpha.com/",
+      "action": "page -> NAVIGATE -> open https://www.wolframalpha.com/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.wolframalpha.com/",
+      "action": "TYPE element[9] -> type 'integrate 3e^(2x) from x=0 to x=5' into the textbox 'WolframAlpha input field' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.wolframalpha.com/",
+      "action": "CLICK element[10] -> click the button 'Compute input button' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.wolframalpha.com/input?i=integrate+3e%5E%282x%29+from+x%3D0+to+x%3D5",
+      "action": "CLICK element[27] -> click the button 'More digits' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.wolframalpha.com/input?i=integrate+3e%5E%282x%29+from+x%3D0+to+x%3D5",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://www.wolframalpha.com/input?i=integrate+3e%5E%282x%29+from+x%3D0+to+x%3D5",
+      "action": "TASK_COMPLETE -> ANSWER: Opened https://www.wolframalpha.com/ and computed the definite integral of 3e^(2x) from x=0 to x=5:\n\n- **Exact value:** (3/2)(e^10 - 1)\n- **Approximate decimal value:** 33038.1986922101 (expanded via \"More digits\" on Wolfram|Alpha)\n\nResult page: https://www.wolframalpha.com/input?i=integrate+3e%5E%282x%29+from+x%3D0+to+x%3D5",
+      "thought": null
+    }
+  ]
+}

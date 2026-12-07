@@ -1,0 +1,136 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Huggingface--16",
+  "task": "Find information on the latest (as of today's date) pre-trained language model on Huggingface suitable for text classification and briefly describe its intended use case and architecture.",
+  "agent_final_answer": "Starting from https://huggingface.co/, I navigated to Models, filtered by **Text Classification**, and sorted by **Recently created** (`https://huggingface.co/models?pipeline_tag=text-classification&sort=created`).\n\n### Latest Text Classification Pre-Trained Language Model (as of Dec 6, 2026 UTC)\n- **Model:** `ridloabelian/saif-agent-router-onnx` (`saif-agent-router-v1`)\n- **URL:** https://huggingface.co/ridloabelian/saif-agent-router-onnx\n- **Published / Last Updated:** Sat, 05 Dec 2026 23:34:08 GMT\n- **Task:** Text Classification\n- **License:** MIT\n- **Languages:** Multilingual (Indonesian `id`, English `en`, Arabic `ar`; tagged 4 languages)\n- **Base Model:** `intfloat/multilingual-e5-small` (~0.1B total parameters)\n\n### Intended Use Case\n`saif-agent-router-onnx` is designed as a sub-5ms **pre-LLM ingress classifier** (\"3-head Semantic Router & Transactional Firewall Pre-Screen\") for agent gateways and customer-service workflows (`saif-agent-router`, `saif-cs-agent`, `saif-gateway-edge`, `agent-undo`, and `agent-spend-kit`), including B2B/customer-service text, noisy WhatsApp slang/typos, multilingual (`id`/`en`/`ar`) prompts, and tool/spend policy boundaries. In a single pass (runnable without PyTorch via ONNX Runtime + SentencePiece), it simultaneously classifies each incoming message across three heads:\n1. **Routing tier (`tier_logits`, 4 classes):** `fast_cheap`, `balanced`, `reasoning_frontier`, `human_or_policy_block`\n2. **Intent (`intent_logits`, 8 classes):** `cs_faq_catalog`, `lead_order_booking`, `support_complaint_handover`, `content_marketing_draft`, `research_analysis_code`, `tool_workflow_ops`, `spend_payment_finance`, `security_policy_violation`\n3. **Policy / transactional risk (`risk_logits`, 4 classes):** `allow_readonly`, `grace_window_reversible`, `require_approval_high_stakes`, `deny_block`\n\n### Architecture\n- **Backbone & Model Class:** Custom multi-task **XLM-RoBERTa** encoder (`architectures`: `SaifMultiTaskE5ForAgentRouting`; `model_type`: `xlm-roberta-multitask-saif-router`) fine-tuned from the pre-trained multilingual transformer `intfloat/multilingual-e5-small`.\n- **Parameters & Training:** ~0.1B total parameters, fine-tuned with frozen `word_embeddings` (**21.50M trainable parameters**) on Apple Silicon (MPS).\n- **Tokenization & Sequence Length:** **SentencePiece** tokenizer (`sentencepiece.bpe.model`) with `max_length: 160`.\n- **Output Heads:** Three parallel multi-task classification heads attached to the shared encoder (`[B, 4]` tier, `[B, 8]` intent, and `[B, 4]` risk logits).\n- **Weights & Quantization:** Released in both **FP16 Safetensors** (`model.safetensors`, 224.16 MB) and **per-channel QInt8 quantized ONNX** (`onnx/saif-agent-router-v1-int8.onnx`, 112.82 MB; `quantization_mode`: `int8_qint8_per_channel_gather`).",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://huggingface.co/",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://huggingface.co/",
+      "action": "CLICK element[7] -> click the link 'Models' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://huggingface.co/models",
+      "action": "CLICK element[26] -> click the button 'Tasks' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://huggingface.co/models",
+      "action": "CLICK element[72] -> click the button 'Sort: Trending' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://huggingface.co/models",
+      "action": "CLICK element[68] -> click the button 'Recently created' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://huggingface.co/models?sort=created",
+      "action": "TYPE element[31] -> type 'Text Classification' into the text field 'Filter Tasks by name' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://huggingface.co/models?sort=created",
+      "action": "CLICK element[33] -> click the link 'Text Classification' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://huggingface.co/ridloabelian/saif-agent-router-onnx",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/ridloabelian/saif-agent-router-onnx in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://huggingface.co/ridloabelian/saif-agent-router-onnx",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://huggingface.co/ridloabelian/saif-agent-router-onnx",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://huggingface.co/ridloabelian/saif-agent-router-onnx",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://huggingface.co/ridloabelian/saif-agent-router-onnx/tree/main",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/ridloabelian/saif-agent-router-onnx/tree/main in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://huggingface.co/ridloabelian/saif-agent-router-onnx/tree/main",
+      "action": "CLICK element[87] -> click the link 'config.json' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://huggingface.co/ridloabelian/saif-agent-router-onnx/blob/main/config.json",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://huggingface.co/ridloabelian/saif-agent-router-onnx/blob/main/config.json",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://huggingface.co/ridloabelian/saif-agent-router-onnx/blob/main/config.json",
+      "action": "TASK_COMPLETE -> ANSWER: Starting from https://huggingface.co/, I navigated to Models, filtered by **Text Classification**, and sorted by **Recently created** (`https://huggingface.co/models?pipeline_tag=text-classification&sort=created`).\n\n### Latest Text Classification Pre-Trained Language Model (as of Dec 6, 2026 UTC)\n- **Model:** `ridloabelian/saif-agent-router-onnx` (`saif-agent-router-v1`)\n- **URL:** https://huggingface.co/ridloabelian/saif-agent-router-onnx\n- **Published / Last Updated:** Sat, 05 Dec 2026 23:34:08 GMT\n- **Task:** Text Classification\n- **License:** MIT\n- **Languages:** Multilingual (Indonesian `id`, English `en`, Arabic `ar`; tagged 4 languages)\n- **Base Model:** `intfloat/multilingual-e5-small` (~0.1B total parameters)\n\n### Intended Use Case\n`saif-agent-router-onnx` is designed as a sub-5ms **pre-LLM ingress classifier** (\"3-head Semantic Router & Transactional Firewall Pre-Screen\") for agent gateways and customer-service workflows (`saif-agent-router`, `saif-cs-agent`, `saif-gateway-edge`, `agent-undo`, and `agent-spend-kit`), including B2B/customer-service text, noisy WhatsApp slang/typos, multilingual (`id`/`en`/`ar`) prompts, and tool/spend policy boundaries. In a single pass (runnable without PyTorch via ONNX Runtime + SentencePiece), it simultaneously classifies each incoming message across three heads:\n1. **Routing tier (`tier_logits`, 4 classes):** `fast_cheap`, `balanced`, `reasoning_frontier`, `human_or_policy_block`\n2. **Intent (`intent_logits`, 8 classes):** `cs_faq_catalog`, `lead_order_booking`, `support_complaint_handover`, `content_marketing_draft`, `research_analysis_code`, `tool_workflow_ops`, `spend_payment_finance`, `security_policy_violation`\n3. **Policy / transactional risk (`risk_logits`, 4 classes):** `allow_readonly`, `grace_window_reversible`, `require_approval_high_stakes`, `deny_block`\n\n### Architecture\n- **Backbone & Model Class:** Custom multi-task **XLM-RoBERTa** encoder (`architectures`: `SaifMultiTaskE5ForAgentRouting`; `model_type`: `xlm-roberta-multitask-saif-router`) fine-tuned from the pre-trained multilingual transformer `intfloat/multilingual-e5-small`.\n- **Parameters & Training:** ~0.1B total parameters, fine-tuned with frozen `word_embeddings` (**21.50M trainable parameters**) on Apple Silicon (MPS).\n- **Tokenization & Sequence Length:** **SentencePiece** tokenizer (`sentencepiece.bpe.model`) with `max_length: 160`.\n- **Output Heads:** Three parallel multi-task classification heads attached to the shared encoder (`[B, 4]` tier, `[B, 8]` intent, and `[B, 4]` risk logits).\n- **Weights & Quantization:** Released in both **FP16 Safetensors** (`model.safetensors`, 224.16 MB) and **per-channel QInt8 quantized ONNX** (`onnx/saif-agent-router-v1-int8.onnx`, 112.82 MB; `quantization_mode`: `int8_qint8_per_channel_gather`).",
+      "thought": null
+    }
+  ]
+}

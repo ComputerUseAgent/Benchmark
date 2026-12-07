@@ -1,0 +1,312 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Huggingface--22",
+  "task": "Identify the steps to convert a PyTorch model to TensorFlow using the Hugging Face Transformers library as described in their documentation.",
+  "agent_final_answer": "Starting from https://huggingface.co/ (via Docs → Transformers), the Hugging Face Transformers documentation describes converting a PyTorch model to TensorFlow across two official documentation pages (note: Transformers **v5.25.0** is PyTorch-only and no longer surfaces TensorFlow conversion in its default search, while the TensorFlow conversion instructions are documented in **v4.49.0** `model_sharing` and in the dedicated `add_tensorflow_model` guide):\n\n---\n\n### 1. Converting a PyTorch Checkpoint to TensorFlow in Python\n**Source:** *Share a model → Convert a model for all frameworks* (`https://huggingface.co/docs/transformers/v4.49.0/en/model_sharing#convert-a-model-for-all-frameworks`)\n\n1. **Install both frameworks:** Ensure both PyTorch and TensorFlow are installed.\n2. **Find the matching TensorFlow model class:** Identify the TensorFlow model class corresponding to your task (e.g., `TFDistilBertForSequenceClassification`).\n3. **Load the PyTorch checkpoint with `from_pt=True`:**\n   ```python\n   tf_model = TFDistilBertForSequenceClassification.from_pretrained(\"path/to/awesome-name-you-picked\", from_pt=True)\n   ```\n4. **Save the converted TensorFlow model and checkpoint** (and upload/push it alongside the PyTorch checkpoint so downstream users avoid slower on-the-fly conversion):\n   ```python\n   tf_model.save_pretrained(\"path/to/awesome-name-you-picked\")\n   ```\n\n---\n\n### 2. Converting PyTorch Weights to TensorFlow on the 🤗 Hub (CLI)\n**Source:** *How to convert a 🤗 Transformers model to TensorFlow? → Adding TensorFlow weights to 🤗 Hub* (`https://huggingface.co/docs/transformers/main/en/add_tensorflow_model`)\n\n**First, check if a TensorFlow architecture already exists:** Inspect the `model_type` field in the model's `config.json` and check whether `src/transformers/models/<model_type>/` contains a file starting with `modeling_tf`. If it does, convert and upload the weights directly:\n\n1. **Log into Hugging Face from the terminal:** Run `huggingface-cli login` with your access token.\n2. **Run the conversion CLI:** Execute `transformers-cli pt-to-tf --model-name foo/bar` (where `foo/bar` is the Hub repository containing the PyTorch weights). *(If a small mismatch in output layers is acceptable and fixing it is infeasible, you can pass `--max-error` to override the error check.)*\n3. **Tag maintainers on the generated Hub PR:** Tag `@joaogante` and `@Rocketknight1` in the 🤗 Hub pull request created by the CLI.\n\n---\n\n### 3. Converting a PyTorch Model Architecture to TensorFlow (When No `modeling_tf_*.py` Exists)\n**Source:** *How to convert a 🤗 Transformers model to TensorFlow? → Step-by-step guide to add TensorFlow model architecture code* (`https://huggingface.co/docs/transformers/main/en/add_tensorflow_model`)\n\n1. **Select the model to convert:** Pick a PyTorch model architecture without a `modeling_tf_*.py` file and search the `huggingface/transformers` GitHub Pull Requests to ensure no TensorFlow PR is already open for it.\n2. **Prepare the `transformers` development environment:**\n   - Fork `huggingface/transformers` on GitHub, clone your fork, and add `upstream` (`git remote add upstream https://github.com/huggingface/transformers.git`).\n   - Create and activate a virtual environment (`python -m venv .env; source .env/bin/activate`) and install editable dependencies (`pip install -e \".[dev]\"`, or install TensorFlow and run `pip install -e \".[quality]\"` if optional dependencies fail; CPU is sufficient).\n   - Create a branch (`git checkout -b add_tf_<model>`), then fetch and rebase onto `upstream/main` (`git fetch upstream; git rebase upstream/main`).\n   - Add an empty `modeling_tf_<model>.py` file under the model's folder, commit (`git add .; git commit -m \"initial commit\"`), push (`git push -u origin add_tf_<model>`), open a GitHub PR with Hugging Face reviewers, and click **Convert to draft**.\n3. **(Optional) Review the model's theory and existing docs:** Skim the paper for practical re-implementation details and read the model's existing Transformers documentation page.\n4. **Implement the TensorFlow model architecture:**\n   - Copy `modeling_<model>.py` in `src/transformers/models/<model>/` to `modeling_tf_<model>.py` and port it to TensorFlow:\n     - Prefix class names with `TF` (e.g., `BrandNewBert` → `TFBrandNewBert`), map PyTorch layers to TensorFlow equivalents (e.g., `torch.nn.Linear` → `tf.keras.layers.Dense`), preserve variable names/structure, watch framework defaults (e.g., `BatchNorm` epsilon `1e-5` in PyTorch vs `1e-3` in TensorFlow), initialize `nn.Parameter` variables in `build()`, and reuse `#copied from ...` helpers where available.\n     - Match TensorFlow layer `name` attributes to PyTorch variable names (critical for `from_pt=True` weight loading).\n     - Put base model logic inside a `TF<Model>MainLayer` Keras layer decorated with `@keras_serializable` and `@unpack_inputs`, wrap it in `TF<Model>Model`, propagate the `training` argument to train-time layers (e.g., Dropout), and define `dummy_inputs` in `TF<Model>PreTrainedModel`.\n   - Update repository wiring and docs manually:\n     - `src/transformers/__init__.py` (public classes)\n     - `src/transformers/models/auto/modeling_tf_auto.py` (Auto classes)\n     - `src/transformers/utils/dummy_tf_objects.py` (lazy loading)\n     - `src/transformers/models/<model>/__init__.py` (public class imports)\n     - `docs/source/en/model_doc/<model>.md` (doc pointers & contributor credit) and `docs/source/en/index.md` (green tick ✅ in the TensorFlow column).\n   - Verify the model loads from PyTorch weights via `TF<Model>.from_pretrained(model_repo, from_pt=True)` and runs on expected inputs.\n5. **Add and run model tests:**\n   - Copy `tests/models/<model>/test_modeling_<model>.py` to `test_modeling_tf_<model>.py`, adapt it for TensorFlow, and temporarily pass `from_pt=True` in `.from_pretrained()` calls.\n   - Run the cross-framework test suite:\n     ```bash\n     NVIDIA_TF32_OVERRIDE=0 RUN_SLOW=1 RUN_PT_TF_CROSS_TESTS=1 \\\n     py.test -vv tests/models/<model>/test_modeling_tf_<model>.py\n     ```\n   - **Debugging framework mismatches** (target mismatch `< 1e-5` across all stages): (1) place `breakpoint()` in both PyTorch and TensorFlow code and compare inner numerical variables top-down to isolate divergence; (2) contact the 🤗 Transformers team (or check StackOverflow/GitHub issues); (3) inspect the upstream reference implementation of the diverging operation and open an upstream issue if needed.\n6. **Submit the pull request:**\n   - Run `make fixup` to format code before pushing.\n   - Mark the draft PR **Ready for review** and request review from Joao (`@gante`) and Matt (`@Rocketknight1`) (at least 3 reviewer approvals are required).\n   - Once reviewers are satisfied, add the TensorFlow weights to the Hub (Section 2 above), remove `from_pt=True` from `.from_pretrained()` calls in tests, ensure CI checks are green, and re-run the pytest command one final time before merge.\n7. **(Optional) Build demos and share:** Create Gradio demos or notebooks and share the converted model with the community.",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://huggingface.co/",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://huggingface.co/",
+      "action": "CLICK element[11] -> click the link 'Docs' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://huggingface.co/docs",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://huggingface.co/docs",
+      "action": "CLICK element[29] -> click the link 'Transformers State-of-the-art AI models for PyTorch' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://huggingface.co/docs/transformers/index",
+      "action": "CLICK element[25] -> click the button 'Search documentation ⌘K' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://huggingface.co/docs/transformers/index?search=true",
+      "action": "TYPE element[15] -> type 'TensorFlow' into the text field 'Search documentation' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://huggingface.co/docs/transformers/index?search=true",
+      "action": "CLICK element[17] -> click the button 'Close search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://huggingface.co/docs/transformers/index",
+      "action": "CLICK element[28] -> click the combobox | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://huggingface.co/docs/transformers/index",
+      "action": "RUN_SCRIPT page -> run a script on the page: const selects = [...document.querySelectorAll('select')]; const verSel = selects.find(s => [...s.op… | FAILED",
+      "thought": null,
+      "action_status": "FAILED"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://huggingface.co/docs/transformers/v4.57.6/en/index",
+      "action": "page -> GO_BACK -> go back to the previous page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://huggingface.co/docs/transformers/index",
+      "action": "RUN_SCRIPT page -> run a script on the page: const selects = [...document.querySelectorAll('select')]; const verSel = selects.find(s => [...s.op… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://huggingface.co/docs/transformers/v4.56.2/en/index",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/docs/transformers/v4.56.2/en/index in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://huggingface.co/docs/transformers/v4.56.2/en/index",
+      "action": "CLICK element[25] -> click the button 'Search documentation ⌘K' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://huggingface.co/docs/transformers/v4.56.2/en/index?search=true",
+      "action": "TYPE element[15] -> type 'TensorFlow' into the text field 'Search documentation' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://huggingface.co/docs/transformers/v4.56.2/en/index?search=true",
+      "action": "CLICK element[17] -> click the button 'Close search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://huggingface.co/docs/transformers/v4.56.2/en/index",
+      "action": "CLICK element[42] -> click the generic 'Contribute' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://huggingface.co/docs/transformers/v4.56.2/en/index",
+      "action": "CLICK element[40] -> click the generic 'Export to production' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://huggingface.co/docs/transformers/v4.56.2/en/index",
+      "action": "SCROLL element[45] -> scroll the generic 'Resources' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://huggingface.co/docs/transformers/v4.49.0/en/index",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/docs/transformers/v4.49.0/en/index in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://huggingface.co/docs/transformers/v4.49.0/en/index",
+      "action": "SCROLL element[40] -> scroll the link 'Preprocess data' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://huggingface.co/docs/transformers/v4.49.0/en/index",
+      "action": "SCROLL element[45] -> scroll the generic 'Multimodal' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://huggingface.co/docs/transformers/v4.49.0/en/index",
+      "action": "SCROLL element[48] -> scroll the link 'Troubleshoot' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://huggingface.co/docs/transformers/v4.49.0/en/index",
+      "action": "SCROLL element[48] -> scroll the link 'HIGGS' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 23,
+      "screenshot": "0023.jpg",
+      "url": "https://huggingface.co/docs/transformers/v4.49.0/en/index",
+      "action": "SCROLL element[48] -> scroll the link 'Fully Sharded Data Parallel' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 24,
+      "screenshot": "0024.jpg",
+      "url": "https://huggingface.co/docs/transformers/v4.49.0/en/index",
+      "action": "SCROLL element[46] -> scroll the link 'Debugging' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 25,
+      "screenshot": "0025.jpg",
+      "url": "https://huggingface.co/docs/transformers/v4.49.0/en/model_sharing",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/docs/transformers/v4.49.0/en/model_sharing in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 26,
+      "screenshot": "0026.jpg",
+      "url": "https://huggingface.co/docs/transformers/v4.49.0/en/model_sharing",
+      "action": "CLICK element[66] -> click the link 'Convert a model for all frameworks' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 27,
+      "screenshot": "0027.jpg",
+      "url": "https://huggingface.co/docs/transformers/v4.49.0/en/model_sharing#convert-a-model-for-all-frameworks",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 28,
+      "screenshot": "0028.jpg",
+      "url": "https://huggingface.co/docs/transformers/v4.49.0/en/model_sharing#convert-a-model-for-all-frameworks",
+      "action": "SCROLL element[31] -> scroll the text '>>>tf_model = TFDistilBertForSequenceClassification.from_pretrained(\"path/to/aw…' right | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 29,
+      "screenshot": "0029.jpg",
+      "url": "https://huggingface.co/docs/transformers/v4.49.0/en/add_tensorflow_model",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/docs/transformers/v4.49.0/en/add_tensorflow_model in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 30,
+      "screenshot": "0030.jpg",
+      "url": "https://huggingface.co/docs/transformers/v4.49.0/en/add_tensorflow_model",
+      "action": "CLICK element[2] -> click the link 'here' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 31,
+      "screenshot": "0031.jpg",
+      "url": "https://huggingface.co/docs/transformers/main/en/add_tensorflow_model",
+      "action": "RUN_SCRIPT page -> run a script on the page: const candidates = ['article', 'main', '.prose', '.prose-doc', '[class*=\"prose\"]', '[class*=\"doc\"]'… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 32,
+      "screenshot": "0032.jpg",
+      "url": "https://huggingface.co/docs/transformers/main/en/add_tensorflow_model",
+      "action": "RUN_SCRIPT page -> read the page with a scrape script: return [...document.querySelectorAll('.prose-doc > *')].map(el => { const tag = el.tagName.toLowerC… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 33,
+      "screenshot": "0033.jpg",
+      "url": "https://huggingface.co/docs/transformers/main/en/add_tensorflow_model",
+      "action": "RUN_SCRIPT page -> read the next screens with the scrape script | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 34,
+      "screenshot": "0034.jpg",
+      "url": "https://huggingface.co/docs/transformers/main/en/add_tensorflow_model",
+      "action": "RUN_SCRIPT page -> read the next screens with the scrape script | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 35,
+      "screenshot": "0035.jpg",
+      "url": "https://huggingface.co/docs/transformers/main/en/add_tensorflow_model",
+      "action": "RUN_SCRIPT page -> read the next screens with the scrape script | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 36,
+      "screenshot": "0036.jpg",
+      "url": "https://huggingface.co/docs/transformers/main/en/add_tensorflow_model",
+      "action": "RUN_SCRIPT page -> read the next screens with the scrape script | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 37,
+      "screenshot": "0037.jpg",
+      "url": "https://huggingface.co/docs/transformers/main/en/add_tensorflow_model",
+      "action": "TASK_COMPLETE -> ANSWER: Starting from https://huggingface.co/ (via Docs → Transformers), the Hugging Face Transformers documentation describes converting a PyTorch model to TensorFlow across two official documentation pages (note: Transformers **v5.25.0** is PyTorch-only and no longer surfaces TensorFlow conversion in its default search, while the TensorFlow conversion instructions are documented in **v4.49.0** `model_sharing` and in the dedicated `add_tensorflow_model` guide):\n\n---\n\n### 1. Converting a PyTorch Checkpoint to TensorFlow in Python\n**Source:** *Share a model → Convert a model for all frameworks* (`https://huggingface.co/docs/transformers/v4.49.0/en/model_sharing#convert-a-model-for-all-frameworks`)\n\n1. **Install both frameworks:** Ensure both PyTorch and TensorFlow are installed.\n2. **Find the matching TensorFlow model class:** Identify the TensorFlow model class corresponding to your task (e.g., `TFDistilBertForSequenceClassification`).\n3. **Load the PyTorch checkpoint with `from_pt=True`:**\n   ```python\n   tf_model = TFDistilBertForSequenceClassification.from_pretrained(\"path/to/awesome-name-you-picked\", from_pt=True)\n   ```\n4. **Save the converted TensorFlow model and checkpoint** (and upload/push it alongside the PyTorch checkpoint so downstream users avoid slower on-the-fly conversion):\n   ```python\n   tf_model.save_pretrained(\"path/to/awesome-name-you-picked\")\n   ```\n\n---\n\n### 2. Converting PyTorch Weights to TensorFlow on the 🤗 Hub (CLI)\n**Source:** *How to convert a 🤗 Transformers model to TensorFlow? → Adding TensorFlow weights to 🤗 Hub* (`https://huggingface.co/docs/transformers/main/en/add_tensorflow_model`)\n\n**First, check if a TensorFlow architecture already exists:** Inspect the `model_type` field in the model's `config.json` and check whether `src/transformers/models/<model_type>/` contains a file starting with `modeling_tf`. If it does, convert and upload the weights directly:\n\n1. **Log into Hugging Face from the terminal:** Run `huggingface-cli login` with your access token.\n2. **Run the conversion CLI:** Execute `transformers-cli pt-to-tf --model-name foo/bar` (where `foo/bar` is the Hub repository containing the PyTorch weights). *(If a small mismatch in output layers is acceptable and fixing it is infeasible, you can pass `--max-error` to override the error check.)*\n3. **Tag maintainers on the generated Hub PR:** Tag `@joaogante` and `@Rocketknight1` in the 🤗 Hub pull request created by the CLI.\n\n---\n\n### 3. Converting a PyTorch Model Architecture to TensorFlow (When No `modeling_tf_*.py` Exists)\n**Source:** *How to convert a 🤗 Transformers model to TensorFlow? → Step-by-step guide to add TensorFlow model architecture code* (`https://huggingface.co/docs/transformers/main/en/add_tensorflow_model`)\n\n1. **Select the model to convert:** Pick a PyTorch model architecture without a `modeling_tf_*.py` file and search the `huggingface/transformers` GitHub Pull Requests to ensure no TensorFlow PR is already open for it.\n2. **Prepare the `transformers` development environment:**\n   - Fork `huggingface/transformers` on GitHub, clone your fork, and add `upstream` (`git remote add upstream https://github.com/huggingface/transformers.git`).\n   - Create and activate a virtual environment (`python -m venv .env; source .env/bin/activate`) and install editable dependencies (`pip install -e \".[dev]\"`, or install TensorFlow and run `pip install -e \".[quality]\"` if optional dependencies fail; CPU is sufficient).\n   - Create a branch (`git checkout -b add_tf_<model>`), then fetch and rebase onto `upstream/main` (`git fetch upstream; git rebase upstream/main`).\n   - Add an empty `modeling_tf_<model>.py` file under the model's folder, commit (`git add .; git commit -m \"initial commit\"`), push (`git push -u origin add_tf_<model>`), open a GitHub PR with Hugging Face reviewers, and click **Convert to draft**.\n3. **(Optional) Review the model's theory and existing docs:** Skim the paper for practical re-implementation details and read the model's existing Transformers documentation page.\n4. **Implement the TensorFlow model architecture:**\n   - Copy `modeling_<model>.py` in `src/transformers/models/<model>/` to `modeling_tf_<model>.py` and port it to TensorFlow:\n     - Prefix class names with `TF` (e.g., `BrandNewBert` → `TFBrandNewBert`), map PyTorch layers to TensorFlow equivalents (e.g., `torch.nn.Linear` → `tf.keras.layers.Dense`), preserve variable names/structure, watch framework defaults (e.g., `BatchNorm` epsilon `1e-5` in PyTorch vs `1e-3` in TensorFlow), initialize `nn.Parameter` variables in `build()`, and reuse `#copied from ...` helpers where available.\n     - Match TensorFlow layer `name` attributes to PyTorch variable names (critical for `from_pt=True` weight loading).\n     - Put base model logic inside a `TF<Model>MainLayer` Keras layer decorated with `@keras_serializable` and `@unpack_inputs`, wrap it in `TF<Model>Model`, propagate the `training` argument to train-time layers (e.g., Dropout), and define `dummy_inputs` in `TF<Model>PreTrainedModel`.\n   - Update repository wiring and docs manually:\n     - `src/transformers/__init__.py` (public classes)\n     - `src/transformers/models/auto/modeling_tf_auto.py` (Auto classes)\n     - `src/transformers/utils/dummy_tf_objects.py` (lazy loading)\n     - `src/transformers/models/<model>/__init__.py` (public class imports)\n     - `docs/source/en/model_doc/<model>.md` (doc pointers & contributor credit) and `docs/source/en/index.md` (green tick ✅ in the TensorFlow column).\n   - Verify the model loads from PyTorch weights via `TF<Model>.from_pretrained(model_repo, from_pt=True)` and runs on expected inputs.\n5. **Add and run model tests:**\n   - Copy `tests/models/<model>/test_modeling_<model>.py` to `test_modeling_tf_<model>.py`, adapt it for TensorFlow, and temporarily pass `from_pt=True` in `.from_pretrained()` calls.\n   - Run the cross-framework test suite:\n     ```bash\n     NVIDIA_TF32_OVERRIDE=0 RUN_SLOW=1 RUN_PT_TF_CROSS_TESTS=1 \\\n     py.test -vv tests/models/<model>/test_modeling_tf_<model>.py\n     ```\n   - **Debugging framework mismatches** (target mismatch `< 1e-5` across all stages): (1) place `breakpoint()` in both PyTorch and TensorFlow code and compare inner numerical variables top-down to isolate divergence; (2) contact the 🤗 Transformers team (or check StackOverflow/GitHub issues); (3) inspect the upstream reference implementation of the diverging operation and open an upstream issue if needed.\n6. **Submit the pull request:**\n   - Run `make fixup` to format code before pushing.\n   - Mark the draft PR **Ready for review** and request review from Joao (`@gante`) and Matt (`@Rocketknight1`) (at least 3 reviewer approvals are required).\n   - Once reviewers are satisfied, add the TensorFlow weights to the Hub (Section 2 above), remove `from_pt=True` from `.from_pretrained()` calls in tests, ensure CI checks are green, and re-run the pytest command one final time before merge.\n7. **(Optional) Build demos and share:** Create Gradio demos or notebooks and share the converted model with the community.",
+      "thought": null
+    }
+  ]
+}

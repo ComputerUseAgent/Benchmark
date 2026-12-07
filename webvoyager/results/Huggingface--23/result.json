@@ -1,0 +1,272 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Huggingface--23",
+  "task": "Identify three innovative and widely recognized open-source NLP models for automatic speech recognition released in the past month on Huggingface.",
+  "agent_final_answer": "Starting from https://huggingface.co/ and browsing Models filtered by **Automatic Speech Recognition** (`pipeline_tag=automatic-speech-recognition`, sorted by Trending), I verified commit histories, download curves, licenses, popularity metrics, and model cards to distinguish genuinely new releases within the past month (**Nov 7 – Dec 7, 2026**) from older trending models that merely received recent edits (such as `nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B`, released Oct 28–29; `Cactus-Compute/whistle`, released before Oct 18; `FluidVoice-Labs/fluid-speech-pro`, released Nov 4–5; and `mistralai/Voxtral-Mini-4B-Realtime-Arabic`, released Oct 9–12).\n\nHere are three innovative and widely recognized open-source Automatic Speech Recognition models released on Hugging Face in the past month:\n\n1. **`ai-sage/GigaAM-v4`**\n   - **URL:** https://huggingface.co/ai-sage/GigaAM-v4\n   - **Release Date:** **November 26–27, 2026** (initial commit Nov 26; weights/model release Nov 27, 2026; download chart begins ~Nov 27)\n   - **License:** **MIT** (open-source)\n   - **Recognition & Adoption:** **#3 overall Trending ASR model** on Hugging Face, with **197 likes**, **13,357 downloads** in its first 10 days, **29 community quantizations**, **6 fine-tunes**, and **1 Space** (`hugging-apps/gigaam-v4-asr`).\n   - **Key Innovations:** An ultra-compact **0.2B-parameter** (238M RNN-T / 234M CTC) **Zapformer-based** speech foundation model pretrained on **7 million hours** of unlabelled audio and trained on 58,000 hours of supervised speech (Russian & English). It unifies **full-context and ultra-low-latency streaming (160ms, 320ms, 640ms)** with a **dual-head ASR design over a shared encoder** producing both raw and formatted end-to-end (E2E) transcripts across `ssl`, `rnnt`, and `ctc` revisions plus ONNX support. Despite its small size, it outperforms much larger models—including Whisper large-v3 (1.5B), Nemotron 30B-A4B (34B), Parakeet Ultra (627M), and Qwen3-ASR 1.7B—on Golos Farfield (**3.62% WER**) and Russian LibriSpeech (**3.69% WER**).\n\n2. **`Reson8/Rumble-2-Flash`**\n   - **URL:** https://huggingface.co/Reson8/Rumble-2-Flash\n   - **Release Date:** **November 16–18, 2026** (final `2026-11-10` weights uploaded Nov 10, licensing finalized Nov 16, public launch/Hugging Face PRs and Open ASR Leaderboard evaluation Nov 18, 2026; download curve begins mid-November)\n   - **License:** **Apache-2.0** (open-source)\n   - **Recognition & Adoption:** Trending on Hugging Face ASR with **202 likes**, **5,505 downloads** in the past month, **15 quantizations**, **5 fine-tunes**, **1 adapter**, and **6 Spaces** (including the official `hf-audio/open_asr_leaderboard`).\n   - **Key Innovations:** A compact **0.5B-parameter** multilingual ASR model covering **45 languages** built on the `qwen3_asr` architecture with an **auxiliary CTC head**, native Hugging Face Transformers support, and OpenAI-compatible **vLLM** serving. On the Hugging Face Open ASR Leaderboard (English track), it achieves **6.60% average WER at 6,338× real-time speed (RTFx)** on H200, while introducing fine-grained inference-time chat-template controls for `language` (auto-detect or force), `digits`, `filler` removal, and `verbatim` transcription.\n\n3. **`ai-sage/GigaAM-Multilingual-v2`**\n   - **URL:** https://huggingface.co/ai-sage/GigaAM-Multilingual-v2\n   - **Release Date:** **November 26–27, 2026** (initial commit Nov 26; model release Nov 27, 2026; download chart begins ~Nov 27)\n   - **License:** **MIT** (open-source)\n   - **Recognition & Adoption:** **#6 overall Trending ASR model** on Hugging Face, leading newly released ASR models in downloads with **39,321 downloads** in just 10 days, **90 likes**, **19 community quantizations**, and **3 fine-tunes**.\n   - **Key Innovations:** A **0.8B-parameter** multilingual ASR foundation model supporting **21 languages**, pretrained on **10 million hours** of unlabelled audio and trained on **155,000 hours** of supervised speech. It features **dual RNN-T heads** with paired SentencePiece tokenizers for simultaneous raw and formatted E2E transcription, **optional language conditioning (language forcing)**, unified **full-context and low-latency streaming (160ms, 320ms, 640ms)** modes, separate `ssl` and `rnnt` revisions, and ONNX deployment support.",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://huggingface.co/",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://huggingface.co/",
+      "action": "CLICK element[7] -> click the link 'Models' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://huggingface.co/models",
+      "action": "CLICK element[26] -> click the button 'Tasks' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://huggingface.co/models",
+      "action": "TYPE element[30] -> type 'Automatic Speech Recognition' into the text field 'Filter Tasks by name' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://huggingface.co/models",
+      "action": "CLICK element[32] -> click the link 'Automatic Speech Recognition' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=automatic-speech-recognition&sort=trending",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=automatic-speech-recognition&sort=trending",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=automatic-speech-recognition&sort=trending",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/commits/main",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B/commits/main in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://huggingface.co/Cactus-Compute/whistle",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/Cactus-Compute/whistle in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://huggingface.co/Cactus-Compute/whistle/commits/main",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/Cactus-Compute/whistle/commits/main in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://huggingface.co/Reson8/Rumble-2-Flash/commits/main",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/Reson8/Rumble-2-Flash/commits/main in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://huggingface.co/Reson8/Rumble-2-Flash/commits/main",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://huggingface.co/Reson8/Rumble-2-Flash",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/Reson8/Rumble-2-Flash in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://huggingface.co/Reson8/Rumble-2-Flash",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://huggingface.co/Reson8/Rumble-2-Flash",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://huggingface.co/Reson8/Rumble-2-Flash",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://huggingface.co/Reson8/Rumble-2-Flash",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://huggingface.co/ai-sage/GigaAM-v4/commits/main",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/ai-sage/GigaAM-v4/commits/main in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://huggingface.co/ai-sage/GigaAM-v4/commits/main",
+      "action": "CLICK element[47] -> click the link 'Model card' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 23,
+      "screenshot": "0023.jpg",
+      "url": "https://huggingface.co/ai-sage/GigaAM-v4",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 24,
+      "screenshot": "0024.jpg",
+      "url": "https://huggingface.co/FluidVoice-Labs/fluid-speech-pro/commits/main",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/FluidVoice-Labs/fluid-speech-pro/commits/main in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 25,
+      "screenshot": "0025.jpg",
+      "url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-Arabic/commits/main",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-Arabic/commits/main in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 26,
+      "screenshot": "0026.jpg",
+      "url": "https://huggingface.co/ai-sage/GigaAM-Multilingual-v2/commits/main",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/ai-sage/GigaAM-Multilingual-v2/commits/main in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 27,
+      "screenshot": "0027.jpg",
+      "url": "https://huggingface.co/ai-sage/GigaAM-Multilingual-v2/commits/main",
+      "action": "CLICK element[46] -> click the link 'Model card' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 28,
+      "screenshot": "0028.jpg",
+      "url": "https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo/commits/main",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/TheStageAI/thewhisper-large-v3-turbo/commits/main in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 29,
+      "screenshot": "0029.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=automatic-speech-recognition&sort=trending&p=1",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/models?pipeline_tag=automatic-speech-recognition&sort=trending&p=1 in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 30,
+      "screenshot": "0030.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=automatic-speech-recognition&sort=trending&p=1",
+      "action": "CLICK element[33] -> click the link 'Audio-Text-to-Text' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 31,
+      "screenshot": "0031.jpg",
+      "url": null,
+      "action": "page -> NAVIGATE -> close tab [2] ('Audio-Text-to-Text Models – Hugging Face') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 32,
+      "screenshot": "0032.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=automatic-speech-recognition&sort=trending",
+      "action": "TASK_COMPLETE -> ANSWER: Starting from https://huggingface.co/ and browsing Models filtered by **Automatic Speech Recognition** (`pipeline_tag=automatic-speech-recognition`, sorted by Trending), I verified commit histories, download curves, licenses, popularity metrics, and model cards to distinguish genuinely new releases within the past month (**Nov 7 – Dec 7, 2026**) from older trending models that merely received recent edits (such as `nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B`, released Oct 28–29; `Cactus-Compute/whistle`, released before Oct 18; `FluidVoice-Labs/fluid-speech-pro`, released Nov 4–5; and `mistralai/Voxtral-Mini-4B-Realtime-Arabic`, released Oct 9–12).\n\nHere are three innovative and widely recognized open-source Automatic Speech Recognition models released on Hugging Face in the past month:\n\n1. **`ai-sage/GigaAM-v4`**\n   - **URL:** https://huggingface.co/ai-sage/GigaAM-v4\n   - **Release Date:** **November 26–27, 2026** (initial commit Nov 26; weights/model release Nov 27, 2026; download chart begins ~Nov 27)\n   - **License:** **MIT** (open-source)\n   - **Recognition & Adoption:** **#3 overall Trending ASR model** on Hugging Face, with **197 likes**, **13,357 downloads** in its first 10 days, **29 community quantizations**, **6 fine-tunes**, and **1 Space** (`hugging-apps/gigaam-v4-asr`).\n   - **Key Innovations:** An ultra-compact **0.2B-parameter** (238M RNN-T / 234M CTC) **Zapformer-based** speech foundation model pretrained on **7 million hours** of unlabelled audio and trained on 58,000 hours of supervised speech (Russian & English). It unifies **full-context and ultra-low-latency streaming (160ms, 320ms, 640ms)** with a **dual-head ASR design over a shared encoder** producing both raw and formatted end-to-end (E2E) transcripts across `ssl`, `rnnt`, and `ctc` revisions plus ONNX support. Despite its small size, it outperforms much larger models—including Whisper large-v3 (1.5B), Nemotron 30B-A4B (34B), Parakeet Ultra (627M), and Qwen3-ASR 1.7B—on Golos Farfield (**3.62% WER**) and Russian LibriSpeech (**3.69% WER**).\n\n2. **`Reson8/Rumble-2-Flash`**\n   - **URL:** https://huggingface.co/Reson8/Rumble-2-Flash\n   - **Release Date:** **November 16–18, 2026** (final `2026-11-10` weights uploaded Nov 10, licensing finalized Nov 16, public launch/Hugging Face PRs and Open ASR Leaderboard evaluation Nov 18, 2026; download curve begins mid-November)\n   - **License:** **Apache-2.0** (open-source)\n   - **Recognition & Adoption:** Trending on Hugging Face ASR with **202 likes**, **5,505 downloads** in the past month, **15 quantizations**, **5 fine-tunes**, **1 adapter**, and **6 Spaces** (including the official `hf-audio/open_asr_leaderboard`).\n   - **Key Innovations:** A compact **0.5B-parameter** multilingual ASR model covering **45 languages** built on the `qwen3_asr` architecture with an **auxiliary CTC head**, native Hugging Face Transformers support, and OpenAI-compatible **vLLM** serving. On the Hugging Face Open ASR Leaderboard (English track), it achieves **6.60% average WER at 6,338× real-time speed (RTFx)** on H200, while introducing fine-grained inference-time chat-template controls for `language` (auto-detect or force), `digits`, `filler` removal, and `verbatim` transcription.\n\n3. **`ai-sage/GigaAM-Multilingual-v2`**\n   - **URL:** https://huggingface.co/ai-sage/GigaAM-Multilingual-v2\n   - **Release Date:** **November 26–27, 2026** (initial commit Nov 26; model release Nov 27, 2026; download chart begins ~Nov 27)\n   - **License:** **MIT** (open-source)\n   - **Recognition & Adoption:** **#6 overall Trending ASR model** on Hugging Face, leading newly released ASR models in downloads with **39,321 downloads** in just 10 days, **90 likes**, **19 community quantizations**, and **3 fine-tunes**.\n   - **Key Innovations:** A **0.8B-parameter** multilingual ASR foundation model supporting **21 languages**, pretrained on **10 million hours** of unlabelled audio and trained on **155,000 hours** of supervised speech. It features **dual RNN-T heads** with paired SentencePiece tokenizers for simultaneous raw and formatted E2E transcription, **optional language conditioning (language forcing)**, unified **full-context and low-latency streaming (160ms, 320ms, 640ms)** modes, separate `ssl` and `rnnt` revisions, and ONNX deployment support.",
+      "thought": null
+    }
+  ]
+}

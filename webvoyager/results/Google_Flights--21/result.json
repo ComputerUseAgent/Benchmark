@@ -1,0 +1,144 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Google_Flights--21",
+  "task": "Locate the lowest-priced one-way flight from Tokyo to Sydney for an adult, departing o6 July 25, 2027, and include the flight duration and number of layovers.",
+  "agent_final_answer": "Searched Google Flights (https://www.google.com/travel/flights/) for a one-way flight from Tokyo to Sydney for 1 adult departing Sunday, July 25, 2027, selected the **Cheapest** tab and sorted **by price** with no extra filters.\n\n**Lowest-priced flight located:**\n- **Airline & Cabin:** Vietjet (Economy)\n- **Price:** **$391 USD** (includes required taxes + fees for 1 adult; optional charges and bag fees may apply)\n- **Route:** Tokyo Haneda Airport (HND) → Sydney Airport (SYD)\n- **Schedule:** Departs 2:00 AM Sun, Jul 25, 2027 → Arrives 7:20 AM Mon, Jul 26, 2027 (`+1`)\n- **Total flight duration:** **28 hr 20 min** (14 hr 35 min total flying time + 13 hr 45 min layover)\n  - Leg 1 (VJ 821, Airbus A321): 2:00 AM HND → 6:10 AM SGN (6 hr 10 min, overnight)\n  - Leg 2 (VJ 85, Airbus A330): 7:55 PM SGN → 7:20 AM+1 SYD (8 hr 25 min, overnight)\n- **Number of layovers:** **1 layover** (13 hr 45 min long layover at Tan Son Nhat International Airport, Ho Chi Minh City — SGN)",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.google.com/travel/flights/",
+      "action": "page -> NAVIGATE -> open https://www.google.com/travel/flights/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.google.com/travel/flights/",
+      "action": "CLICK element[13] -> click the combobox 'Round trip' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.google.com/travel/flights/",
+      "action": "CLICK element[17] -> click the option 'One way' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.google.com/travel/flights/",
+      "action": "TYPE element[21] -> type 'Tokyo' into the text field 'Where from?' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoAQAFIAXABggELCP___________wGYAQI&tfu=KgIIAw",
+      "action": "CLICK element[23] -> click the option 'Tokyo, Japan' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoAQAFIAXABggELCP___________wGYAQI&tfu=KgIIAw",
+      "action": "TYPE element[18] -> type 'Sydney' into the text field 'Where to?' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoOagwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg&tfu=KgIIAw",
+      "action": "CLICK element[23] -> click the option 'Sydney, Australia' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoOagwIAxIIL20vMDdkZmtAAUgBcAGCAQsI____________AZgBAg&tfu=KgIIAw",
+      "action": "CLICK element[40] -> click the text field 'Departure' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARocagwIAxIIL20vMDdkZmtyDAgDEggvbS8wNnk1N0ABSAFwAYIBCwj___________8BmAEC&tfu=KgIIAw",
+      "action": "TYPE element[18] -> type 'Jul 25, 2027' into the text field 'Departure' and press Enter | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARocagwIAxIIL20vMDdkZmtyDAgDEggvbS8wNnk1N0ABSAFwAYIBCwj___________8BmAEC&tfu=KgIIAw",
+      "action": "CLICK element[144] -> click the button 'Done. Search for one-way flights, departing on July 25, 2027' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARooEgoyMDI3LTA3LTI1agwIAxIIL20vMDdkZmtyDAgDEggvbS8wNnk1N0ABSAFwAYIBCwj___________8BmAEC&tfu=KgIIAw",
+      "action": "CLICK element[21] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA3LTI1agwIAxIIL20vMDdkZmtyDAgDEggvbS8wNnk1N0ABSAFwAYIBCwj___________8BmAEC",
+      "action": "CLICK element[33] -> click the button 'Reload' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA3LTI1agwIAxIIL20vMDdkZmtyDAgDEggvbS8wNnk1N0ABSAFwAYIBCwj___________8BmAEC",
+      "action": "CLICK element[35] -> click the tab 'Cheapest from 391 US dollars Learn more about ranking' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA3LTI1agwIAxIIL20vMDdkZmtyDAgDEggvbS8wNnk1N0ABSAFwAYIBCwj___________8BmAEC&tfu=EgoIABAAGAAgAigB",
+      "action": "CLICK element[45] -> click the button 'Sorted by top flights, Change sort order.' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA3LTI1agwIAxIIL20vMDdkZmtyDAgDEggvbS8wNnk1N0ABSAFwAYIBCwj___________8BmAEC&tfu=EgoIABAAGAAgAigB",
+      "action": "CLICK element[48] -> click the menuitemradio 'Price' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA3LTI1agwIAxIIL20vMDdkZmtyDAgDEggvbS8wNnk1N0ABSAFwAYIBCwj___________8BmAEC&tfu=EgoIAhAAGAAgAigB",
+      "action": "CLICK element[65] -> click the button 'Flight details. Leaves Haneda Airport at 2:00 AM on Sunday, July 25 and arrives…' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA3LTI1agwIAxIIL20vMDdkZmtyDAgDEggvbS8wNnk1N0ABSAFwAYIBCwj___________8BmAEC&tfu=EgoIAhAAGAAgAigB",
+      "action": "TASK_COMPLETE -> ANSWER: Searched Google Flights (https://www.google.com/travel/flights/) for a one-way flight from Tokyo to Sydney for 1 adult departing Sunday, July 25, 2027, selected the **Cheapest** tab and sorted **by price** with no extra filters.\n\n**Lowest-priced flight located:**\n- **Airline & Cabin:** Vietjet (Economy)\n- **Price:** **$391 USD** (includes required taxes + fees for 1 adult; optional charges and bag fees may apply)\n- **Route:** Tokyo Haneda Airport (HND) → Sydney Airport (SYD)\n- **Schedule:** Departs 2:00 AM Sun, Jul 25, 2027 → Arrives 7:20 AM Mon, Jul 26, 2027 (`+1`)\n- **Total flight duration:** **28 hr 20 min** (14 hr 35 min total flying time + 13 hr 45 min layover)\n  - Leg 1 (VJ 821, Airbus A321): 2:00 AM HND → 6:10 AM SGN (6 hr 10 min, overnight)\n  - Leg 2 (VJ 85, Airbus A330): 7:55 PM SGN → 7:20 AM+1 SYD (8 hr 25 min, overnight)\n- **Number of layovers:** **1 layover** (13 hr 45 min long layover at Tan Son Nhat International Airport, Ho Chi Minh City — SGN)",
+      "thought": null
+    }
+  ]
+}

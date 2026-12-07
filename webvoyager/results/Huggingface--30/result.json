@@ -1,0 +1,296 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Huggingface--30",
+  "task": "Identify the most downloaded English-Chinese (en-zh) machine translation model on Huggingface and report its latest performance metrics and usage guidelines.",
+  "agent_final_answer": "### Most Downloaded English–Chinese (`en-zh`) Machine Translation Model on Hugging Face\n\n- **Model:** [`Helsinki-NLP/opus-mt-en-zh`](https://huggingface.co/Helsinki-NLP/opus-mt-en-zh)\n- **Downloads (last month):** **86,855** (displayed as **86.9k** in search/listings) · **412** likes\n- **Task / Architecture:** Translation (`marian`, `text2text-generation`, `transformer`)\n- **Source → Target:** English (`eng`) → Chinese (`zho`, covering `cjy_Hans`, `cjy_Hant`, `cmn`, `cmn_Hans`, `cmn_Hant`, `gan`, `lzh`, `lzh_Hans`, `nan`, `wuu`, `yue`, `yue_Hans`, `yue_Hant`)\n- **Frameworks & Weights:** Transformers, PyTorch (`pytorch_model.bin`, 312 MB), TensorFlow, JAX (`flax_model.msgpack`, 310 MB), Rust (`rust_model.ot`, 578 MB)\n- **License:** Apache-2.0\n- **Ranking Verification:** Starting from `https://huggingface.co/`, filtering Models by **Translation** + **English** + **Chinese** and sorting by **Most downloads** (1,016 models), as well as searching `en-zh` sorted by **Most downloads** (2,072 models), confirms `Helsinki-NLP/opus-mt-en-zh` (86.9k) is the #1 dedicated English-to-Chinese (`en-zh`) machine translation model (far ahead of the next `en-zh` repo, `Xenova/opus-mt-en-zh`, at 15.7k). *(Note: If broad multilingual translation models supporting dozens or hundreds of languages are included, `facebook/nllb-200-distilled-600M` leads at 590k downloads; and in the reverse Chinese-to-English direction, `Helsinki-NLP/opus-mt-zh-en` has 113k downloads.)*\n\n---\n\n### Latest Performance Metrics\n\n1. **Hosted Model Metrics (`Helsinki-NLP/opus-mt-en-zh`, weights `opus-2020-07-17.zip`):**\n   - Verified via the Hugging Face model card, `System Info`, and repository commit history (`pytorch_model.bin` and `source.spm` remain the `opus-2020-07-17` release trained `2020-07-17`; the latest repository commit `408d9bc` on **Aug 16, 2023** updated `generation_config.json` to enable `renormalize_logits=True` for improved generation performance per `transformers` issue #4290).\n   - **Test set:** `Tatoeba-test.eng.zho`\n   - **BLEU:** **31.4**\n   - **chr-F (`chrF2_score`):** **0.268**\n   - **Brevity Penalty:** **0.896** (`0.8959999999999999`)\n   - **Reference Length (`ref_len`):** **110,468**\n\n2. **Newer Upstream OPUS-MT `eng-zho` Releases (from the linked [OPUS README on GitHub](https://github.com/Helsinki-NLP/Tatoeba-Challenge/blob/master/models/eng-zho/README.md)):**\n   - `opus-2021-02-23`: `Tatoeba-test.eng-zho` — **BLEU 31.6**, **chr-F 0.267**, BP **0.911** (9,999 sentences)\n   - `opus+bt-2021-04-19`: overall `Tatoeba-test.eng-zho` — **BLEU 30.9**, **chr-F 0.259**, BP **0.953** (`eng-cmn_Hans`: **BLEU 34.7**, **chr-F 0.293**; `eng-cmn_Hant`: **BLEU 34.4**, **chr-F 0.294**)\n   - Latest upstream release `opusTCv20210807+bt_transformer-big_2022-05-14` (`transformer-big`):\n     - `Tatoeba-test-v2021-08-07.eng-multi` (10,000 sentences): **BLEU 31.1**, **chr-F 0.26573**, BP **0.938**\n     - `Tatoeba-test-v2021-08-07.eng-cmn_Hans` (4,450 sentences): **BLEU 34.3**, **chr-F 0.29125**, BP **0.960**\n     - `Tatoeba-test-v2021-08-07.eng-cmn_Hant` (4,476 sentences): **BLEU 35.3**, **chr-F 0.30103**, BP **0.897**\n\n---\n\n### Usage Guidelines\n\n1. **Mandatory Sentence-Initial Target Language Token:**\n   - Per the model card, inputs **require a sentence-initial target language token** in the format `>>id<<`, where `id` is one of the valid target language IDs:\n     `cjy_Hans`, `cjy_Hant`, `cmn`, `cmn_Hans`, `cmn_Hant`, `gan`, `lzh`, `lzh_Hans`, `nan`, `wuu`, `yue`, `yue_Hans`, `yue_Hant`\n     *(for example, prefix input text with `>>cmn_Hans<< ` for Simplified Mandarin or `>>cmn_Hant<< ` for Traditional Mandarin)*.\n\n2. **Pre-processing & Tokenization:**\n   - Uses text **normalization + SentencePiece (`spm32k,spm32k`)** (`source.spm` / `target.spm` bundled in the repository).\n\n3. **Loading with Hugging Face `transformers` (Official \"Use this model\" Guidance):**\n   - **Recommended (`transformers` v5+ — Direct Loading):** Hugging Face explicitly notes that **pipeline type `\"translation\"` is no longer supported in `transformers` v5**. Load the model directly:\n     ```python\n     # pip install -U transformers accelerate sentencepiece\n     from transformers import AutoTokenizer, AutoModelForSeq2SeqLM\n\n     tokenizer = AutoTokenizer.from_pretrained(\"Helsinki-NLP/opus-mt-en-zh\")\n     model = AutoModelForSeq2SeqLM.from_pretrained(\"Helsinki-NLP/opus-mt-en-zh\", device_map=\"auto\")\n     ```\n   - **Legacy Pipeline Helper (`transformers` v4.x only):** If using `pipeline(\"translation\")`, downgrade with `pip install \"transformers<5.0.0\"`:\n     ```python\n     from transformers import pipeline\n\n     pipe = pipeline(\"translation\", model=\"Helsinki-NLP/opus-mt-en-zh\")\n     ```\n\n4. **Default Generation Parameters (`generation_config.json`):**\n   - `max_length`: **512**\n   - `num_beams`: **4**\n   - `renormalize_logits`: **`true`** *(set in the Aug 16, 2023 update for better performance)*\n   - Special token IDs: `pad_token_id: 65000`, `decoder_start_token_id: 65000`, `bad_words_ids: [[65000]]`, `bos_token_id: 0`, `eos_token_id: 0`, `forced_eos_token_id: 0`.",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://huggingface.co/",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://huggingface.co/",
+      "action": "CLICK element[7] -> click the link 'Models' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://huggingface.co/models",
+      "action": "CLICK element[26] -> click the button 'Tasks' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://huggingface.co/models",
+      "action": "CLICK element[72] -> click the button 'Sort: Trending' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://huggingface.co/models",
+      "action": "CLICK element[67] -> click the button 'Most downloads' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://huggingface.co/models?sort=downloads",
+      "action": "TYPE element[31] -> type 'Translation' into the text field 'Filter Tasks by name' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://huggingface.co/models?sort=downloads",
+      "action": "CLICK element[33] -> click the link 'Translation' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=translation&sort=downloads",
+      "action": "CLICK element[29] -> click the button 'Languages' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=translation&sort=downloads",
+      "action": "CLICK element[28] -> click the button 'Libraries' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=translation&sort=downloads",
+      "action": "CLICK element[29] -> click the button 'Languages' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=translation&sort=downloads",
+      "action": "CLICK element[34] -> click the link 'Chinese' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=translation&sort=downloads",
+      "action": "WAIT page -> wait 1 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=translation&language=zh&sort=downloads",
+      "action": "CLICK element[35] -> click the link 'English' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=translation&language=zh&sort=downloads",
+      "action": "WAIT page -> wait 1 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=translation&language=zh,en&sort=downloads",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://huggingface.co/models?search=en-zh&sort=downloads",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/models?search=en-zh&sort=downloads in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://huggingface.co/models?search=en-zh&sort=downloads",
+      "action": "CLICK element[83] -> click the link 'Helsinki-NLP/opus-mt-en-zh Translation • Updated Aug 16, 2023 • 86.9k • • 412' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://huggingface.co/Helsinki-NLP/opus-mt-en-zh",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://huggingface.co/Helsinki-NLP/opus-mt-en-zh",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://huggingface.co/Helsinki-NLP/opus-mt-en-zh",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://huggingface.co/Helsinki-NLP/opus-mt-en-zh",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://huggingface.co/Helsinki-NLP/opus-mt-en-zh",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://huggingface.co/Helsinki-NLP/opus-mt-en-zh",
+      "action": "PRESS_KEY page -> press home | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 23,
+      "screenshot": "0023.jpg",
+      "url": "https://huggingface.co/Helsinki-NLP/opus-mt-en-zh",
+      "action": "CLICK element[57] -> click the button 'Use this model' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 24,
+      "screenshot": "0024.jpg",
+      "url": "https://huggingface.co/Helsinki-NLP/opus-mt-en-zh",
+      "action": "CLICK element[59] -> click the link 'Transformers' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 25,
+      "screenshot": "0025.jpg",
+      "url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/eng-zho/README.md",
+      "action": "page -> NAVIGATE -> open https://github.com/Helsinki-NLP/Tatoeba-Challenge/tree/master/models/eng-zho/README.md in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 26,
+      "screenshot": "0026.jpg",
+      "url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/blob/master/models/eng-zho/README.md",
+      "action": "SCROLL element[97] -> scroll the link 'opus-2020-07-14.zip' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 27,
+      "screenshot": "0027.jpg",
+      "url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/blob/master/models/eng-zho/README.md",
+      "action": "SCROLL element[76] -> scroll the link 'opus-2020-07-17.zip' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 28,
+      "screenshot": "0028.jpg",
+      "url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/blob/master/models/eng-zho/README.md",
+      "action": "SCROLL element[76] -> scroll the link 'opus-2021-02-23.zip' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 29,
+      "screenshot": "0029.jpg",
+      "url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/blob/master/models/eng-zho/README.md",
+      "action": "SCROLL element[76] -> scroll the link 'opus+bt-2021-04-19.zip' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 30,
+      "screenshot": "0030.jpg",
+      "url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/blob/master/models/eng-zho/README.md",
+      "action": "SCROLL element[75] -> scroll the link 'opus+bt-2021-04-19.eval.txt' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 31,
+      "screenshot": "0031.jpg",
+      "url": "https://github.com/Helsinki-NLP/Tatoeba-Challenge/blob/master/models/eng-zho/README.md",
+      "action": "SCROLL element[75] -> scroll the link 'opusTCv20210807+bt_transformer-big_2022-05-14.eval.txt' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 32,
+      "screenshot": "0032.jpg",
+      "url": "https://huggingface.co/Helsinki-NLP/opus-mt-en-zh?library=transformers",
+      "action": "page -> NAVIGATE -> switch to the open tab [2] ('Helsinki-NLP/opus-mt-en-zh · Hugging Face') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 33,
+      "screenshot": "0033.jpg",
+      "url": "https://huggingface.co/Helsinki-NLP/opus-mt-en-zh/tree/main",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/Helsinki-NLP/opus-mt-en-zh/tree/main in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 34,
+      "screenshot": "0034.jpg",
+      "url": "https://huggingface.co/Helsinki-NLP/opus-mt-en-zh/tree/main",
+      "action": "CLICK element[104] -> click the link 'generation_config.json' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 35,
+      "screenshot": "0035.jpg",
+      "url": "https://huggingface.co/Helsinki-NLP/opus-mt-en-zh/blob/main/generation_config.json",
+      "action": "TASK_COMPLETE -> ANSWER: ### Most Downloaded English–Chinese (`en-zh`) Machine Translation Model on Hugging Face\n\n- **Model:** [`Helsinki-NLP/opus-mt-en-zh`](https://huggingface.co/Helsinki-NLP/opus-mt-en-zh)\n- **Downloads (last month):** **86,855** (displayed as **86.9k** in search/listings) · **412** likes\n- **Task / Architecture:** Translation (`marian`, `text2text-generation`, `transformer`)\n- **Source → Target:** English (`eng`) → Chinese (`zho`, covering `cjy_Hans`, `cjy_Hant`, `cmn`, `cmn_Hans`, `cmn_Hant`, `gan`, `lzh`, `lzh_Hans`, `nan`, `wuu`, `yue`, `yue_Hans`, `yue_Hant`)\n- **Frameworks & Weights:** Transformers, PyTorch (`pytorch_model.bin`, 312 MB), TensorFlow, JAX (`flax_model.msgpack`, 310 MB), Rust (`rust_model.ot`, 578 MB)\n- **License:** Apache-2.0\n- **Ranking Verification:** Starting from `https://huggingface.co/`, filtering Models by **Translation** + **English** + **Chinese** and sorting by **Most downloads** (1,016 models), as well as searching `en-zh` sorted by **Most downloads** (2,072 models), confirms `Helsinki-NLP/opus-mt-en-zh` (86.9k) is the #1 dedicated English-to-Chinese (`en-zh`) machine translation model (far ahead of the next `en-zh` repo, `Xenova/opus-mt-en-zh`, at 15.7k). *(Note: If broad multilingual translation models supporting dozens or hundreds of languages are included, `facebook/nllb-200-distilled-600M` leads at 590k downloads; and in the reverse Chinese-to-English direction, `Helsinki-NLP/opus-mt-zh-en` has 113k downloads.)*\n\n---\n\n### Latest Performance Metrics\n\n1. **Hosted Model Metrics (`Helsinki-NLP/opus-mt-en-zh`, weights `opus-2020-07-17.zip`):**\n   - Verified via the Hugging Face model card, `System Info`, and repository commit history (`pytorch_model.bin` and `source.spm` remain the `opus-2020-07-17` release trained `2020-07-17`; the latest repository commit `408d9bc` on **Aug 16, 2023** updated `generation_config.json` to enable `renormalize_logits=True` for improved generation performance per `transformers` issue #4290).\n   - **Test set:** `Tatoeba-test.eng.zho`\n   - **BLEU:** **31.4**\n   - **chr-F (`chrF2_score`):** **0.268**\n   - **Brevity Penalty:** **0.896** (`0.8959999999999999`)\n   - **Reference Length (`ref_len`):** **110,468**\n\n2. **Newer Upstream OPUS-MT `eng-zho` Releases (from the linked [OPUS README on GitHub](https://github.com/Helsinki-NLP/Tatoeba-Challenge/blob/master/models/eng-zho/README.md)):**\n   - `opus-2021-02-23`: `Tatoeba-test.eng-zho` — **BLEU 31.6**, **chr-F 0.267**, BP **0.911** (9,999 sentences)\n   - `opus+bt-2021-04-19`: overall `Tatoeba-test.eng-zho` — **BLEU 30.9**, **chr-F 0.259**, BP **0.953** (`eng-cmn_Hans`: **BLEU 34.7**, **chr-F 0.293**; `eng-cmn_Hant`: **BLEU 34.4**, **chr-F 0.294**)\n   - Latest upstream release `opusTCv20210807+bt_transformer-big_2022-05-14` (`transformer-big`):\n     - `Tatoeba-test-v2021-08-07.eng-multi` (10,000 sentences): **BLEU 31.1**, **chr-F 0.26573**, BP **0.938**\n     - `Tatoeba-test-v2021-08-07.eng-cmn_Hans` (4,450 sentences): **BLEU 34.3**, **chr-F 0.29125**, BP **0.960**\n     - `Tatoeba-test-v2021-08-07.eng-cmn_Hant` (4,476 sentences): **BLEU 35.3**, **chr-F 0.30103**, BP **0.897**\n\n---\n\n### Usage Guidelines\n\n1. **Mandatory Sentence-Initial Target Language Token:**\n   - Per the model card, inputs **require a sentence-initial target language token** in the format `>>id<<`, where `id` is one of the valid target language IDs:\n     `cjy_Hans`, `cjy_Hant`, `cmn`, `cmn_Hans`, `cmn_Hant`, `gan`, `lzh`, `lzh_Hans`, `nan`, `wuu`, `yue`, `yue_Hans`, `yue_Hant`\n     *(for example, prefix input text with `>>cmn_Hans<< ` for Simplified Mandarin or `>>cmn_Hant<< ` for Traditional Mandarin)*.\n\n2. **Pre-processing & Tokenization:**\n   - Uses text **normalization + SentencePiece (`spm32k,spm32k`)** (`source.spm` / `target.spm` bundled in the repository).\n\n3. **Loading with Hugging Face `transformers` (Official \"Use this model\" Guidance):**\n   - **Recommended (`transformers` v5+ — Direct Loading):** Hugging Face explicitly notes that **pipeline type `\"translation\"` is no longer supported in `transformers` v5**. Load the model directly:\n     ```python\n     # pip install -U transformers accelerate sentencepiece\n     from transformers import AutoTokenizer, AutoModelForSeq2SeqLM\n\n     tokenizer = AutoTokenizer.from_pretrained(\"Helsinki-NLP/opus-mt-en-zh\")\n     model = AutoModelForSeq2SeqLM.from_pretrained(\"Helsinki-NLP/opus-mt-en-zh\", device_map=\"auto\")\n     ```\n   - **Legacy Pipeline Helper (`transformers` v4.x only):** If using `pipeline(\"translation\")`, downgrade with `pip install \"transformers<5.0.0\"`:\n     ```python\n     from transformers import pipeline\n\n     pipe = pipeline(\"translation\", model=\"Helsinki-NLP/opus-mt-en-zh\")\n     ```\n\n4. **Default Generation Parameters (`generation_config.json`):**\n   - `max_length`: **512**\n   - `num_beams`: **4**\n   - `renormalize_logits`: **`true`** *(set in the Aug 16, 2023 update for better performance)*\n   - Special token IDs: `pad_token_id: 65000`, `decoder_start_token_id: 65000`, `bad_words_ids: [[65000]]`, `bos_token_id: 0`, `eos_token_id: 0`, `forced_eos_token_id: 0`.",
+      "thought": null
+    }
+  ]
+}

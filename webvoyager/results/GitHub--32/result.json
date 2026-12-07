@@ -1,0 +1,280 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "GitHub--32",
+  "task": "Discover the latest C# repository on GitHub related to 'game development' and having over 150 stars, and describe its main features.",
+  "agent_final_answer": "The latest (most recently updated) C# repository on GitHub related to **game development** with over 150 stars (found starting from `https://github.com/` via `topic:game-development stars:>150 language:C#`, sorted by **Recently updated**, 153 results) is:\n\n### **MaiKuraki/UnityStarter** (`Unity Project Starter`)\n- **URL:** https://github.com/MaiKuraki/UnityStarter\n- **Language:** C# (**86.5% C#**, 13.5% Go)\n- **Stars:** **789** (18 forks, 1,034 commits)\n- **License:** MIT License\n- **Latest Update:** Updated **1 hour ago** (latest commit: `fix compile err for Unity 6000.7`)\n- **Supported Unity Versions:** Unity LTS (`2022.3`, `6000.0`, `6000.3`, `6000.7 LTS`)\n- **Topics:** `game-development`, `game-framework`, `gamedev`, `csharp`, `unity`, `addressables`, `ci-cd`, `cross-platform`, `dependency-injection`\n\n---\n\n### Main Features\n\n1. **Modular, Pure-C#-First Architecture**\n   - Built as a reusable `CycloneGames` framework layer plus a Unity project template targeting long-lived medium and large Unity projects.\n   - Each module is packaged as a separate UPM package with explicit `.asmdef` assembly boundaries enforced by tests, so unused modules never enter compile or build.\n   - Engine-free core logic runs in EditMode tests, headless processes, and CLI tools, while Unity (`MonoBehaviour`, `ScriptableObject`, editor tools, scenes) acts strictly as an integration layer.\n   - Designed for zero-GC / low-GC hot paths, DI-friendliness, isolated optional integrations (DI containers, tween engines, serializers, transports), and bilingual documentation (`README.md` and `README.SCH.md`).\n\n2. **Unreal-Inspired Gameplay Systems**\n   - **GameplayFramework:** Implements Unreal Engine's `Actor`, `Pawn`, `Controller`, and `GameMode` split with gameplay lifecycle, camera flow, and scene-flow foundations (plus integration packages for `AssetManagement`, `Factory`, `GameplayAbilities`, and `GameplayTags`).\n   - **GameplayAbilities (GAS-style):** Data-driven abilities, attributes, effects, costs, cooldowns, and cues with explicit authority/replica roles and an `AuthorityOnly` execution boundary.\n   - **GameplayTags:** Hierarchical tags, generated constants, query helpers, DataTable integration, and editor tooling.\n   - **Choreography:** Engine-free action presentation scheduling for animation, audio, VFX, gameplay-event markers, and preload coordination.\n   - **RPGFoundation & Foundation2D:** RPG movement/interaction foundations (including optional fixed-point deterministic authority) and a 2D foundation package with samples.\n   - **UIFramework (+ Localization):** Window management, UI flow, presentation patterns, asset-backed UI loading via `AssetManagement`'s SLRU cache, and per-locale TextMeshPro layout snapshots.\n\n3. **AI Suite (Jobs & Burst Ready)**\n   - **BehaviorTree:** Runtime, graph editor, tests, and a data-oriented Burst path for homogeneous agents, with optional blackboard bridges (`Spatial`, `Perception`, `EnvQuery`).\n   - **AIPerception:** Unity Jobs & Burst-based perception supporting sensors, memory, transition events, and team attitudes.\n   - **AIEnvQuery & AIResources:** Engine-free candidate generation with weighted position scoring, and a single-owner resource claim table with priority preemption and lease expiry.\n\n4. **Data, Assets & Content Pipelines**\n   - **AssetManagement:** Interface-first async asset loading with bounded segmented-LRU (SLRU) caching, `CacheRetention` policies, provider abstraction, and diagnostics.\n   - **DataTable:** Designer-facing config pipeline with optional **Luban** and **MessagePack** bridges.\n   - **AtlasPipeline:** Sprite import and SpriteAtlas V2 generation with incremental indexing and build-time validation.\n   - **Localization, Audio & FontAssets:** Validated locale fallback with partitioned text/assets and transactional catalogs; async platform-aware audio management; and CJK/Latin/symbol/number font assets.\n\n5. **Runtime Infrastructure**\n   - **Performance & Core Utilities:** DI/ECS-friendly `Factory` object pooling, zero-allocation `EventBus` (with optional R3, UniTask, VitalRouter, and Logging adapters), lane-prioritized `Scheduling` with soft frame budgets, and a `Spatial` uniform hash grid using Structure-of-Arrays (SoA) storage.\n   - **Determinism & Persistence:** `DeterministicMath` (fixed-point math for replay/simulation/lockstep), deterministic `Hash`, and versioned atomic `Persistence` (`System.IO`, plus optional `VYaml` and `MessagePack` codecs).\n   - **Input, Settings, Logging & Debug:** YAML-authored `InputSystem` with prioritized mapping contexts and local multiplayer per-player device ownership, `DeviceFeedback` (haptics/vibration/rumble/lights), validated forward-migrated `Settings`, Unity-free `Logging` pipelines, and a build-gated `Cheat` command system.\n\n6. **Build, Hot-Update, CI/CD, Tooling & Code Quality**\n   - **Project-Owned Build Pipeline (`Assets/Build/`):** Data-driven player builds, version info, **HybridCLR** hot-update hooks, and CI-ready automation methods.\n   - **Standalone Go Maintenance Tools (`Tools/`):** CLI utilities for project renaming, package trimming, cleanup, file trees, and asset processing.\n   - **Roslyn Analyzers (`CycloneGames.Analyzers`):** 20+ Unity-focused analyzer rules for performance, safety, async patterns, and conventions governed via `Assets/Default.ruleset`.\n\n7. **Experimental Networking Layer**\n   - Includes experimental `Networking`, `GameplayFramework.Networking`, and `GameplayAbilities.Networking` modules offering transport-neutral contracts, message catalogs, protocol manifests, sessions, actor migration serialization, prediction, and state/cue replication contracts.",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://github.com/",
+      "action": "page -> NAVIGATE -> open https://github.com/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://github.com/",
+      "action": "CLICK element[12] -> click the button 'Search or jump to, type / to search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://github.com/search/advanced",
+      "action": "page -> NAVIGATE -> open https://github.com/search/advanced in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://github.com/search/advanced",
+      "action": "TYPE element[17] -> type 'game development' into the text field 'Advanced search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://github.com/search/advanced",
+      "action": "TYPE element[28] -> type '>150' into the text field 'With this many stars' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://github.com/search/advanced",
+      "action": "CLICK element[26] -> click the combobox 'Written in this language' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://github.com/search/advanced",
+      "action": "CLICK element[19] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://github.com/search?q=game+development+stars%3A%3E150&type=repositories",
+      "action": "page -> NAVIGATE -> open https://github.com/search?q=game+development+stars%3A%3E150&type=repositories in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://github.com/search?q=game+development+stars%3A%3E150&type=repositories",
+      "action": "CLICK element[40] -> click the link 'C#' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://github.com/search?q=game+development+stars%3A%3E150&type=repositories",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://github.com/search?q=game+development+stars%3A%3E150+language%3AC%23&type=repositories&l=C%23",
+      "action": "CLICK element[65] -> click the button 'Sort by: Best match' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://github.com/search?q=game+development+stars%3A%3E150+language%3AC%23&type=repositories&l=C%23",
+      "action": "CLICK element[10] -> click the menuitemradio 'Recently updated' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://github.com/search?q=game+development+stars%3A%3E150+language%3AC%23&type=repositories&l=C%23",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://github.com/search?q=topic%3Agame-development+stars%3A%3E150+language%3AC%23&type=repositories&s=updated&o=desc",
+      "action": "page -> NAVIGATE -> open https://github.com/search?q=topic%3Agame-development+stars%3A%3E150+language%3AC%23&type=repositories&s=updated&o=desc in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://github.com/search?q=%22game+development%22+stars%3A%3E150+language%3AC%23&type=repositories&s=updated&o=desc",
+      "action": "page -> NAVIGATE -> open https://github.com/search?q=%22game+development%22+stars%3A%3E150+language%3AC%23&type=repositories&s=updated&o=desc in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://github.com/search?q=topic%3Agame-development+stars%3A%3E150+language%3AC%23&type=repositories&s=updated&o=desc",
+      "action": "page -> NAVIGATE -> switch to the open tab [2] ('Repository search results · GitHub') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://github.com/search?q=topic%3Agame-development+stars%3A%3E150+language%3AC%23&type=repositories&s=updated&o=desc",
+      "action": "CLICK element[66] -> click the link 'MaiKuraki/UnityStarter' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://github.com/MaiKuraki/UnityStarter",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://github.com/MaiKuraki/UnityStarter",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://github.com/MaiKuraki/UnityStarter",
+      "action": "CLICK element[19] -> click the link 'What Is Inside' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://github.com/MaiKuraki/UnityStarter#what-is-inside",
+      "action": "CLICK element[10] -> click the link 'Module Map' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://github.com/MaiKuraki/UnityStarter#what-is-inside",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://github.com/MaiKuraki/UnityStarter#what-is-inside",
+      "action": "CLICK element[5] -> click the button 'Outline' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 23,
+      "screenshot": "0023.jpg",
+      "url": "https://github.com/MaiKuraki/UnityStarter#what-is-inside",
+      "action": "CLICK element[16] -> click the link 'Module Map' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 24,
+      "screenshot": "0024.jpg",
+      "url": "https://github.com/MaiKuraki/UnityStarter#module-map",
+      "action": "CLICK element[49] -> click the button 'Outline' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 25,
+      "screenshot": "0025.jpg",
+      "url": "https://github.com/MaiKuraki/UnityStarter#module-map",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 26,
+      "screenshot": "0026.jpg",
+      "url": "https://github.com/MaiKuraki/UnityStarter#module-map",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 27,
+      "screenshot": "0027.jpg",
+      "url": "https://github.com/MaiKuraki/UnityStarter#module-map",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 28,
+      "screenshot": "0028.jpg",
+      "url": "https://github.com/MaiKuraki/UnityStarter#module-map",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 29,
+      "screenshot": "0029.jpg",
+      "url": "https://github.com/MaiKuraki/UnityStarter#module-map",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 30,
+      "screenshot": "0030.jpg",
+      "url": "https://github.com/MaiKuraki/UnityStarter#module-map",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 31,
+      "screenshot": "0031.jpg",
+      "url": "https://github.com/MaiKuraki/UnityStarter#module-map",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 32,
+      "screenshot": "0032.jpg",
+      "url": "https://github.com/MaiKuraki/UnityStarter#module-map",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 33,
+      "screenshot": "0033.jpg",
+      "url": "https://github.com/MaiKuraki/UnityStarter#module-map",
+      "action": "TASK_COMPLETE -> ANSWER: The latest (most recently updated) C# repository on GitHub related to **game development** with over 150 stars (found starting from `https://github.com/` via `topic:game-development stars:>150 language:C#`, sorted by **Recently updated**, 153 results) is:\n\n### **MaiKuraki/UnityStarter** (`Unity Project Starter`)\n- **URL:** https://github.com/MaiKuraki/UnityStarter\n- **Language:** C# (**86.5% C#**, 13.5% Go)\n- **Stars:** **789** (18 forks, 1,034 commits)\n- **License:** MIT License\n- **Latest Update:** Updated **1 hour ago** (latest commit: `fix compile err for Unity 6000.7`)\n- **Supported Unity Versions:** Unity LTS (`2022.3`, `6000.0`, `6000.3`, `6000.7 LTS`)\n- **Topics:** `game-development`, `game-framework`, `gamedev`, `csharp`, `unity`, `addressables`, `ci-cd`, `cross-platform`, `dependency-injection`\n\n---\n\n### Main Features\n\n1. **Modular, Pure-C#-First Architecture**\n   - Built as a reusable `CycloneGames` framework layer plus a Unity project template targeting long-lived medium and large Unity projects.\n   - Each module is packaged as a separate UPM package with explicit `.asmdef` assembly boundaries enforced by tests, so unused modules never enter compile or build.\n   - Engine-free core logic runs in EditMode tests, headless processes, and CLI tools, while Unity (`MonoBehaviour`, `ScriptableObject`, editor tools, scenes) acts strictly as an integration layer.\n   - Designed for zero-GC / low-GC hot paths, DI-friendliness, isolated optional integrations (DI containers, tween engines, serializers, transports), and bilingual documentation (`README.md` and `README.SCH.md`).\n\n2. **Unreal-Inspired Gameplay Systems**\n   - **GameplayFramework:** Implements Unreal Engine's `Actor`, `Pawn`, `Controller`, and `GameMode` split with gameplay lifecycle, camera flow, and scene-flow foundations (plus integration packages for `AssetManagement`, `Factory`, `GameplayAbilities`, and `GameplayTags`).\n   - **GameplayAbilities (GAS-style):** Data-driven abilities, attributes, effects, costs, cooldowns, and cues with explicit authority/replica roles and an `AuthorityOnly` execution boundary.\n   - **GameplayTags:** Hierarchical tags, generated constants, query helpers, DataTable integration, and editor tooling.\n   - **Choreography:** Engine-free action presentation scheduling for animation, audio, VFX, gameplay-event markers, and preload coordination.\n   - **RPGFoundation & Foundation2D:** RPG movement/interaction foundations (including optional fixed-point deterministic authority) and a 2D foundation package with samples.\n   - **UIFramework (+ Localization):** Window management, UI flow, presentation patterns, asset-backed UI loading via `AssetManagement`'s SLRU cache, and per-locale TextMeshPro layout snapshots.\n\n3. **AI Suite (Jobs & Burst Ready)**\n   - **BehaviorTree:** Runtime, graph editor, tests, and a data-oriented Burst path for homogeneous agents, with optional blackboard bridges (`Spatial`, `Perception`, `EnvQuery`).\n   - **AIPerception:** Unity Jobs & Burst-based perception supporting sensors, memory, transition events, and team attitudes.\n   - **AIEnvQuery & AIResources:** Engine-free candidate generation with weighted position scoring, and a single-owner resource claim table with priority preemption and lease expiry.\n\n4. **Data, Assets & Content Pipelines**\n   - **AssetManagement:** Interface-first async asset loading with bounded segmented-LRU (SLRU) caching, `CacheRetention` policies, provider abstraction, and diagnostics.\n   - **DataTable:** Designer-facing config pipeline with optional **Luban** and **MessagePack** bridges.\n   - **AtlasPipeline:** Sprite import and SpriteAtlas V2 generation with incremental indexing and build-time validation.\n   - **Localization, Audio & FontAssets:** Validated locale fallback with partitioned text/assets and transactional catalogs; async platform-aware audio management; and CJK/Latin/symbol/number font assets.\n\n5. **Runtime Infrastructure**\n   - **Performance & Core Utilities:** DI/ECS-friendly `Factory` object pooling, zero-allocation `EventBus` (with optional R3, UniTask, VitalRouter, and Logging adapters), lane-prioritized `Scheduling` with soft frame budgets, and a `Spatial` uniform hash grid using Structure-of-Arrays (SoA) storage.\n   - **Determinism & Persistence:** `DeterministicMath` (fixed-point math for replay/simulation/lockstep), deterministic `Hash`, and versioned atomic `Persistence` (`System.IO`, plus optional `VYaml` and `MessagePack` codecs).\n   - **Input, Settings, Logging & Debug:** YAML-authored `InputSystem` with prioritized mapping contexts and local multiplayer per-player device ownership, `DeviceFeedback` (haptics/vibration/rumble/lights), validated forward-migrated `Settings`, Unity-free `Logging` pipelines, and a build-gated `Cheat` command system.\n\n6. **Build, Hot-Update, CI/CD, Tooling & Code Quality**\n   - **Project-Owned Build Pipeline (`Assets/Build/`):** Data-driven player builds, version info, **HybridCLR** hot-update hooks, and CI-ready automation methods.\n   - **Standalone Go Maintenance Tools (`Tools/`):** CLI utilities for project renaming, package trimming, cleanup, file trees, and asset processing.\n   - **Roslyn Analyzers (`CycloneGames.Analyzers`):** 20+ Unity-focused analyzer rules for performance, safety, async patterns, and conventions governed via `Assets/Default.ruleset`.\n\n7. **Experimental Networking Layer**\n   - Includes experimental `Networking`, `GameplayFramework.Networking`, and `GameplayAbilities.Networking` modules offering transport-neutral contracts, message catalogs, protocol manifests, sessions, actor migration serialization, prediction, and state/cue replication contracts.",
+      "thought": null
+    }
+  ]
+}

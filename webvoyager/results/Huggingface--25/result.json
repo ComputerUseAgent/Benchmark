@@ -1,0 +1,144 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Huggingface--25",
+  "task": "In the Hugging Face documentation, find the tutorial on loading adapters with PEFT, tell me how to load in 8bit or 4bit.",
+  "agent_final_answer": "In the Hugging Face Transformers documentation, the guide on loading adapters with PEFT is **Parameter-efficient fine-tuning** (`https://huggingface.co/docs/transformers/peft`, currently v5.25.0), under the **Loading an adapter** section (`https://huggingface.co/docs/transformers/v5.25.0/en/peft#loading-an-adapter`).\n\n### How to load a PEFT adapter in 8-bit or 4-bit precision\n\n1. **Prerequisites:**\n   - Install PEFT (`pip install peft`) and `bitsandbytes`.\n   - Ensure the Hub repository or local directory contains `adapter_config.json` and the adapter weights.\n\n2. **Load with `BitsAndBytesConfig` and `device_map=\"auto\"`:**\n   The tutorial explains:\n   > For large models, load a quantized version in 8-bit or 4-bit precision with **bitsandbytes** to save memory. Add `device_map=\"auto\"` to distribute the model across available hardware.\n\n   **8-bit example (verbatim from the documentation):**\n   ```python\n   from transformers import AutoModelForCausalLM, BitsAndBytesConfig\n\n   model = AutoModelForCausalLM.from_pretrained(\n       \"klcsp/gemma7b-lora-alpaca-11-v1\",\n       quantization_config=BitsAndBytesConfig(load_in_8bit=True),\n       device_map=\"auto\",\n   )\n   ```\n\n   **4-bit precision:**\n   Pass `load_in_4bit=True` in `BitsAndBytesConfig` instead (per the linked Transformers `BitsAndBytesConfig` / `bitsandbytes` quantization configuration):\n   ```python\n   from transformers import AutoModelForCausalLM, BitsAndBytesConfig\n\n   model = AutoModelForCausalLM.from_pretrained(\n       \"klcsp/gemma7b-lora-alpaca-11-v1\",\n       quantization_config=BitsAndBytesConfig(load_in_4bit=True),\n       device_map=\"auto\",\n   )\n   ```\n\n   *(Note: `from_pretrained()` automatically detects `adapter_config.json`, loads the base model from `base_model_name_or_path` with your quantization config, and attaches the adapter on top. Alternatively, you can load a base model first and attach an adapter with `model.load_adapter(\"<adapter_repo_or_dir>\")`.)*",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://huggingface.co/",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://huggingface.co/",
+      "action": "CLICK element[11] -> click the link 'Docs' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://huggingface.co/docs",
+      "action": "CLICK element[25] -> click the button 'Search documentation ⌘K' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://huggingface.co/docs?search=true",
+      "action": "TYPE element[16] -> type 'load adapters with PEFT' into the text field 'Search documentation' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://huggingface.co/docs?search=true",
+      "action": "SCROLL element[61] -> scroll the option 'PEFT adapters Tensor parallelism for training You can load PEFT adapters onto a…' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://huggingface.co/docs?search=true",
+      "action": "TYPE element[17] -> type 'load in 8bit or 4bit' into the text field 'Search documentation' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://huggingface.co/docs?search=true",
+      "action": "WAIT page -> wait 1 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://huggingface.co/docs?search=true",
+      "action": "SCROLL element[69] -> scroll the option 'BitsAndBytesConfig Quantization transformers.BitsAndBytesConfig(load_in_8bit =…' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://huggingface.co/docs/transformers/peft",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/docs/transformers/peft in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://huggingface.co/docs/transformers/peft",
+      "action": "CLICK element[76] -> click the link 'Loading an adapter' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://huggingface.co/docs/transformers/v5.25.0/en/peft#loading-an-adapter",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://huggingface.co/docs/transformers/v5.25.0/en/peft#loading-an-adapter",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://huggingface.co/docs/transformers/v5.25.0/en/peft#loading-an-adapter",
+      "action": "CLICK element[32] -> click the generic 'load_adapter' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://huggingface.co/docs/peft",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/docs/peft in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://huggingface.co/docs/peft/index",
+      "action": "SCROLL element[42] -> scroll the link 'Model merging' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": null,
+      "action": "page -> NAVIGATE -> close tab [2] ('PEFT · Hugging Face') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://huggingface.co/docs/transformers/v5.25.0/en/peft?load=load_adapter#loading-an-adapter",
+      "action": "TASK_COMPLETE -> ANSWER: In the Hugging Face Transformers documentation, the guide on loading adapters with PEFT is **Parameter-efficient fine-tuning** (`https://huggingface.co/docs/transformers/peft`, currently v5.25.0), under the **Loading an adapter** section (`https://huggingface.co/docs/transformers/v5.25.0/en/peft#loading-an-adapter`).\n\n### How to load a PEFT adapter in 8-bit or 4-bit precision\n\n1. **Prerequisites:**\n   - Install PEFT (`pip install peft`) and `bitsandbytes`.\n   - Ensure the Hub repository or local directory contains `adapter_config.json` and the adapter weights.\n\n2. **Load with `BitsAndBytesConfig` and `device_map=\"auto\"`:**\n   The tutorial explains:\n   > For large models, load a quantized version in 8-bit or 4-bit precision with **bitsandbytes** to save memory. Add `device_map=\"auto\"` to distribute the model across available hardware.\n\n   **8-bit example (verbatim from the documentation):**\n   ```python\n   from transformers import AutoModelForCausalLM, BitsAndBytesConfig\n\n   model = AutoModelForCausalLM.from_pretrained(\n       \"klcsp/gemma7b-lora-alpaca-11-v1\",\n       quantization_config=BitsAndBytesConfig(load_in_8bit=True),\n       device_map=\"auto\",\n   )\n   ```\n\n   **4-bit precision:**\n   Pass `load_in_4bit=True` in `BitsAndBytesConfig` instead (per the linked Transformers `BitsAndBytesConfig` / `bitsandbytes` quantization configuration):\n   ```python\n   from transformers import AutoModelForCausalLM, BitsAndBytesConfig\n\n   model = AutoModelForCausalLM.from_pretrained(\n       \"klcsp/gemma7b-lora-alpaca-11-v1\",\n       quantization_config=BitsAndBytesConfig(load_in_4bit=True),\n       device_map=\"auto\",\n   )\n   ```\n\n   *(Note: `from_pretrained()` automatically detects `adapter_config.json`, loads the base model from `base_model_name_or_path` with your quantization config, and attaches the adapter on top. Alternatively, you can load a base model first and attach an adapter with `model.load_adapter(\"<adapter_repo_or_dir>\")`.)*",
+      "thought": null
+    }
+  ]
+}

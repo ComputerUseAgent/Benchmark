@@ -1,0 +1,17 @@
+{
+  "task_id": "Google_Map--18",
+  "webvoyager_id": "Google Map--18",
+  "judge": "WebVoyager auto-eval prompt with Alumnium's current-year lines (Alumnium vanilla)",
+  "model": "gpt-5.5",
+  "max_imgs": 1,
+  "task": "Find a route between Chicago to Los Angeles, then print the route details.",
+  "answer": "Opened https://www.google.com/maps/ directly, found the route from Chicago, Illinois to Los Angeles, California, and opened Google Maps' printable route details view.\n\nRoute details (fastest route via I-80 W — Drive 2,015 miles, 29 hr; this route has tolls and your destination is in a different time zone):\n1. Take N Clark St to IL-110 W / Chicago - Kansas City Expy / Dwight D. Eisenhower Expy / Eisenhower Expy — 5 min (0.8 mi)\n2. Take I-88 W, I-80 W, I-76 W, I-70 W, and I-15 S to FastTrak Express Lanes Toll Rd W in Los Angeles; take exit 2B from US-101 N — 29 hr (2,014 mi)\n3. Take E Arcadia St to N Spring St — 3 min (0.5 mi)\n\nPrinting status (not fully provable via browser automation):\n- Opened route Details, selected Google Maps' Print menu, opened the printable view (\"Print including maps\"), confirmed the full turn-by-turn route details, and clicked Google Maps' Print button.\n- Clicking Print invoked the browser's native print dialog (`window.print()`), which froze the tab for 5 seconds and caused the browser harness to automatically close and reopen the tab; because Chrome's native OS/browser print dialog is outside web page control, completing or confirming the final print job could not be verified on the page.\n- Reopened Google Maps' printable route details view (\"Print text only\") in tab [1] so the page now displays the printable turn-by-turn route details for Chicago, Illinois to Los Angeles, California with the Print button ready at the top right.",
+  "screenshots": [
+    "0015.jpg"
+  ],
+  "judged_at": "2026-12-06T04:56:31",
+  "predicted_label": 1,
+  "verdict": "SUCCESS",
+  "response": "The task was to find a route from Chicago to Los Angeles and print the route details.\n\nThe screenshot shows Google Maps’ printable route details page for **Chicago, Illinois to Los Angeles, California**, with a driving route of **2,015 miles / 29 hr**. It includes turn-by-turn route details and the Google Maps print interface with a visible **Print** button. The result response also provides the route summary and notes that the print workflow was opened, though final OS-level print confirmation could not be verified.\n\nBecause the route was found correctly and the printable route details view was opened, this substantially satisfies the task. The only caveat is that the final native browser/OS print confirmation is not visible, but that is often outside browser automation control.\n\n**Verdict: SUCCESS**",
+  "judge_called": true
+}

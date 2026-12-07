@@ -1,0 +1,352 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Google_Map--19",
+  "task": "I will arrive Pittsburgh Airport soon. Provide the name of the Hilton hotel closest to the airport. Then, tell me the the walking time to the nearest supermarket from the hotel.",
+  "agent_final_answer": "Starting from Google Maps:\n\n1. **Closest Hilton hotel to Pittsburgh International Airport:** **Hilton Garden Inn Pittsburgh Airport** (`9600 University Blvd, Moon Township, PA 15108`) — closest both straight-line (~0.97 mi) and by road (7.1 mi / 11 min driving via I-376BL E), nearer than DoubleTree by Hilton Hotel Pittsburgh Airport (7.3–7.4 mi) and all other Hilton Honors hotels.\n\n2. **Walking time to the nearest supermarket from Hilton Garden Inn Pittsburgh Airport:**\n   - **Nearest supermarket open to the general public:** **Walmart Supercenter** (`7500 University Blvd, Moon Township, PA 15108`) — **26 minutes** walking (`1.2 miles` via University Blvd).\n   - **Nearest general-public store categorized specifically as \"Supermarket\" on Google Maps:** **ALDI** (`2830 Gracy Center Way Ste. 100, Moon Township, PA 15108`) — **31 minutes** walking (`1.3 miles` via University Blvd).\n   - **Note (restricted military/veterans commissary):** **Pittsburgh Area Commissary** (`79 Soldiers Ln, Moon Township, PA 15108`, a Defense Commissary Agency store described on Google Maps as offering *\"supermarket fare for veterans\"*) is physically closest at an **8-minute walk** (`0.4 mile` via Soldiers Ln; Google Maps notes restricted usage/private roads), but it is restricted to eligible military personnel and veterans and is not open to the general public.",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.google.com/maps/",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.google.com/maps/@40.8260949,-73.5683375,7z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[3] -> type 'Pittsburgh International Airport' into the text field 'Search Google Maps' and press Enter | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.google.com/maps/place/Pittsburgh+International+Airport/@40.4928544,-80.2398691,17z/data=!3m1!4b1!4m6!3m5!1s0x88345cc34ecd5b37:0xc812270d148d3f59!8m2!3d40.4928544!4d-80.2372942!16zL20vMDFteV9z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.google.com/maps/place/Pittsburgh+International+Airport/@40.4928544,-80.2398691,17z/data=!3m1!4b1!4m6!3m5!1s0x88345cc34ecd5b37:0xc812270d148d3f59!8m2!3d40.4928544!4d-80.2372942!16zL20vMDFteV9z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[61] -> click the button 'Nearby' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.google.com/maps/place/Pittsburgh+International+Airport/@40.4928544,-80.2398691,17z/data=!4m6!3m5!1s0x88345cc34ecd5b37:0xc812270d148d3f59!8m2!3d40.4928544!4d-80.2372942!16zL20vMDFteV9z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[4] -> type 'Hilton hotel' into the text field 'Search nearby Pittsburgh International Airport' and press Enter | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://www.google.com/maps/search/Hilton+hotel/@40.4928525,-80.2578938,14z/data=!3m1!4b1!4m7!2m6!3m5!2sPittsburgh+International+Airport+(PIT),+1000+Airport+Blvd,+Pittsburgh,+PA+15231!3s0x88345cc34ecd5b37:0xc812270d148d3f59!4m2!1d-80.2372942!2d40.4928544?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[47] -> scroll the link 'Hilton Garden Inn Pittsburgh Airport' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://www.google.com/maps/search/Hilton+hotel/@40.4928525,-80.2578938,14z/data=!3m1!4b1!4m7!2m6!3m5!2sPittsburgh+International+Airport+(PIT),+1000+Airport+Blvd,+Pittsburgh,+PA+15231!3s0x88345cc34ecd5b37:0xc812270d148d3f59!4m2!1d-80.2372942!2d40.4928544?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[3] -> type 'Hilton' into the text field 'Hilton hotel' and press Enter | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://www.google.com/maps/search/Hilton/@40.4928525,-80.2578938,14z/data=!4m7!2m6!3m5!2sPittsburgh+International+Airport+(PIT),+1000+Airport+Blvd,+Pittsburgh,+PA+15231!3s0x88345cc34ecd5b37:0xc812270d148d3f59!4m2!1d-80.2372942!2d40.4928544?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[3] -> type 'hotels' into the text field 'Hilton' and press Enter | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://www.google.com/maps/search/hotels/@40.4928489,-80.2578938,14z/data=!4m7!2m6!3m5!2sPittsburgh+International+Airport+(PIT),+1000+Airport+Blvd,+Pittsburgh,+PA+15231!3s0x88345cc34ecd5b37:0xc812270d148d3f59!4m2!1d-80.2372942!2d40.4928544?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[8] -> click the button 'All filters' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://www.google.com/maps/search/hotels/@40.4928452,-80.2578938,14z/data=!3m1!4b1!4m7!2m6!3m5!2sPittsburgh+International+Airport+(PIT),+1000+Airport+Blvd,+Pittsburgh,+PA+15231!3s0x88345cc34ecd5b37:0xc812270d148d3f59!4m2!1d-80.2372942!2d40.4928544?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[22] -> click the button 'Brands' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://www.google.com/maps/search/hotels/@40.4928452,-80.2578938,14z/data=!3m1!4b1!4m7!2m6!3m5!2sPittsburgh+International+Airport+(PIT),+1000+Airport+Blvd,+Pittsburgh,+PA+15231!3s0x88345cc34ecd5b37:0xc812270d148d3f59!4m2!1d-80.2372942!2d40.4928544?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[14] -> click the generic '' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://www.google.com/maps/search/hotels/@40.4928452,-80.2578938,14z/data=!3m1!4b1!4m7!2m6!3m5!2sPittsburgh+International+Airport+(PIT),+1000+Airport+Blvd,+Pittsburgh,+PA+15231!3s0x88345cc34ecd5b37:0xc812270d148d3f59!4m2!1d-80.2372942!2d40.4928544?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[50] -> click the button 'Done' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://www.google.com/maps/search/hotels/@40.4928178,-80.3196953,12z/data=!3m1!4b1!4m19!2m18!3m5!2sPittsburgh+International+Airport+(PIT),+1000+Airport+Blvd,+Pittsburgh,+PA+15231!3s0x88345cc34ecd5b37:0xc812270d148d3f59!4m2!1d-80.2372942!2d40.4928544!5m10!17m1!1i28!17m1!1i81!17m1!1i115!17m1!1i71!17m1!1i77!6e3?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[69] -> click the button 'Sort by' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://www.google.com/maps/search/hotels/@40.4928178,-80.3196953,12z/data=!3m1!4b1!4m19!2m18!3m5!2sPittsburgh+International+Airport+(PIT),+1000+Airport+Blvd,+Pittsburgh,+PA+15231!3s0x88345cc34ecd5b37:0xc812270d148d3f59!4m2!1d-80.2372942!2d40.4928544!5m10!17m1!1i28!17m1!1i81!17m1!1i115!17m1!1i71!17m1!1i77!6e3?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[3] -> click the menuitemradio 'Relevance' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://www.google.com/maps/search/hotels/@40.4928178,-80.3196953,12z/data=!3m1!4b1!4m19!2m18!3m5!2sPittsburgh+International+Airport+(PIT),+1000+Airport+Blvd,+Pittsburgh,+PA+15231!3s0x88345cc34ecd5b37:0xc812270d148d3f59!4m2!1d-80.2372942!2d40.4928544!5m10!17m1!1i28!17m1!1i81!17m1!1i115!17m1!1i71!17m1!1i77!6e3?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[81] -> scroll the link 'Courtyard by Marriott Pittsburgh Airport' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://www.google.com/maps/search/hotels/@40.4928178,-80.3196953,12z/data=!3m1!4b1!4m22!2m21!3m5!2sPittsburgh+International+Airport+(PIT),+1000+Airport+Blvd,+Pittsburgh,+PA+15231!3s0x88345cc34ecd5b37:0xc812270d148d3f59!4m2!1d-80.2372942!2d40.4928544!5m13!5m2!4m1!1i2!17m1!1i28!17m1!1i81!17m1!1i115!17m1!1i71!17m1!1i77!6e3?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[90] -> scroll the link 'Hilton Garden Inn Pittsburgh Airport' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://www.google.com/maps/search/hotels/@40.4928178,-80.3196953,12z/data=!3m1!4b1!4m22!2m21!3m5!2sPittsburgh+International+Airport+(PIT),+1000+Airport+Blvd,+Pittsburgh,+PA+15231!3s0x88345cc34ecd5b37:0xc812270d148d3f59!4m2!1d-80.2372942!2d40.4928544!5m13!5m2!4m1!1i2!17m1!1i28!17m1!1i81!17m1!1i115!17m1!1i71!17m1!1i77!6e3?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[125] -> click the button 'Zoom in' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://www.google.com/maps/search/hotels/@40.4928178,-80.3196953,12z/data=!3m1!4b1!4m22!2m21!3m5!2sPittsburgh+International+Airport+(PIT),+1000+Airport+Blvd,+Pittsburgh,+PA+15231!3s0x88345cc34ecd5b37:0xc812270d148d3f59!4m2!1d-80.2372942!2d40.4928544!5m13!5m2!4m1!1i2!17m1!1i28!17m1!1i81!17m1!1i115!17m1!1i71!17m1!1i77!6e3?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[125] -> click the button 'Zoom in' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://www.google.com/maps/search/hotels/@40.4928178,-80.2599572,14z/data=!4m22!2m21!3m5!2sPittsburgh+International+Airport+(PIT),+1000+Airport+Blvd,+Pittsburgh,+PA+15231!3s0x88345cc34ecd5b37:0xc812270d148d3f59!4m2!1d-80.2372942!2d40.4928544!5m13!5m2!4m1!1i2!17m1!1i28!17m1!1i81!17m1!1i115!17m1!1i71!17m1!1i77!6e3?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[7] -> click the button 'Search this area' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://www.google.com/maps/search/hotels/@40.4928178,-80.2599572,14z/data=!4m22!2m21!3m5!2sPittsburgh+International+Airport+(PIT),+1000+Airport+Blvd,+Pittsburgh,+PA+15231!3s0x88345cc34ecd5b37:0xc812270d148d3f59!4m2!1d-80.2372942!2d40.4928544!5m13!5m2!4m1!1i2!17m1!1i28!17m1!1i81!17m1!1i115!17m1!1i71!17m1!1i77!6e3?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[87] -> click the link 'Hilton Garden Inn Pittsburgh Airport' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://www.google.com/maps/dir/Pittsburgh+International+Airport/Hilton+Garden+Inn+Pittsburgh+Airport",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/dir/Pittsburgh+International+Airport/Hilton+Garden+Inn+Pittsburgh+Airport in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://www.google.com/maps/dir/Pittsburgh+International+Airport/Hilton+Garden+Inn+Pittsburgh+Airport",
+      "action": "TYPE element[24] -> type 'DoubleTree by Hilton Hotel Pittsburgh Airport' into the text field 'Destination Hilton Garden Inn Pittsburgh Airport, 9600 University Blvd, Moon To…' and press Enter | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://www.google.com/maps/dir/Pittsburgh+International+Airport,+1000+Airport+Blvd,+Pittsburgh,+PA+15231/DoubleTree+by+Hilton+Hotel+Pittsburgh+Airport,+8402+University+Blvd,+Moon+Township,+PA+15108/@40.4915175,-80.2817577,13z/data=!3m1!4b1!4m13!4m12!1m5!1m1!1s0x88345cc34ecd5b37:0xc812270d148d3f59!2m2!1d-80.2372942!2d40.4928544!1m5!1m1!1s0x88345dae79b42495:0x4039a9c692692296!2m2!1d-80.2242976!2d40.5090559?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[27] -> type 'Hampton Inn Pittsburgh Airport' into the text field 'Destination DoubleTree by Hilton Hotel Pittsburgh Airport, 8402 University Blvd…' and press Enter | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 23,
+      "screenshot": "0023.jpg",
+      "url": "https://www.google.com/maps/dir/Pittsburgh+International+Airport,+1000+Airport+Blvd,+Pittsburgh,+PA+15231/Hampton+Inn+%26+Suites+Pittsburgh+Airport+South%E2%80%93Settlers+Ridge,+5000+Campbells+Run+Rd,+Pittsburgh,+PA+15205/@40.4688842,-80.2496185,13z/data=!3m1!4b1!4m13!4m12!1m5!1m1!1s0x88345cc34ecd5b37:0xc812270d148d3f59!2m2!1d-80.2372942!2d40.4928544!1m5!1m1!1s0x8834591f9c8cab8b:0x684b5457e1351005!2m2!1d-80.150415!2d40.438537?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[27] -> type 'Embassy Suites by Hilton Pittsburgh International Airport' into the text field 'Destination Hampton Inn & Suites Pittsburgh Airport South–Settlers Ridge, 5000…' and press Enter | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 24,
+      "screenshot": "0024.jpg",
+      "url": "https://www.google.com/maps/place/Hilton+Garden+Inn+Pittsburgh+Airport/@40.4928178,-80.2599572,14z/data=!4m34!1m23!2m22!1shotels!3m5!2sPittsburgh+International+Airport+(PIT),+1000+Airport+Blvd,+Pittsburgh,+PA+15231!3s0x88345cc34ecd5b37:0xc812270d148d3f59!4m2!1d-80.2372942!2d40.4928544!5m13!5m2!4m1!1i2!17m1!1i28!17m1!1i81!17m1!1i115!17m1!1i71!17m1!1i77!6e3!3m9!1s0x88345c52e07a6425:0x744bbf2af57f829d!5m2!4m1!1i2!8m2!3d40.5020566!4d-80.2234387!15sCgZob3RlbHOSAQVob3RlbKoBOhABKgoiBmhvdGVscygAMh4QASIainsixGVQ51rDIRxGAWYdQunD1rZjbCyu2qAyChACIgZob3RlbHPgAQA!16s%2Fg%2F11dfq6zw3s?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "page -> NAVIGATE -> switch to the open tab [1] ('Hilton Garden Inn Pittsburgh Airport - Google Maps') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 25,
+      "screenshot": "0025.jpg",
+      "url": "https://www.google.com/maps/place/Hilton+Garden+Inn+Pittsburgh+Airport/@40.4928178,-80.2599572,14z/data=!4m34!1m23!2m22!1shotels!3m5!2sPittsburgh+International+Airport+(PIT),+1000+Airport+Blvd,+Pittsburgh,+PA+15231!3s0x88345cc34ecd5b37:0xc812270d148d3f59!4m2!1d-80.2372942!2d40.4928544!5m13!5m2!4m1!1i2!17m1!1i28!17m1!1i81!17m1!1i115!17m1!1i71!17m1!1i77!6e3!3m9!1s0x88345c52e07a6425:0x744bbf2af57f829d!5m2!4m1!1i2!8m2!3d40.5020566!4d-80.2234387!15sCgZob3RlbHOSAQVob3RlbKoBOhABKgoiBmhvdGVscygAMh4QASIainsixGVQ51rDIRxGAWYdQunD1rZjbCyu2qAyChACIgZob3RlbHPgAQA!16s%2Fg%2F11dfq6zw3s?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[108] -> click the button 'Nearby' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 26,
+      "screenshot": "0026.jpg",
+      "url": "https://www.google.com/maps/place/Hilton+Garden+Inn+Pittsburgh+Airport/@40.4928178,-80.2599572,14z/data=!4m34!1m23!2m22!1shotels!3m5!2sPittsburgh+International+Airport+(PIT),+1000+Airport+Blvd,+Pittsburgh,+PA+15231!3s0x88345cc34ecd5b37:0xc812270d148d3f59!4m2!1d-80.2372942!2d40.4928544!5m13!5m2!4m1!1i2!17m1!1i28!17m1!1i81!17m1!1i115!17m1!1i71!17m1!1i77!6e3!3m9!1s0x88345c52e07a6425:0x744bbf2af57f829d!5m2!4m1!1i2!8m2!3d40.5020566!4d-80.2234387!15sCgZob3RlbHOSAQVob3RlbKoBOhABKgoiBmhvdGVscygAMh4QASIainsixGVQ51rDIRxGAWYdQunD1rZjbCyu2qAyChACIgZob3RlbHPgAQA!16s%2Fg%2F11dfq6zw3s?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[4] -> type 'supermarket' into the text field 'Search nearby Hilton Garden Inn Pittsburgh Airport' and press Enter | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 27,
+      "screenshot": "0027.jpg",
+      "url": "https://www.google.com/maps/search/supermarket/@40.4928178,-80.2599572,14z/data=!4m7!2m6!3m5!2sHilton+Garden+Inn+Pittsburgh+Airport,+9600+University+Blvd,+Moon+Township,+PA+15108!3s0x88345c52e07a6425:0x744bbf2af57f829d!4m2!1d-80.2234387!2d40.5020566?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 28,
+      "screenshot": "0028.jpg",
+      "url": "https://www.google.com/maps/search/supermarket/@40.4928141,-80.2599572,14z/data=!3m1!4b1!4m7!2m6!3m5!2sHilton+Garden+Inn+Pittsburgh+Airport,+9600+University+Blvd,+Moon+Township,+PA+15108!3s0x88345c52e07a6425:0x744bbf2af57f829d!4m2!1d-80.2234387!2d40.5020566?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[57] -> scroll the link 'Giant Eagle Supermarket' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 29,
+      "screenshot": "0029.jpg",
+      "url": "https://www.google.com/maps/search/supermarket/@40.4928141,-80.2599572,14z/data=!3m1!4b1!4m7!2m6!3m5!2sHilton+Garden+Inn+Pittsburgh+Airport,+9600+University+Blvd,+Moon+Township,+PA+15108!3s0x88345c52e07a6425:0x744bbf2af57f829d!4m2!1d-80.2234387!2d40.5020566?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[74] -> click the button 'Zoom out' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 30,
+      "screenshot": "0030.jpg",
+      "url": "https://www.google.com/maps/search/supermarket/@40.4928141,-80.2798699,13z/data=!4m7!2m6!3m5!2sHilton+Garden+Inn+Pittsburgh+Airport,+9600+University+Blvd,+Moon+Township,+PA+15108!3s0x88345c52e07a6425:0x744bbf2af57f829d!4m2!1d-80.2234387!2d40.5020566?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[2] -> type 'grocery store' into the text field 'supermarket' and press Enter | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 31,
+      "screenshot": "0031.jpg",
+      "url": "https://www.google.com/maps/search/grocery+store/@40.4928141,-80.2798699,13z/data=!4m7!2m6!3m5!2sHilton+Garden+Inn+Pittsburgh+Airport,+9600+University+Blvd,+Moon+Township,+PA+15108!3s0x88345c52e07a6425:0x744bbf2af57f829d!4m2!1d-80.2234387!2d40.5020566?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[44] -> scroll the link 'ALDI' up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 32,
+      "screenshot": "0032.jpg",
+      "url": "https://www.google.com/maps/search/grocery+store/@40.4928141,-80.2798699,13z/data=!4m7!2m6!3m5!2sHilton+Garden+Inn+Pittsburgh+Airport,+9600+University+Blvd,+Moon+Township,+PA+15108!3s0x88345c52e07a6425:0x744bbf2af57f829d!4m2!1d-80.2234387!2d40.5020566?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[76] -> click the button 'Zoom in' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 33,
+      "screenshot": "0033.jpg",
+      "url": "https://www.google.com/maps/search/grocery+store/@40.4927995,-80.2599572,14z/data=!4m7!2m6!3m5!2sHilton+Garden+Inn+Pittsburgh+Airport,+9600+University+Blvd,+Moon+Township,+PA+15108!3s0x88345c52e07a6425:0x744bbf2af57f829d!4m2!1d-80.2234387!2d40.5020566?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[61] -> scroll the link 'Giant Eagle Supermarket' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 34,
+      "screenshot": "0034.jpg",
+      "url": "https://www.google.com/maps/search/grocery+store/@40.4927995,-80.2599572,14z/data=!4m7!2m6!3m5!2sHilton+Garden+Inn+Pittsburgh+Airport,+9600+University+Blvd,+Moon+Township,+PA+15108!3s0x88345c52e07a6425:0x744bbf2af57f829d!4m2!1d-80.2234387!2d40.5020566?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[8] -> click the button 'Search this area' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 35,
+      "screenshot": "0035.jpg",
+      "url": "https://www.google.com/maps/search/grocery+store/@40.4927995,-80.2599572,14z/data=!4m7!2m6!3m5!2sHilton+Garden+Inn+Pittsburgh+Airport,+9600+University+Blvd,+Moon+Township,+PA+15108!3s0x88345c52e07a6425:0x744bbf2af57f829d!4m2!1d-80.2234387!2d40.5020566?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 36,
+      "screenshot": "0036.jpg",
+      "url": "https://www.google.com/maps/dir/Hilton+Garden+Inn+Pittsburgh+Airport,+9600+University+Blvd,+Moon+Township,+PA+15108/Pittsburgh+Area+Commissary/",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/dir/Hilton+Garden+Inn+Pittsburgh+Airport,+9600+University+Blvd,+Moon+Township,+PA+15108/Pittsburgh+Area+Commissary/ in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 37,
+      "screenshot": "0037.jpg",
+      "url": "https://www.google.com/maps/dir/Hilton+Garden+Inn+Pittsburgh+Airport,+9600+University+Blvd,+Moon+Township,+PA+15108/Pittsburgh+Area+Commissary/",
+      "action": "CLICK element[10] -> click the radio 'Walking 8 min' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 38,
+      "screenshot": "0038.jpg",
+      "url": "https://www.google.com/maps/dir/Hilton+Garden+Inn+Pittsburgh+Airport,+9600+University+Blvd,+Moon+Township,+PA+15108/Pittsburgh+Area+Commissary/",
+      "action": "TYPE element[24] -> type 'Walmart Supercenter, 7500 University Blvd, Moon Township, PA 15108' into the text field 'Destination Pittsburgh Area Commissary, 79 Soldiers Ln, Moon Township, PA 15108' and press Enter | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 39,
+      "screenshot": "0039.jpg",
+      "url": "https://www.google.com/maps/dir/Hilton+Garden+Inn+Pittsburgh+Airport,+9600+University+Blvd,+Moon+Township,+PA+15108/Walmart+Supercenter,+7500+University+Blvd,+Moon+Township,+PA+15108/@40.5096349,-80.2324414,15z/data=!3m1!4b1!4m14!4m13!1m5!1m1!1s0x88345c52e07a6425:0x744bbf2af57f829d!2m2!1d-80.2234387!2d40.5020566!1m5!1m1!1s0x88345da5a883955b:0x6f4fd6134bcb3902!2m2!1d-80.224147!2d40.5155477!3e2?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[24] -> type 'ALDI, 2830 Gracy Center Way Ste. 100, Moon Township, PA 15108' into the text field 'Destination Walmart Supercenter, 7500 University Blvd, Moon Township, PA 15108' and press Enter | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 40,
+      "screenshot": "0040.jpg",
+      "url": "https://www.google.com/maps/dir/Pittsburgh+International+Airport,+1000+Airport+Blvd,+Pittsburgh,+PA+15231/Embassy+Suites+by+Hilton+Pittsburgh+International+Airport,+550+Cherrington+Pkwy,+Coraopolis,+PA+15108/@40.4900786,-80.2794298,13z/data=!3m1!4b1!4m13!4m12!1m5!1m1!1s0x88345cc34ecd5b37:0xc812270d148d3f59!2m2!1d-80.2372942!2d40.4928544!1m5!1m1!1s0x88345c3720b79bb9:0x6df31201878d1f6e!2m2!1d-80.2046987!2d40.4950185?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "page -> NAVIGATE -> switch to the open tab [2] ('Pittsburgh International Airport to Embassy Suites by Hilto…') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 41,
+      "screenshot": "0041.jpg",
+      "url": "https://www.google.com/maps/search/Pittsburgh+Area+Commissary,+79+Soldiers+Ln,+Moon+Township,+PA+15108",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/search/Pittsburgh+Area+Commissary,+79+Soldiers+Ln,+Moon+Township,+PA+15108 in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 42,
+      "screenshot": "0042.jpg",
+      "url": "https://www.google.com/maps/place/Pittsburgh+Area+Commissary/@40.5016018,-80.2184894,17z/data=!3m1!4b1!4m6!3m5!1s0x88345c4d1cfca8d5:0x7d5f0691f8857ca5!8m2!3d40.5016018!4d-80.2184894!16s%2Fg%2F11b7q5dxxs?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TASK_COMPLETE -> ANSWER: Starting from Google Maps:\n\n1. **Closest Hilton hotel to Pittsburgh International Airport:** **Hilton Garden Inn Pittsburgh Airport** (`9600 University Blvd, Moon Township, PA 15108`) — closest both straight-line (~0.97 mi) and by road (7.1 mi / 11 min driving via I-376BL E), nearer than DoubleTree by Hilton Hotel Pittsburgh Airport (7.3–7.4 mi) and all other Hilton Honors hotels.\n\n2. **Walking time to the nearest supermarket from Hilton Garden Inn Pittsburgh Airport:**\n   - **Nearest supermarket open to the general public:** **Walmart Supercenter** (`7500 University Blvd, Moon Township, PA 15108`) — **26 minutes** walking (`1.2 miles` via University Blvd).\n   - **Nearest general-public store categorized specifically as \"Supermarket\" on Google Maps:** **ALDI** (`2830 Gracy Center Way Ste. 100, Moon Township, PA 15108`) — **31 minutes** walking (`1.3 miles` via University Blvd).\n   - **Note (restricted military/veterans commissary):** **Pittsburgh Area Commissary** (`79 Soldiers Ln, Moon Township, PA 15108`, a Defense Commissary Agency store described on Google Maps as offering *\"supermarket fare for veterans\"*) is physically closest at an **8-minute walk** (`0.4 mile` via Soldiers Ln; Google Maps notes restricted usage/private roads), but it is restricted to eligible military personnel and veterans and is not open to the general public.",
+      "thought": null
+    }
+  ]
+}

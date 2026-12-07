@@ -1,0 +1,112 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "BBC_News--20",
+  "task": "Find the latest article in the Green Living section on BBC News and provide a summary of its main points.",
+  "agent_final_answer": "Navigated from https://www.bbc.com/news/ via BBC's top navigation (Earth → Green Living) to the Green Living section (https://www.bbc.com/future-planet/green-living) and verified across all sections on the page (13 articles and 7 videos, with no separate Green Living section under News) that the latest article is:\n\n**Title:** \"The Himalayan village where you can see the cosmos\" *(listed on the Green Living page under Green Getaways as \"The remote village drawing stargazers from around the world\")*\n**Author:** Vandana K\n**Published:** 1 September 2025\n**URL:** https://www.bbc.com/travel/article/20250829-the-himalayan-village-where-you-can-see-the-cosmos\n\n### Summary of Main Points\n\n1. **Unmatched Stargazing Conditions:** Located at 5,290m above sea level on Mount Digpa Ratsa Ri in Ladakh, northern India, Hanle rates **1** (the darkest possible level) on the Bortle dark sky scale and enjoys around **270 clear nights a year**, making the Milky Way vividly visible to the naked eye.\n2. **From Nomadic Settlement to Astronomy Hub:** Prior to 1992, only a handful of Changpa nomadic families lived in Hanle. After the Indian Institute of Astrophysics (IIA) established the Indian Astronomical Observatory—installing the Himalayan Chandra Telescope in 2000 and later MACE, the world's second-largest gamma-ray telescope—most nomads settled in the village permanently.\n3. **Creation of the Hanle Dark Sky Reserve (HDSR):** Growing tourism from stargazers, wildlife enthusiasts, and travellers visiting nearby Umling La pass brought artificial light that threatened the pristine night skies. Inspired by dark-sky reserves in the Canary Islands and Hawai'i, IIA and local residents established the **1,074 sq km Hanle Dark Sky Reserve in 2022**, spanning six villages, a monastery, and 10 stationary telescopes.\n4. **Community-Led Astrotourism:** Stargazing has become a major livelihood in Hanle, driving the growth of local homestays and trained resident astro guides (such as Kesang Dorjey) who run telescope sessions viewing objects like the Andromeda Galaxy and Saturn's rings. IIA's annual September Star Party (entering its third year) also draws amateur astronomers and astrophotographers from across India.\n5. **Blending Science with Cultural Traditions:** Modern astrotourism coexists with long-standing Changpa and Tibetan Buddhist sky traditions—including historic nomadic navigation by the pole star, traditional offerings during solar and lunar eclipses (*nyi 'dzin* and *zla 'dzin*), and local wedding folk songs such as *Namlangs say karchen*, which references Venus rising.\n6. **Overtourism Challenges and Light-Pollution Controls:** Surging popularity has boosted local incomes but strained infrastructure, leaving homestays turning guests away and guides overwhelmed (e.g., over 100 people gathered outside a guide's house in June until 02:30). To protect the dark sky, villagers switch off lights at dusk, go without power after 23:00, and fit blackout curtains, lampshades, and warm bulbs, while IIA is installing road delineators and working to decentralise astrotourism across wider Ladakh. Observatory engineer-in-charge Dorje Angchuk expects crowds to stabilise once viral excitement fades, leaving mostly dedicated stargazers.\n7. **Practical Travel Guidance:** The article recommends visiting between June and September (ideally around a new Moon), flying from Delhi to Leh and acclimatising for 48 hours, securing permits in advance, travelling by the Wednesday/Saturday bus or shared taxi, pre-booking homestays (such as Hanle Lodge or Pole Star), and dining at homestays because restaurants and grocery stores are scarce.",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.bbc.com/news/",
+      "action": "page -> NAVIGATE -> open https://www.bbc.com/news/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.bbc.com/news",
+      "action": "CLICK element[17] -> click the link 'Earth' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.bbc.com/future-planet",
+      "action": "CLICK element[26] -> click the link 'Green Living' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.bbc.com/future-planet/green-living",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.bbc.com/future-planet/green-living",
+      "action": "CLICK element[40] -> click the button 'Close subscription banner' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://www.bbc.com/future-planet/green-living",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://www.bbc.com/future-planet/green-living",
+      "action": "RUN_SCRIPT page -> run a script on the page: const main = document.querySelector('main') // document.body; const sections = [...main.querySelect… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://www.bbc.com/future-planet/green-living",
+      "action": "RUN_SCRIPT page -> read the page with a scrape script: const sections = [...document.body.querySelectorAll('main section')].map(s => { const title = s.que… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://www.bbc.com/future-planet/green-living",
+      "action": "CLICK element[3] -> click the button 'Open menu' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://www.bbc.com/future-planet/green-living",
+      "action": "CLICK element[18] -> click the button 'News' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://www.bbc.com/travel/article/20250829-the-himalayan-village-where-you-can-see-the-cosmos",
+      "action": "page -> NAVIGATE -> open https://www.bbc.com/travel/article/20250829-the-himalayan-village-where-you-can-see-the-cosmos in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://www.bbc.com/travel/article/20250829-the-himalayan-village-where-you-can-see-the-cosmos",
+      "action": "RUN_SCRIPT page -> read the page with a scrape script: const art = document.querySelector('article') // document.querySelector('main'); const title = art?… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://www.bbc.com/travel/article/20250829-the-himalayan-village-where-you-can-see-the-cosmos",
+      "action": "TASK_COMPLETE -> ANSWER: Navigated from https://www.bbc.com/news/ via BBC's top navigation (Earth → Green Living) to the Green Living section (https://www.bbc.com/future-planet/green-living) and verified across all sections on the page (13 articles and 7 videos, with no separate Green Living section under News) that the latest article is:\n\n**Title:** \"The Himalayan village where you can see the cosmos\" *(listed on the Green Living page under Green Getaways as \"The remote village drawing stargazers from around the world\")*\n**Author:** Vandana K\n**Published:** 1 September 2025\n**URL:** https://www.bbc.com/travel/article/20250829-the-himalayan-village-where-you-can-see-the-cosmos\n\n### Summary of Main Points\n\n1. **Unmatched Stargazing Conditions:** Located at 5,290m above sea level on Mount Digpa Ratsa Ri in Ladakh, northern India, Hanle rates **1** (the darkest possible level) on the Bortle dark sky scale and enjoys around **270 clear nights a year**, making the Milky Way vividly visible to the naked eye.\n2. **From Nomadic Settlement to Astronomy Hub:** Prior to 1992, only a handful of Changpa nomadic families lived in Hanle. After the Indian Institute of Astrophysics (IIA) established the Indian Astronomical Observatory—installing the Himalayan Chandra Telescope in 2000 and later MACE, the world's second-largest gamma-ray telescope—most nomads settled in the village permanently.\n3. **Creation of the Hanle Dark Sky Reserve (HDSR):** Growing tourism from stargazers, wildlife enthusiasts, and travellers visiting nearby Umling La pass brought artificial light that threatened the pristine night skies. Inspired by dark-sky reserves in the Canary Islands and Hawai'i, IIA and local residents established the **1,074 sq km Hanle Dark Sky Reserve in 2022**, spanning six villages, a monastery, and 10 stationary telescopes.\n4. **Community-Led Astrotourism:** Stargazing has become a major livelihood in Hanle, driving the growth of local homestays and trained resident astro guides (such as Kesang Dorjey) who run telescope sessions viewing objects like the Andromeda Galaxy and Saturn's rings. IIA's annual September Star Party (entering its third year) also draws amateur astronomers and astrophotographers from across India.\n5. **Blending Science with Cultural Traditions:** Modern astrotourism coexists with long-standing Changpa and Tibetan Buddhist sky traditions—including historic nomadic navigation by the pole star, traditional offerings during solar and lunar eclipses (*nyi 'dzin* and *zla 'dzin*), and local wedding folk songs such as *Namlangs say karchen*, which references Venus rising.\n6. **Overtourism Challenges and Light-Pollution Controls:** Surging popularity has boosted local incomes but strained infrastructure, leaving homestays turning guests away and guides overwhelmed (e.g., over 100 people gathered outside a guide's house in June until 02:30). To protect the dark sky, villagers switch off lights at dusk, go without power after 23:00, and fit blackout curtains, lampshades, and warm bulbs, while IIA is installing road delineators and working to decentralise astrotourism across wider Ladakh. Observatory engineer-in-charge Dorje Angchuk expects crowds to stabilise once viral excitement fades, leaving mostly dedicated stargazers.\n7. **Practical Travel Guidance:** The article recommends visiting between June and September (ideally around a new Moon), flying from Delhi to Leh and acclimatising for 48 hours, securing permits in advance, travelling by the Wednesday/Saturday bus or shared taxi, pre-booking homestays (such as Hanle Lodge or Pole Star), and dining at homestays because restaurants and grocery stores are scarce.",
+      "thought": null
+    }
+  ]
+}

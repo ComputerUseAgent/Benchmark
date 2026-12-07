@@ -1,0 +1,192 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "ArXiv--21",
+  "task": "Search for papers on 'neural networks for image processing' in the Computer Science category on ArXiv and report how many were submitted in the last week.",
+  "agent_final_answer": "Started from https://arxiv.org/, opened ArXiv Advanced Search, and searched for **'neural networks for image processing'** (All fields) in the **Computer Science (`cs`)** category (including cross-listed papers, ArXiv's default), filtered by submission date for the last week (**2026-11-30 to 2026-12-07**, verified against ArXiv's live calendar date of 2026-12-07 UTC / 2026-12-06 EST).\n\n**Result:** **8 papers** were submitted in the last week (out of 11,424 all-time Computer Science matches, also cross-checked via `/search/cs` sorted by newest submission date):\n\n- **2 December 2026 (2 papers):**\n  1. `arXiv:2612.04584` (`cs.LG`, `eess.SP`, `q-bio.QM`) — *Transferability of Spatiotemporal coVariance Neural Networks for Multiscale fMRI Analysis*\n  2. `arXiv:2612.04296` (`cs.AR`) — *NIR2FPGA: Compiling Dataflow Accelerators from the Neuromorphic Intermediate Representation*\n- **1 December 2026 (3 papers):**\n  3. `arXiv:2612.03138` (`eess.IV`, `cs.CV`) — *Lightweight No-Reference Video Quality Assessment for Consumer Devices With Dual Heterogeneous...*\n  4. `arXiv:2612.02622` (`cs.LG`, `cs.AR`) — *...* (original submission)\n  5. `arXiv:2612.01648` (`cs.NE`) — *...* (original submission)\n- **30 November 2026 (3 papers):**\n  6. `arXiv:2612.00338` (`cs.CV`, `cs.AI`) — original submission\n  7. `arXiv:2611.41545` (`cs.CV`, `cond-mat.mtrl-sci`, `cs.LG`) — original submission\n  8. `arXiv:2608.00483` (`eess.IV`, `cs.MM`) — revised submission on 30 Nov 2026 (`v1` submitted 1 Aug 2026)\n\n**Notes:**\n- Of the **8** papers with a submission in the last week (ArXiv's default *Submission date (most recent)* filter), **7** are brand-new original (`v1`) submissions and **1** (`arXiv:2608.00483`) is a revision of an August 2026 paper.\n- Zero matching papers were submitted between 3 Dec and 7 Dec 2026. (If shifting the window one calendar day earlier to 29 Nov – 6 Dec 2026, 1 additional paper from 29 Nov 2026 would bring the total to 9.)",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://arxiv.org/",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://arxiv.org/",
+      "action": "CLICK element[5] -> click the link 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://arxiv.org/",
+      "action": "CLICK element[13] -> click the link 'Advanced search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://arxiv.org/search/advanced",
+      "action": "WAIT page -> wait 1 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://arxiv.org/search/advanced",
+      "action": "TYPE element[13] -> type 'neural networks for image processing' into the text field 'Search term' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://arxiv.org/search/advanced",
+      "action": "CLICK element[19] -> click the checkbox 'Computer Science (cs)' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://arxiv.org/search/advanced",
+      "action": "CLICK element[14] -> click the combobox 'Field to search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://arxiv.org/search/advanced",
+      "action": "RUN_SCRIPT page -> run a script on the page: const sel = [...document.querySelectorAll('select')].find(s => s.value === 'title' // (s.name // ''… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://arxiv.org/search/advanced",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://arxiv.org/list/cs/recent",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/list/cs/recent in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": null,
+      "action": "page -> NAVIGATE -> close tab [2] ('Computer Science') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://arxiv.org/search/advanced",
+      "action": "CLICK element[14] -> click the radio button 'Date range' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://arxiv.org/search/advanced",
+      "action": "TYPE element[17] -> type '2026-11-30' into the text field 'From' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://arxiv.org/search/advanced",
+      "action": "TYPE element[19] -> type '2026-12-07' into the text field 'to' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://arxiv.org/search/advanced",
+      "action": "CLICK element[36] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=neural+networks+for+image+processing&terms-0-field=all&classification-computer_science=y&classification-physics_archives=all&classification-include_cross_list=include&date-year=&date-filter_by=date_range&date-from_date=2026-11-30&date-to_date=2026-12-07&date-date_type=submitted_date&abstracts=show&size=50&order=-announced_date_first",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=neural+networks+for+image+processing&terms-0-field=all&classification-computer_science=y&classification-physics_archives=all&classification-include_cross_list=include&date-year=&date-filter_by=date_range&date-from_date=2026-11-30&date-to_date=2026-12-07&date-date_type=submitted_date&abstracts=show&size=50&order=-announced_date_first",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=neural+networks+for+image+processing&terms-0-field=all&classification-computer_science=y&classification-physics_archives=all&classification-include_cross_list=include&date-year=&date-filter_by=date_range&date-from_date=2026-11-29&date-to_date=&date-date_type=submitted_date&abstracts=show&size=50&order=-submitted_date",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=neural+networks+for+image+processing&terms-0-field=all&classification-… in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://arxiv.org/search/cs?query=neural+networks+for+image+processing&searchtype=all&abstracts=show&order=-submitted_date&size=50",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/search/cs?query=neural+networks+for+image+processing&searchtype=all&abstracts=show&order=-submitted_date&size=50 in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": null,
+      "action": "page -> NAVIGATE -> close tab [2] ('Search / arXiv e-print repository') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=neural+networks+for+image+processing&terms-0-field=all&classification-computer_science=y&classification-physics_archives=all&classification-include_cross_list=include&date-year=&date-filter_by=date_range&date-from_date=2026-11-30&date-to_date=2026-12-07&date-date_type=submitted_date&abstracts=show&size=50&order=-announced_date_first",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=neural+networks+for+image+processing&terms-0-field=all&classification-computer_science=y&classification-physics_archives=all&classification-include_cross_list=include&date-year=&date-filter_by=date_range&date-from_date=2026-11-30&date-to_date=2026-12-07&date-date_type=submitted_date&abstracts=show&size=50&order=-announced_date_first",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=neural+networks+for+image+processing&terms-0-field=all&classification-computer_science=y&classification-physics_archives=all&classification-include_cross_list=include&date-year=&date-filter_by=date_range&date-from_date=2026-11-30&date-to_date=2026-12-07&date-date_type=submitted_date&abstracts=show&size=50&order=-announced_date_first",
+      "action": "TASK_COMPLETE -> ANSWER: Started from https://arxiv.org/, opened ArXiv Advanced Search, and searched for **'neural networks for image processing'** (All fields) in the **Computer Science (`cs`)** category (including cross-listed papers, ArXiv's default), filtered by submission date for the last week (**2026-11-30 to 2026-12-07**, verified against ArXiv's live calendar date of 2026-12-07 UTC / 2026-12-06 EST).\n\n**Result:** **8 papers** were submitted in the last week (out of 11,424 all-time Computer Science matches, also cross-checked via `/search/cs` sorted by newest submission date):\n\n- **2 December 2026 (2 papers):**\n  1. `arXiv:2612.04584` (`cs.LG`, `eess.SP`, `q-bio.QM`) — *Transferability of Spatiotemporal coVariance Neural Networks for Multiscale fMRI Analysis*\n  2. `arXiv:2612.04296` (`cs.AR`) — *NIR2FPGA: Compiling Dataflow Accelerators from the Neuromorphic Intermediate Representation*\n- **1 December 2026 (3 papers):**\n  3. `arXiv:2612.03138` (`eess.IV`, `cs.CV`) — *Lightweight No-Reference Video Quality Assessment for Consumer Devices With Dual Heterogeneous...*\n  4. `arXiv:2612.02622` (`cs.LG`, `cs.AR`) — *...* (original submission)\n  5. `arXiv:2612.01648` (`cs.NE`) — *...* (original submission)\n- **30 November 2026 (3 papers):**\n  6. `arXiv:2612.00338` (`cs.CV`, `cs.AI`) — original submission\n  7. `arXiv:2611.41545` (`cs.CV`, `cond-mat.mtrl-sci`, `cs.LG`) — original submission\n  8. `arXiv:2608.00483` (`eess.IV`, `cs.MM`) — revised submission on 30 Nov 2026 (`v1` submitted 1 Aug 2026)\n\n**Notes:**\n- Of the **8** papers with a submission in the last week (ArXiv's default *Submission date (most recent)* filter), **7** are brand-new original (`v1`) submissions and **1** (`arXiv:2608.00483`) is a revision of an August 2026 paper.\n- Zero matching papers were submitted between 3 Dec and 7 Dec 2026. (If shifting the window one calendar day earlier to 29 Nov – 6 Dec 2026, 1 additional paper from 29 Nov 2026 would bring the total to 9.)",
+      "thought": null
+    }
+  ]
+}

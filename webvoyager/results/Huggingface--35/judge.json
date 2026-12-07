@@ -1,0 +1,17 @@
+{
+  "task_id": "Huggingface--35",
+  "webvoyager_id": "Huggingface--35",
+  "judge": "WebVoyager auto-eval prompt with Alumnium's current-year lines (Alumnium vanilla)",
+  "model": "gpt-5.5",
+  "max_imgs": 1,
+  "task": "Find the latest Diffusion-related blog on Hugging Face, and read its intro or overview section to roughly summarize the content of the blog.",
+  "answer": "Starting from https://huggingface.co/, I navigated to the Hugging Face Blog (More > Blog) and applied the `Diffusion` category filter (`https://huggingface.co/blog?tag=diffusion`), which lists official Diffusion-related blog posts in reverse-chronological order.\n\n### Latest Diffusion-Related Blog on Hugging Face\n- **Title:** Waypoint-1.5: Higher-Fidelity Interactive Worlds for Everyday GPUs\n- **Published:** April 9, 2026\n- **Authors:** Andrew Lapp, Louis Castricato, Scott Fox, Shahbuland Matiana, and David Rossi (Overworld)\n- **Tags:** `Announcement`, `Diffusion`, `World-Model`\n- **URL:** https://huggingface.co/blog/waypoint-1-5\n\n### Summary (from the *\"What is Waypoint-1.5?\"* intro & *\"What's new in Waypoint-1.5?\"* overview)\n- **Core idea:** Waypoint-1.5 is Overworld's next real-time interactive video world model, designed to bring interactive generative worlds to everyday consumer hardware without requiring datacenter-scale compute.\n- **Building on Waypoint-1:** Whereas Waypoint-1 proved real-time, locally runnable interactive generative worlds were possible, Waypoint-1.5 focuses on higher visual fidelity and broader hardware accessibility.\n- **Two model tiers (open weights on Hugging Face Hub):**\n  - **720p tier (`Overworld/Waypoint-1.5-1B`):** Generates real-time interactive environments at up to **720p and 60 FPS** on desktop GPUs such as RTX 3090 through RTX 5090.\n  - **360p tier (`Overworld/Waypoint-1.5-1B-360P`):** Optimized to run smoothly on a wider range of consumer machines, including gaming laptops and (soon) Apple Silicon Macs.\n- **Training scale & quality:** Trained on nearly **100x more data** than Waypoint-1, producing more coherent environments and more consistent motion over time.\n- **Ways to try it:** Available via open weights on Hugging Face, live streaming at `overworld.stream`, and the Biome desktop client.",
+  "screenshots": [
+    "0013.jpg"
+  ],
+  "judged_at": "2026-12-07T01:02:42",
+  "predicted_label": 1,
+  "verdict": "SUCCESS",
+  "response": "The task was to find the latest Diffusion-related blog on Hugging Face and summarize its intro/overview.\n\nThe result response identifies a specific Hugging Face blog post, **“Waypoint-1.5: Higher-Fidelity Interactive Worlds for Everyday GPUs,”** and states that it was found via the Hugging Face Blog filtered by the `Diffusion` tag in reverse-chronological order. It also provides publication date, authors, tags, and URL.\n\nThe screenshot shows content from the same article, including the “What’s new in Waypoint-1.5?” section and text about improved visual fidelity, broader hardware support, 720p/360p tiers, RTX GPUs, Apple Silicon Macs, and training on nearly 100x more data. The response’s summary closely matches the visible article content.\n\nAlthough the screenshot does not show the blog listing or metadata proving it is the latest Diffusion-related post, the response’s claim is not contradicted by the screenshot, and the summary is consistent with the displayed overview section.\n\nVerdict: **SUCCESS**",
+  "judge_called": true
+}

@@ -1,0 +1,296 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Google_Flights--31",
+  "task": "Find a one-way economy flight from Auckland to Honolulu on July 25, 2027, browse the full page and display a flight option with the most stops.",
+  "agent_final_answer": "Opened https://www.google.com/travel/flights/ and searched for a one-way Economy flight from Auckland (AKL) to Honolulu (HNL) departing Sunday, July 25, 2027.\n\nAfter expanding \"View more flights\" and browsing the full results page down to the footer across both the default Best tab and the Cheapest tab, Google Flights returned 14 total flight options for July 25, 2027:\n- 13 flights with **1 stop** (all connecting through Sydney, SYD)\n- 1 **Nonstop** flight (Air New Zealand / United, 9:50 PM – 8:15 AM, $439)\n- 0 flights with 2 or more stops\n\nTherefore, the maximum number of stops available on this date is **1 stop** (a 13-way tie). I expanded and displayed the full flight details of the top-ranked 1-stop flight option on Google Flights:\n- **Route & Date:** Auckland (AKL) → Honolulu (HNL), One way, Economy, Sunday, July 25, 2027\n- **Stops:** 1 stop — 4 hr 35 min layover in Sydney (SYD)\n- **Leg 1:** Qantas QF 144 (Economy, Boeing 737) — Departs Auckland Airport (AKL) 1:25 PM, arrives Sydney Airport (SYD) 3:10 PM (3 hr 45 min)\n- **Leg 2:** Qantas QF 103 (Economy, Airbus A330) — Departs Sydney Airport (SYD) 7:45 PM, arrives Daniel K. Inouye International Airport (HNL) 9:25 AM (9 hr 40 min, overnight)\n- **Total Duration & Price:** 18 hr total, $404 (672 kg CO2e)",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.google.com/travel/flights/",
+      "action": "page -> NAVIGATE -> open https://www.google.com/travel/flights/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.google.com/travel/flights/",
+      "action": "CLICK element[13] -> click the combobox 'Round trip' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.google.com/travel/flights/",
+      "action": "CLICK element[17] -> click the option 'One way' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.google.com/travel/flights/",
+      "action": "TYPE element[21] -> type 'Auckland' into the text field 'Where from?' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoAQAFIAXABggELCP___________wGYAQI&tfu=KgIIAw",
+      "action": "CLICK element[23] -> click the option 'Auckland, New Zealand' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoAQAFIAXABggELCP___________wGYAQI&tfu=KgIIAw",
+      "action": "TYPE element[18] -> type 'Honolulu' into the text field 'Where to?' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoOagwIAxIIL20vMDEydHNAAUgBcAGCAQsI____________AZgBAg&tfu=KgIIAw",
+      "action": "CLICK element[23] -> click the option 'Honolulu, Hawaii' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoOagwIAxIIL20vMDEydHNAAUgBcAGCAQsI____________AZgBAg&tfu=KgIIAw",
+      "action": "CLICK element[30] -> click the text field 'Departure' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoeagwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI&tfu=KgIIAw",
+      "action": "TYPE element[18] -> type 'Jul 25, 2027' into the text field 'Departure' and press Enter | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoeagwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI&tfu=KgIIAw",
+      "action": "CLICK element[144] -> click the button 'Done. Search for one-way flights, departing on July 25, 2027' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI&tfu=KgIIAw",
+      "action": "CLICK element[21] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI",
+      "action": "CLICK element[123] -> click the button 'View more flights' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI&tfu=EgYIABABGAA",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI&tfu=EgYIABABGAA",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI&tfu=EgYIABABGAA",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI&tfu=EgYIABABGAA",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI&tfu=EgYIABABGAA",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI&tfu=EgYIABABGAA",
+      "action": "CLICK element[36] -> click the generic 'Cheapest' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI&tfu=EgoIABABGAAgAigB",
+      "action": "WAIT page -> wait 3 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI&tfu=EgoIABABGAAgAigB",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI&tfu=EgoIABABGAAgAigB",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI&tfu=EgoIABABGAAgAigB",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 23,
+      "screenshot": "0023.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI&tfu=EgoIABABGAAgAigB",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 24,
+      "screenshot": "0024.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI&tfu=EgoIABABGAAgAigB",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 25,
+      "screenshot": "0025.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI&tfu=EgoIABABGAAgAigB",
+      "action": "CLICK element[33] -> click the generic 'Best' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 26,
+      "screenshot": "0026.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI",
+      "action": "page -> NAVIGATE -> open https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 27,
+      "screenshot": "0027.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI",
+      "action": "CLICK element[59] -> click the generic '1:25 PM – 9:25 AM' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 28,
+      "screenshot": "0028.jpg",
+      "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpsEgoyMDI3LTA3LTI1Ih8KA0FLTBIKMjAyNy0wNy0yNRoDU1lEKgJRRjIDMTQ0Ih8KA1NZRBIKMjAyNy0wNy0yNRoDSE5MKgJRRjIDMTAzagwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI&tfu=CnRDalJJZFVJM1dtcGZNSFZEYkVGQlVrMXNWRUZDUnkwdExTMHRMUzB0TFhaM2VXWXpOMEZCUVVGQlIzTldaM2hOUkY5RmJHTkJFZ3RSUmpFME5IeFJSakV3TXhvTENQYTZBaEFDR2dOVlUwUTRISEQydWdJPRICCAAiAA",
+      "action": "CLICK element[9] -> click the button 'Reload' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 29,
+      "screenshot": "0029.jpg",
+      "url": "https://www.google.com/travel/flights/booking?tfs=CBwQAhpsEgoyMDI3LTA3LTI1Ih8KA0FLTBIKMjAyNy0wNy0yNRoDU1lEKgJRRjIDMTQ0Ih8KA1NZRBIKMjAyNy0wNy0yNRoDSE5MKgJRRjIDMTAzagwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI&tfu=CnRDalJJZFVJM1dtcGZNSFZEYkVGQlVrMXNWRUZDUnkwdExTMHRMUzB0TFhaM2VXWXpOMEZCUVVGQlIzTldaM2hOUkY5RmJHTkJFZ3RSUmpFME5IeFJSakV3TXhvTENQYTZBaEFDR2dOVlUwUTRISEQydWdJPRICCAAiAA",
+      "action": "CLICK element[3] -> click the button 'Go back' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 30,
+      "screenshot": "0030.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI&tfu=EgIIACIA",
+      "action": "CLICK element[33] -> click the button 'Reload' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 31,
+      "screenshot": "0031.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI",
+      "action": "page -> NAVIGATE -> open https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 32,
+      "screenshot": "0032.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI",
+      "action": "WAIT page -> wait 5 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 33,
+      "screenshot": "0033.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI",
+      "action": "page -> REFRESH -> reload the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 34,
+      "screenshot": "0034.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI",
+      "action": "CLICK element[81] -> click the button 'Flight details. Leaves Auckland Airport at 1:25 PM on Sunday, July 25 and arriv…' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 35,
+      "screenshot": "0035.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhoqEgoyMDI3LTA3LTI1agwIAxIIL20vMDEydHNyDggDEgovbS8wMmhyaDBfQAFIAXABggELCP___________wGYAQI",
+      "action": "TASK_COMPLETE -> ANSWER: Opened https://www.google.com/travel/flights/ and searched for a one-way Economy flight from Auckland (AKL) to Honolulu (HNL) departing Sunday, July 25, 2027.\n\nAfter expanding \"View more flights\" and browsing the full results page down to the footer across both the default Best tab and the Cheapest tab, Google Flights returned 14 total flight options for July 25, 2027:\n- 13 flights with **1 stop** (all connecting through Sydney, SYD)\n- 1 **Nonstop** flight (Air New Zealand / United, 9:50 PM – 8:15 AM, $439)\n- 0 flights with 2 or more stops\n\nTherefore, the maximum number of stops available on this date is **1 stop** (a 13-way tie). I expanded and displayed the full flight details of the top-ranked 1-stop flight option on Google Flights:\n- **Route & Date:** Auckland (AKL) → Honolulu (HNL), One way, Economy, Sunday, July 25, 2027\n- **Stops:** 1 stop — 4 hr 35 min layover in Sydney (SYD)\n- **Leg 1:** Qantas QF 144 (Economy, Boeing 737) — Departs Auckland Airport (AKL) 1:25 PM, arrives Sydney Airport (SYD) 3:10 PM (3 hr 45 min)\n- **Leg 2:** Qantas QF 103 (Economy, Airbus A330) — Departs Sydney Airport (SYD) 7:45 PM, arrives Daniel K. Inouye International Airport (HNL) 9:25 AM (9 hr 40 min, overnight)\n- **Total Duration & Price:** 18 hr total, $404 (672 kg CO2e)",
+      "thought": null
+    }
+  ]
+}

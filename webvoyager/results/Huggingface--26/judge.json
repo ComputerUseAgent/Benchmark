@@ -1,0 +1,17 @@
+{
+  "task_id": "Huggingface--26",
+  "webvoyager_id": "Huggingface--26",
+  "judge": "WebVoyager auto-eval prompt with Alumnium's current-year lines (Alumnium vanilla)",
+  "model": "gpt-5.5",
+  "max_imgs": 1,
+  "task": "Identify a model on Hugging Face designed for generating travel chats. Obtain information about the model, including its name, size and training framwork.",
+  "answer": "Started from https://huggingface.co/ and searched Hugging Face Models for models designed for generating travel chats. Identified the top-downloaded, thoroughly documented travel chat model:\n\n- **Model Name:** `ChatLPO/qwen36-35b-a3b-travel-latam-mixed-qlora` (fine-tuned from `Qwen/Qwen3.6-35B-A3B`)\n- **URL:** https://huggingface.co/ChatLPO/qwen36-35b-a3b-travel-latam-mixed-qlora\n- **Purpose:** Tagged `Text Generation`, `travel`, `conversational`, and `Chat template`, it is designed for multi-turn travel assistance and itinerary synthesis (including regional ground/air transit trade-off analysis, local currency budgeting, and travel API tool-calling) across Spanish (`es-419`), Brazilian Portuguese (`pt-BR`), and English.\n- **Model Size:**\n  - **Parameters:** **36B params** (**35,951,822,704** total parameters; **~3B** active per token; **926,187,520** trainable LoRA parameters across 240 tensors)\n  - **Published Weights:** **37.50 GB** (block-scaled FP8 safetensors across 9 shards) + **1.85 GB** LoRA adapter (`adapter/`)\n- **Training Framework:** **PyTorch 2.10** (CUDA 13.0) with Hugging Face **Transformers** (`>= 5.2.0`), **bitsandbytes** (4-bit NF4 double quantization, `paged_adamw_8bit` optimizer), and **experts4bit-qlora** (`>= 0.58`) using Supervised Fine-Tuning (SFT) with 4-bit NF4 Fused-MoE QLoRA (`r=16`, `alpha=32`).",
+  "screenshots": [
+    "0035.jpg"
+  ],
+  "judged_at": "2026-12-07T01:02:35",
+  "predicted_label": 1,
+  "verdict": "SUCCESS",
+  "response": "The task was to identify a Hugging Face model intended for generating travel chats and provide its name, size, and training framework.\n\nThe result response names a specific Hugging Face model: `ChatLPO/qwen36-35b-a3b-travel-latam-mixed-qlora`, describes it as travel/conversational text generation, and provides the requested details:\n\n- Model name: included.\n- Size: included, with parameter count and published weight size.\n- Training framework: included, mentioning PyTorch, Transformers, bitsandbytes, and QLoRA/SFT setup.\n\nThe screenshot shows a Hugging Face model page for `qwen36-35b-a3b-travel-latam-mixed-qlora` and visible sections such as “Model Details,” “Intended Use & Domain Scope,” “Loading with HuggingFace Transformers,” and “Training Procedure & Hyperparameters,” which supports that the model page was visited and relevant model information was being consulted. The screenshot does not visibly show every detail from the response, but it does not contradict the response.\n\nVerdict: **SUCCESS**",
+  "judge_called": true
+}

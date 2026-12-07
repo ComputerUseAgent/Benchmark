@@ -1,0 +1,216 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Google_Flights--26",
+  "task": "Search for the cheapest round-trip flights from Bangkok to Madrid, leaving on July 26, 2027, and returning on July 28, 2027, and provide options under $1000.",
+  "agent_final_answer": "Searched Google Flights (https://www.google.com/travel/flights/) for the cheapest round-trip Economy flights for 1 adult from Bangkok to Madrid, departing Monday, July 26, 2027, and returning Wednesday, July 28, 2027, with the \"Cheapest\" tab selected, sorted by \"Price\", currency in USD, and the Price filter set to \"up to $1,000\".\n\n### Round-Trip Flight Options Under $1,000\n\nThere is **1 priced round-trip option under $1,000**:\n\n1. **Turkish Airlines — $920 USD round trip** (includes required taxes & fees for 1 adult; Economy)\n   - **Outbound (Mon, Jul 26, 2027) — 17 hr 10 min total, 1 stop (666 kg CO2e, Avg emissions):**\n     - **TK 65:** Departs **11:05 AM** from Suvarnabhumi Airport (**BKK**) → Arrives **5:15 PM** at Istanbul Airport (**IST**) (10 hr 10 min, Airbus A330; note: often delayed 30+ min)\n     - **Layover:** 2 hr 25 min at Istanbul Airport (**IST**)\n     - **TK 1359:** Departs **7:40 PM** from Istanbul Airport (**IST**) → Arrives **11:15 PM** at Adolfo Suárez Madrid-Barajas Airport (**MAD**) (4 hr 35 min, Airbus A321neo)\n   - **Return (Wed, Jul 28, 2027) — 16 hr total, 1 stop (665 kg CO2e, Avg emissions)** *(only returning option under $1,000)*:\n     - **TK 1358:** Departs **2:45 PM** from Adolfo Suárez Madrid-Barajas Airport (**MAD**) → Arrives **8:05 PM** at Istanbul Airport (**IST**) (4 hr 20 min, Airbus A321neo)\n     - **Layover:** 2 hr 15 min at Istanbul Airport (**IST**)\n     - **TK 52:** Departs **10:20 PM** from Istanbul Airport (**IST**) → Arrives **11:45 AM+1 (Thu, Jul 29, 2027)** at Suvarnabhumi Airport (**BKK**) (9 hr 25 min overnight, Airbus A330)\n\n### Additional Notes\n- **Unpriced listing:** One additional flight appears under the \"up to $1,000\" filter with **Price unavailable** — Sichuan Airlines (departing BKK 6:05 PM Mon, Jul 26 → arriving MAD 7:40 AM+2 Wed, Jul 28, 42 hr 35 min total, 1 stop / 27 hr 20 min layover at TFU).\n- **Next cheapest flights (over $1,000):** All other priced round-trip options exceed $1,000, starting at **$1,048** (Turkish Airlines), **$1,074** (Etihad / Air Europa), and **$1,087** (Qatar Airways).",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.google.com/travel/flights/",
+      "action": "page -> NAVIGATE -> open https://www.google.com/travel/flights/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.google.com/travel/flights/",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.google.com/travel/flights/",
+      "action": "TYPE element[16] -> type 'Bangkok' into the text field 'Where from?' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.google.com/travel/flights/",
+      "action": "CLICK element[23] -> click the option 'Bangkok, Thailand' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoOagwIAxIIL20vMGZuMmcaDnIMCAMSCC9tLzBmbjJnQAFIAXABggELCP___________wGYAQE&tfu=KgIIAw",
+      "action": "TYPE element[18] -> type 'Madrid' into the text field 'Where to?' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARoOagwIAxIIL20vMGZuMmcaDnIMCAMSCC9tLzBmbjJnQAFIAXABggELCP___________wGYAQE&tfu=KgIIAw",
+      "action": "CLICK element[23] -> click the option 'Madrid, Spain' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARocagwIAxIIL20vMGZuMmdyDAgDEggvbS8wNTZfeRocagwIAxIIL20vMDU2X3lyDAgDEggvbS8wZm4yZ0ABSAFwAYIBCwj___________8BmAEB&tfu=KgIIAw",
+      "action": "CLICK element[20] -> click the text field 'Departure' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARocagwIAxIIL20vMGZuMmdyDAgDEggvbS8wNTZfeRocagwIAxIIL20vMDU2X3lyDAgDEggvbS8wZm4yZ0ABSAFwAYIBCwj___________8BmAEB&tfu=KgIIAw",
+      "action": "TYPE element[18] -> type 'Jul 26, 2027' into the text field 'Departure' and press Enter | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARocagwIAxIIL20vMGZuMmdyDAgDEggvbS8wNTZfeRocagwIAxIIL20vMDU2X3lyDAgDEggvbS8wZm4yZ0ABSAFwAYIBCwj___________8BmAEB&tfu=KgIIAw",
+      "action": "TYPE element[19] -> type 'Jul 28, 2027' into the text field 'Return' and press Enter | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARocagwIAxIIL20vMGZuMmdyDAgDEggvbS8wNTZfeRocagwIAxIIL20vMDU2X3lyDAgDEggvbS8wZm4yZ0ABSAFwAYIBCwj___________8BmAEB&tfu=KgIIAw",
+      "action": "CLICK element[85] -> click the button 'Done. Search for round trip flights, departing on July 26, 2027 and returning o…' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://www.google.com/travel/flights?tfs=CBwQARooEgoyMDI3LTA3LTI2agwIAxIIL20vMGZuMmdyDAgDEggvbS8wNTZfeRooEgoyMDI3LTA3LTI4agwIAxIIL20vMDU2X3lyDAgDEggvbS8wZm4yZ0ABSAFwAYIBCwj___________8BmAEB&tfu=KgIIAw",
+      "action": "CLICK element[22] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA3LTI2agwIAxIIL20vMGZuMmdyDAgDEggvbS8wNTZfeRooEgoyMDI3LTA3LTI4agwIAxIIL20vMDU2X3lyDAgDEggvbS8wZm4yZ0ABSAFwAYIBCwj___________8BmAEB",
+      "action": "CLICK element[35] -> click the tab 'Cheapest from Fetching results 1212 US dollars Learn more about ranking' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA3LTI2agwIAxIIL20vMGZuMmdyDAgDEggvbS8wNTZfeRooEgoyMDI3LTA3LTI4agwIAxIIL20vMDU2X3lyDAgDEggvbS8wZm4yZ0ABSAFwAYIBCwj___________8BmAEB",
+      "action": "CLICK element[37] -> click the tab 'Cheapest from 920 US dollars Learn more about ranking' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA3LTI2agwIAxIIL20vMGZuMmdyDAgDEggvbS8wNTZfeRooEgoyMDI3LTA3LTI4agwIAxIIL20vMDU2X3lyDAgDEggvbS8wZm4yZ0ABSAFwAYIBCwj___________8BmAEB&tfu=EgoIABAAGAAgAigB",
+      "action": "WAIT page -> wait 3 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA3LTI2agwIAxIIL20vMGZuMmdyDAgDEggvbS8wNTZfeRooEgoyMDI3LTA3LTI4agwIAxIIL20vMDU2X3lyDAgDEggvbS8wZm4yZ0ABSAFwAYIBCwj___________8BmAEB&tfu=EgoIABAAGAAgAigB",
+      "action": "CLICK element[47] -> click the button 'Sorted by top flights, Change sort order.' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA3LTI2agwIAxIIL20vMGZuMmdyDAgDEggvbS8wNTZfeRooEgoyMDI3LTA3LTI4agwIAxIIL20vMDU2X3lyDAgDEggvbS8wZm4yZ0ABSAFwAYIBCwj___________8BmAEB&tfu=EgoIABAAGAAgAigB",
+      "action": "CLICK element[50] -> click the menuitemradio 'Price' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA3LTI2agwIAxIIL20vMGZuMmdyDAgDEggvbS8wNTZfeRooEgoyMDI3LTA3LTI4agwIAxIIL20vMDU2X3lyDAgDEggvbS8wZm4yZ0ABSAFwAYIBCwj___________8BmAEB&tfu=EgoIAhAAGAAgAigB",
+      "action": "CLICK element[26] -> click the button 'Price, Not selected' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA3LTI2agwIAxIIL20vMGZuMmdyDAgDEggvbS8wNTZfeRooEgoyMDI3LTA3LTI4agwIAxIIL20vMDU2X3lyDAgDEggvbS8wZm4yZ0ABSAFwAYIBCwj___________8BmAEB&tfu=EgoIAhAAGAAgAigB",
+      "action": "RUN_SCRIPT page -> run a script on the page: const dlg = [...document.querySelectorAll('[role=\"dialog\"]')].find(d => d.innerText.includes('Price… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA3LTI2agwIAxIIL20vMGZuMmdyDAgDEggvbS8wNTZfeRooEgoyMDI3LTA3LTI4agwIAxIIL20vMDU2X3lyDAgDEggvbS8wZm4yZ0ABSAFwAYIBCwj___________8BmAEB&tfu=EgoIAhAAGAAgAigB",
+      "action": "PRESS_KEY page -> press home | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA3LTI2agwIAxIIL20vMGZuMmdyDAgDEggvbS8wNTZfeRooEgoyMDI3LTA3LTI4agwIAxIIL20vMDU2X3lyDAgDEggvbS8wZm4yZ0ABSAFg6AdwAYIBCwj___________8BmAEB&tfu=EgoIAhAAGAAgAigB",
+      "action": "CLICK element[33] -> click the button 'Close dialog' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA3LTI2agwIAxIIL20vMGZuMmdyDAgDEggvbS8wNTZfeRooEgoyMDI3LTA3LTI4agwIAxIIL20vMDU2X3lyDAgDEggvbS8wZm4yZ0ABSAFg6AdwAYIBCwj___________8BmAEB&tfu=EgoIAhAAGAAgAigB",
+      "action": "CLICK element[68] -> click the button 'Flight details. Leaves Suvarnabhumi Airport at 11:05 AM on Monday, July 26 and…' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA3LTI2agwIAxIIL20vMGZuMmdyDAgDEggvbS8wNTZfeRooEgoyMDI3LTA3LTI4agwIAxIIL20vMDU2X3lyDAgDEggvbS8wZm4yZ0ABSAFg6AdwAYIBCwj___________8BmAEB&tfu=EgoIAhAAGAAgAigB",
+      "action": "CLICK element[66] -> click the button 'Select flight' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhpqEgoyMDI3LTA3LTI2Ih4KA0JLSxIKMjAyNy0wNy0yNhoDSVNUKgJUSzICNjUiIAoDSVNUEgoyMDI3LTA3LTI2GgNNQUQqAlRLMgQxMzU5agwIAxIIL20vMGZuMmdyDAgDEggvbS8wNTZfeRooEgoyMDI3LTA3LTI4agwIAxIIL20vMDU2X3lyDAgDEggvbS8wZm4yZ0ABSAFg6AdwAYIBCwj___________8BmAEB&tfu=CnRDalJJTWkxcmJFbE9NaTB4VlZGQlVHNXhVbWRDUnkwdExTMHRMUzB0ZG5SaVpuWXlNVUZCUVVGQlIzTlhSRVJ2UTBvdGRpMUJFZ3RVU3pZMWZGUkxNVE0xT1JvTENMVE9CUkFDR2dOVlUwUTRISEMwemdVPRIGCAIgAigBIgMKATA",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 23,
+      "screenshot": "0023.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhpqEgoyMDI3LTA3LTI2Ih4KA0JLSxIKMjAyNy0wNy0yNhoDSVNUKgJUSzICNjUiIAoDSVNUEgoyMDI3LTA3LTI2GgNNQUQqAlRLMgQxMzU5agwIAxIIL20vMGZuMmdyDAgDEggvbS8wNTZfeRooEgoyMDI3LTA3LTI4agwIAxIIL20vMDU2X3lyDAgDEggvbS8wZm4yZ0ABSAFg6AdwAYIBCwj___________8BmAEB&tfu=CnRDalJJTWkxcmJFbE9NaTB4VlZGQlVHNXhVbWRDUnkwdExTMHRMUzB0ZG5SaVpuWXlNVUZCUVVGQlIzTlhSRVJ2UTBvdGRpMUJFZ3RVU3pZMWZGUkxNVE0xT1JvTENMVE9CUkFDR2dOVlUwUTRISEMwemdVPRIGCAIgAigBIgMKATA",
+      "action": "CLICK element[64] -> click the button 'Flight details. Leaves Adolfo Suárez Madrid-Barajas Airport at 2:45 PM on Wedne…' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 24,
+      "screenshot": "0024.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhpqEgoyMDI3LTA3LTI2Ih4KA0JLSxIKMjAyNy0wNy0yNhoDSVNUKgJUSzICNjUiIAoDSVNUEgoyMDI3LTA3LTI2GgNNQUQqAlRLMgQxMzU5agwIAxIIL20vMGZuMmdyDAgDEggvbS8wNTZfeRooEgoyMDI3LTA3LTI4agwIAxIIL20vMDU2X3lyDAgDEggvbS8wZm4yZ0ABSAFg6AdwAYIBCwj___________8BmAEB&tfu=CnRDalJJTWkxcmJFbE9NaTB4VlZGQlVHNXhVbWRDUnkwdExTMHRMUzB0ZG5SaVpuWXlNVUZCUVVGQlIzTlhSRVJ2UTBvdGRpMUJFZ3RVU3pZMWZGUkxNVE0xT1JvTENMVE9CUkFDR2dOVlUwUTRISEMwemdVPRIGCAIgAigBIgMKATA",
+      "action": "page -> GO_BACK -> go back to the previous page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 25,
+      "screenshot": "0025.jpg",
+      "url": "https://www.google.com/travel/flights/search?tfs=CBwQAhooEgoyMDI3LTA3LTI2agwIAxIIL20vMGZuMmdyDAgDEggvbS8wNTZfeRooEgoyMDI3LTA3LTI4agwIAxIIL20vMDU2X3lyDAgDEggvbS8wZm4yZ0ABSAFg6AdwAYIBCwj___________8BmAEB&tfu=EgoIAhAAGAAgAigB",
+      "action": "TASK_COMPLETE -> ANSWER: Searched Google Flights (https://www.google.com/travel/flights/) for the cheapest round-trip Economy flights for 1 adult from Bangkok to Madrid, departing Monday, July 26, 2027, and returning Wednesday, July 28, 2027, with the \"Cheapest\" tab selected, sorted by \"Price\", currency in USD, and the Price filter set to \"up to $1,000\".\n\n### Round-Trip Flight Options Under $1,000\n\nThere is **1 priced round-trip option under $1,000**:\n\n1. **Turkish Airlines — $920 USD round trip** (includes required taxes & fees for 1 adult; Economy)\n   - **Outbound (Mon, Jul 26, 2027) — 17 hr 10 min total, 1 stop (666 kg CO2e, Avg emissions):**\n     - **TK 65:** Departs **11:05 AM** from Suvarnabhumi Airport (**BKK**) → Arrives **5:15 PM** at Istanbul Airport (**IST**) (10 hr 10 min, Airbus A330; note: often delayed 30+ min)\n     - **Layover:** 2 hr 25 min at Istanbul Airport (**IST**)\n     - **TK 1359:** Departs **7:40 PM** from Istanbul Airport (**IST**) → Arrives **11:15 PM** at Adolfo Suárez Madrid-Barajas Airport (**MAD**) (4 hr 35 min, Airbus A321neo)\n   - **Return (Wed, Jul 28, 2027) — 16 hr total, 1 stop (665 kg CO2e, Avg emissions)** *(only returning option under $1,000)*:\n     - **TK 1358:** Departs **2:45 PM** from Adolfo Suárez Madrid-Barajas Airport (**MAD**) → Arrives **8:05 PM** at Istanbul Airport (**IST**) (4 hr 20 min, Airbus A321neo)\n     - **Layover:** 2 hr 15 min at Istanbul Airport (**IST**)\n     - **TK 52:** Departs **10:20 PM** from Istanbul Airport (**IST**) → Arrives **11:45 AM+1 (Thu, Jul 29, 2027)** at Suvarnabhumi Airport (**BKK**) (9 hr 25 min overnight, Airbus A330)\n\n### Additional Notes\n- **Unpriced listing:** One additional flight appears under the \"up to $1,000\" filter with **Price unavailable** — Sichuan Airlines (departing BKK 6:05 PM Mon, Jul 26 → arriving MAD 7:40 AM+2 Wed, Jul 28, 42 hr 35 min total, 1 stop / 27 hr 20 min layover at TFU).\n- **Next cheapest flights (over $1,000):** All other priced round-trip options exceed $1,000, starting at **$1,048** (Turkish Airlines), **$1,074** (Etihad / Air Europa), and **$1,087** (Qatar Airways).",
+      "thought": null
+    }
+  ]
+}

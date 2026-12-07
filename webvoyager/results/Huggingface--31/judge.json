@@ -1,0 +1,17 @@
+{
+  "task_id": "Huggingface--31",
+  "webvoyager_id": "Huggingface--31",
+  "judge": "WebVoyager auto-eval prompt with Alumnium's current-year lines (Alumnium vanilla)",
+  "model": "gpt-5.5",
+  "max_imgs": 1,
+  "task": "Identify the latest machine learning model on Huggingface that specializes in detecting fake news, including the date of its last update.",
+  "answer": "The latest machine learning model on Hugging Face specializing in detecting fake news is **`sakshipatill1/fake-news-bert-welfake`** (https://huggingface.co/sakshipatill1/fake-news-bert-welfake).\n\n- **Date of last update:** **December 5, 2026** (`Sat, 05 Dec 2026 15:47:18 GMT`, commit `00516fd` — \"Upload folder using huggingface_hub\"; initially created 11 seconds earlier at `Sat, 05 Dec 2026 15:47:07 GMT`).\n- **Verification details:**\n  - Starting from https://huggingface.co/, navigated to Models and searched for `fake news` (1,667 models).\n  - Ranked **#1** under both **Sort: Recently updated** (`https://huggingface.co/models?sort=modified&search=fake+news`) and **Sort: Recently created** (`https://huggingface.co/models?sort=created&search=fake+news`).\n  - Verified on the model's repository and `Files and versions` (`config.json`, 438 MB `model.safetensors`, tokenizer files, 0.1B parameters) that it is a `BertForSequenceClassification` (`single_label_classification`) model fine-tuned on the WELFake fake news dataset with labels `\"0\": \"real\"` and `\"1\": \"fake\"`.",
+  "screenshots": [
+    "0011.jpg"
+  ],
+  "judged_at": "2026-12-07T01:02:39",
+  "predicted_label": 1,
+  "verdict": "SUCCESS",
+  "response": "The task was to identify the latest Hugging Face machine learning model specializing in fake news detection and provide its last update date.\n\nThe result response names a specific model: `sakshipatill1/fake-news-bert-welfake`, gives a last update date of **December 5, 2026**, and explains that it was verified as ranked first when sorting Hugging Face model search results for “fake news” by recently updated and recently created. The screenshot shows the model’s `config.json`, including labels for `\"real\"` and `\"fake\"` and `single_label_classification`, which supports that the model is designed for fake news classification. While the screenshot does not itself show the update date or the search ranking, the response provides those details, and they are not contradicted by the screenshot.\n\nTherefore, the required information—model identity and last update date—was provided.\n\n**Verdict: SUCCESS**",
+  "judge_called": true
+}

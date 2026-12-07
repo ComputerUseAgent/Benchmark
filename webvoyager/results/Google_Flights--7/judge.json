@@ -1,0 +1,17 @@
+{
+  "task_id": "Google_Flights--7",
+  "webvoyager_id": "Google Flights--7",
+  "judge": "WebVoyager auto-eval prompt with Alumnium's current-year lines (Alumnium vanilla)",
+  "model": "gpt-5.5",
+  "max_imgs": 1,
+  "task": "Find a round trip from Phoenix to Miami (Jul. 7th - Jul. 10th), show the First Class plane tickets for me that do not exceed $1320..",
+  "answer": "Opened Google Flights (https://www.google.com/travel/flights/), searched for a Round trip in First Class from Phoenix to Miami for Jul. 7 – Jul. 10, 2027, and applied the Price filter to \"up to $1,320\". The page is now displaying 13 matching First Class round-trip flight options ranging from $1,145 to $1,298 (all <= $1,320):\n\nTop departing flights currently shown:\n1. United — 6:00 AM–3:34 PM (6 hr 34 min), PHX–FLL, 1 stop (IAH), $1,145 round trip\n2. United — 8:30 AM–5:59 PM (6 hr 29 min), PHX–FLL, 1 stop (IAH), $1,145 round trip\n3. United — 8:30 AM–6:05 PM (6 hr 35 min), PHX–MIA, 1 stop (IAH), $1,145 round trip\n4. Delta — 10:00 AM–7:29 PM (6 hr 29 min), PHX–FLL, 1 stop (ATL), $1,161 round trip\n\nOther departing flights verified in the filtered list (all <= $1,320):\n- United (PHX–FLL & PHX–MIA, 1 stop via ORD/IAH/DEN): $1,145 (4 options), $1,261 (2 options, PHX–MIA), and $1,298 (1 option, PHX–FLL)\n- Delta (PHX–FLL via ATL and PHX–MIA via SLC): $1,181 and $1,257",
+  "screenshots": [
+    "0022.jpg"
+  ],
+  "judged_at": "2026-12-05T20:44:50",
+  "predicted_label": 1,
+  "verdict": "SUCCESS",
+  "response": "The screenshot shows Google Flights with:\n\n- **Round trip** selected  \n- **First** class selected  \n- Origin: **Phoenix**  \n- Destination: **Miami**  \n- Dates: **Wed, Jul 7 – Sat, Jul 10**  \n- A price filter applied: **up to $1,320**  \n- Visible flight options priced at **$1,145** and **$1,161**, all under the requested maximum  \n- The result response also lists additional matching options under $1,320.\n\nOne caveat is that some visible results are to **FLL** rather than **MIA**, even though the destination field is set to Miami. Google Flights may include nearby airports for the Miami area, and at least one visible option is explicitly **PHX–MIA**. The task did not explicitly require only MIA airport.\n\nOverall, the requested search/filtering criteria appear to have been applied correctly, and qualifying First Class round-trip tickets under $1,320 are shown.\n\n**Verdict: SUCCESS**",
+  "judge_called": true
+}

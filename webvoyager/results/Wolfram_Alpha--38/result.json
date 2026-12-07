@@ -1,0 +1,48 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Wolfram_Alpha--38",
+  "task": "Compute the length of a curve defined by y = 2x^3 - 3x^2 + 4x - 5 from x = 0 to x = 3.",
+  "agent_final_answer": "Opened https://www.wolframalpha.com/ and computed the arc length of the curve y = 2x^3 - 3x^2 + 4x - 5 from x = 0 to x = 3.\n\nUsing the arc length integral with dy/dx = 6x^2 - 6x + 4:\n∫_0^3 √(1 + (4 - 6x + 6x^2)^2) dx ≈ 39.24992727... (approximately 39.25).\n\nWolframAlpha results page: https://www.wolframalpha.com/input?i=arc+length+of+y+%3D+2x%5E3+-+3x%5E2+%2B+4x+-+5+from+x+%3D+0+to+x+%3D+3",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.wolframalpha.com/",
+      "action": "page -> NAVIGATE -> open https://www.wolframalpha.com/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.wolframalpha.com/",
+      "action": "TYPE element[9] -> type 'arc length of y = 2x^3 - 3x^2 + 4x - 5 from x = 0 to x = 3' into the textbox 'WolframAlpha input field' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.wolframalpha.com/",
+      "action": "CLICK element[10] -> click the button 'Compute input button' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.wolframalpha.com/input?i=arc+length+of+y+%3D+2x%5E3+-+3x%5E2+%2B+4x+-+5+from+x+%3D+0+to+x+%3D+3",
+      "action": "WAIT page -> wait 3 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.wolframalpha.com/input?i=arc+length+of+y+%3D+2x%5E3+-+3x%5E2+%2B+4x+-+5+from+x+%3D+0+to+x+%3D+3",
+      "action": "TASK_COMPLETE -> ANSWER: Opened https://www.wolframalpha.com/ and computed the arc length of the curve y = 2x^3 - 3x^2 + 4x - 5 from x = 0 to x = 3.\n\nUsing the arc length integral with dy/dx = 6x^2 - 6x + 4:\n∫_0^3 √(1 + (4 - 6x + 6x^2)^2) dx ≈ 39.24992727... (approximately 39.25).\n\nWolframAlpha results page: https://www.wolframalpha.com/input?i=arc+length+of+y+%3D+2x%5E3+-+3x%5E2+%2B+4x+-+5+from+x+%3D+0+to+x+%3D+3",
+      "thought": null
+    }
+  ]
+}

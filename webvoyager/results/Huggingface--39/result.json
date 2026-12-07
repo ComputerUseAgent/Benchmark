@@ -1,0 +1,232 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Huggingface--39",
+  "task": "Investigate in the Hugging Face documentation how to utilize the 'Trainer' API for training a model on a custom dataset, and note the configurable parameters of the Trainer class.",
+  "agent_final_answer": "Investigated the official Hugging Face documentation starting from https://huggingface.co/ (navigating via Docs → Transformers v5.25.0 and Datasets v5.2.0), specifically:\n- **Trainer overview:** https://huggingface.co/docs/transformers/v5.25.0/trainer\n- **Fine-tuning guide:** https://huggingface.co/docs/transformers/v5.25.0/training\n- **Trainer API reference:** https://huggingface.co/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer\n- **Subclassing Trainer methods:** https://huggingface.co/docs/transformers/v5.25.0/trainer_customize\n- **Datasets Load guide:** https://huggingface.co/docs/datasets/loading\n\n---\n\n### 1. How to Utilize the `Trainer` API for Training a Model on a Custom Dataset\n\n1. **Load or Create Your Custom Dataset**\n   `Trainer` accepts a Hugging Face `datasets.Dataset`, a PyTorch `torch.utils.data.Dataset`, or a `torch.utils.data.IterableDataset`. In Hugging Face `datasets` (v5.2.0), custom datasets can be loaded from:\n   - **Local or remote files** (`CSV`, `JSON`/JSONL, `Parquet`, `Arrow`, `SQL`, `WebDataset`, `HDF5`, `txt`, etc.):\n     ```python\n     from datasets import load_dataset\n     dataset = load_dataset(\"csv\", data_files=\"my_file.csv\")\n     # or explicit splits:\n     dataset = load_dataset(\"json\", data_files={\"train\": \"train.jsonl\", \"test\": \"test.jsonl\"})\n     ```\n   - **In-memory Python data structures**:\n     - `Dataset.from_dict({\"text\": [...], \"labels\": [...]})`\n     - `Dataset.from_list([{\"text\": ..., \"labels\": ...}, ...])`\n     - `Dataset.from_pandas(df)`\n     - `Dataset.from_generator(my_gen)` or `IterableDataset.from_generator(gen, gen_kwargs=...)` (for datasets larger than memory)\n   - **Splitting**: Create train/eval splits with `dataset.train_test_split(test_size=0.1)` or split slicing (e.g., `split=\"train[:10%]\"`).\n\n   *Important `Trainer` dataset rules (from the `Trainer` API reference):*\n   - For a `datasets.Dataset`, columns not accepted by `model.forward()` are automatically removed.\n   - For an `IterableDataset` without `__len__`, you must set `max_steps` in `TrainingArguments`. For distributed randomized `IterableDataset`s, the dataset must either expose a `torch.Generator` attribute named `generator` (seeded by `Trainer` each epoch) or implement `set_epoch()`.\n   - `eval_dataset` can also be a `dict[str, Dataset]` to evaluate on multiple datasets (each dict key is prepended to its metric names).\n\n2. **Tokenize / Preprocess and Align Columns**\n   Load the matching tokenizer/processor and transform the dataset with `.map(..., batched=True)`:\n   ```python\n   from transformers import AutoTokenizer\n\n   tokenizer = AutoTokenizer.from_pretrained(model_name)\n\n   def tokenize(batch):\n       return tokenizer(batch[\"text\"], truncation=True, max_length=512)\n\n   dataset = dataset.map(tokenize, batched=True, remove_columns=dataset.column_names)\n   dataset = dataset.train_test_split(test_size=0.1)\n   ```\n   Using `remove_columns` ensures only inputs expected by `model.forward()` (such as `input_ids`, `attention_mask`, and `labels` for supervised tasks) remain.\n\n3. **Select a Data Collator**\n   A data collator assembles dataset samples into padded batches:\n   - For causal language modeling: `DataCollatorForLanguageModeling(tokenizer, mlm=False)` dynamically pads each batch to the longest sequence in that batch without random masking.\n   - If omitted (`data_collator=None`), `Trainer` defaults to `DataCollatorWithPadding` when `processing_class` is a tokenizer or feature extractor, or `default_data_collator()` otherwise.\n\n4. **Load a Pretrained Model (or Custom `torch.nn.Module`)**\n   ```python\n   from transformers import AutoModelForCausalLM\n   model = AutoModelForCausalLM.from_pretrained(model_name, dtype=\"auto\")\n   ```\n   (`dtype=\"auto\"` loads weights in their saved precision instead of defaulting to `float32`.)\n   If passing a **custom `torch.nn.Module`**, the docs specify three requirements:\n   - Always return a tuple or a `ModelOutput` subclass.\n   - Compute loss when `labels` is provided and return it as the first element of the tuple (or `loss` attribute/key).\n   - If accepting multiple label arguments, specify them via `label_names` in `TrainingArguments`, and never name any label argument `\"label\"`.\n\n5. **Configure Training via `TrainingArguments`**\n   `Trainer` pairs with `TrainingArguments` to configure training hyperparameters, precision, logging, evaluation, checkpointing, and Hub publishing:\n   ```python\n   from transformers import TrainingArguments\n\n   training_args = TrainingArguments(\n       output_dir=\"my-finetuned-model\",\n       num_train_epochs=3,\n       per_device_train_batch_size=2,\n       gradient_accumulation_steps=8,\n       gradient_checkpointing=True,\n       bf16=True,\n       learning_rate=2e-5,\n       logging_steps=10,\n       eval_strategy=\"epoch\",\n       save_strategy=\"epoch\",\n       load_best_model_at_end=True,\n   )\n   ```\n\n6. **Instantiate `Trainer` and Run Training**\n   ```python\n   from transformers import Trainer, DataCollatorForLanguageModeling\n\n   trainer = Trainer(\n       model=model,\n       args=training_args,\n       train_dataset=dataset[\"train\"],\n       eval_dataset=dataset[\"test\"],\n       processing_class=tokenizer,\n       data_collator=DataCollatorForLanguageModeling(tokenizer, mlm=False),\n   )\n\n   trainer.train()\n   trainer.push_to_hub()  # optional: uploads model, generation config, tokenizer, and config\n   ```\n   (Other key workflow methods include `evaluate()`, `predict()`, `save_model()`, `save_state()`, and `hyperparameter_search()`.)\n\n7. **Customizing `Trainer` for Custom Datasets / Training Logic**\n   - **Callbacks (`callbacks`)**: Use `TrainerCallback` subclasses to control *when* events occur (logging, evaluation, early stopping).\n   - **Custom loss (`compute_loss_func` or subclassing `compute_loss`)**: Pass a `compute_loss_func` directly to `Trainer`, or subclass `Trainer` and override `compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None)`.\n   - **Custom data loading (subclassing `get_train_dataloader`)**: Override `get_train_dataloader(self)` to customize batching or sampling behavior (avoid overriding private `_`-prefixed methods).\n\n---\n\n### 2. Configurable Parameters of `class transformers.Trainer` (Transformers v5.25.0)\n\n`class transformers.Trainer` has **13 configurable parameters** in its constructor:\n\n1. **`model`** (`PreTrainedModel | torch.nn.Module | None`, default: `None`)\n   The model to train, evaluate, or use for predictions. If not provided, `model_init` must be passed. Optimized for `PreTrainedModel`, and also supports custom `torch.nn.Module` models following Transformers conventions.\n2. **`args`** (`TrainingArguments | None`, default: `None`)\n   Training configuration arguments. Defaults to a basic `TrainingArguments` instance with `output_dir` set to `\"tmp_trainer\"` in the current directory if omitted.\n3. **`data_collator`** (`Callable[[list[Any]], dict[str, Any]] | DataCollator | None`, default: `None`)\n   Function used to form a batch from a list of elements from `train_dataset` or `eval_dataset`. Defaults to `default_data_collator()` if no `processing_class` is provided, or `DataCollatorWithPadding` if `processing_class` is a tokenizer or feature extractor.\n4. **`train_dataset`** (`torch.utils.data.Dataset | torch.utils.data.IterableDataset | datasets.Dataset | None`, default: `None`)\n   Dataset used for training. For `datasets.Dataset`, columns not accepted by `model.forward()` are automatically removed. For streaming/lengthless `IterableDataset`s, `max_steps` must be set in `TrainingArguments`, and distributed randomized `IterableDataset`s must expose a `torch.Generator` attribute named `generator` or implement `set_epoch()`.\n5. **`eval_dataset`** (`torch.utils.data.Dataset | dict[str, torch.utils.data.Dataset] | datasets.Dataset | None`, default: `None`)\n   Dataset used for evaluation. For `datasets.Dataset`, columns unused by `model.forward()` are automatically removed. Accepts a dictionary mapping dataset names to datasets, prepending each key to the reported metric names.\n6. **`processing_class`** (`PreTrainedTokenizerBase | BaseImageProcessor | FeatureExtractionMixin | ProcessorMixin | None`, default: `None`)\n   Processing class (tokenizer, image processor, feature extractor, or multimodal processor) used to process inputs for the model. Saved alongside the model for resuming training or reusing the fine-tuned model. *(Replaces the legacy `tokenizer` argument in Transformers v5.)*\n7. **`model_init`** (`Callable[..., PreTrainedModel] | None`, default: `None`)\n   Function that instantiates a fresh model before each `train()` call. Can take zero arguments or a single Optuna/Ray Tune trial argument for hyperparameter search over model architectures.\n8. **`compute_loss_func`** (`Callable | None`, default: `None`)\n   Custom loss function accepting raw model outputs, labels, and the number of items in the accumulated batch (`batch_size * gradient_accumulation_steps`), returning the loss.\n9. **`compute_metrics`** (`Callable[[EvalPrediction], dict] | None`, default: `None`)\n   Function called during evaluation taking an `EvalPrediction` and returning a dictionary mapping metric names (`str`) to values. When `TrainingArguments(batch_eval_metrics=True)` is set, it must also accept a boolean `compute_result` argument triggered on the final eval batch to return global summary metrics.\n10. **`callbacks`** (`list[TrainerCallback] | None`, default: `None`)\n    List of callbacks to customize the training loop. Added to the default callbacks (use `Trainer.remove_callback()` to remove a default callback).\n11. **`optimizers`** (`tuple[Optional[torch.optim.Optimizer], Optional[torch.optim.lr_scheduler.LambdaLR]]`, default: `(None, None)`)\n    Tuple of `(optimizer, lr_scheduler)` to use. Defaults to `AdamW` on the model and `get_linear_schedule_with_warmup()` controlled by `args`.\n12. **`optimizer_cls_and_kwargs`** (`tuple[type[torch.optim.Optimizer], dict[str, Any]] | None`, default: `None`)\n    Tuple of `(optimizer_class, optimizer_kwargs)` to instantiate the optimizer lazily. Overrides `optim` and `optim_args` in `args`; incompatible with `optimizers`. Avoids needing to place model parameters on target devices before initializing `Trainer`.\n13. **`preprocess_logits_for_metrics`** (`Callable[[torch.Tensor, torch.Tensor], torch.Tensor] | None`, default: `None`)\n    Function executed at each evaluation step right before caching logits. Takes `(logits, labels)` tensors and returns processed logits passed to `compute_metrics` (`labels` will be `None` if the dataset has none).\n\n*(Note: For sequence-to-sequence tasks such as translation or summarization, Hugging Face also provides `Seq2SeqTrainer` and `Seq2SeqTrainingArguments`, which inherit from `Trainer` and `TrainingArguments`.)*",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://huggingface.co/",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://huggingface.co/",
+      "action": "CLICK element[11] -> click the link 'Docs' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://huggingface.co/docs",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://huggingface.co/docs",
+      "action": "CLICK element[29] -> click the link 'Transformers State-of-the-art AI models for PyTorch' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://huggingface.co/docs/transformers/index",
+      "action": "SCROLL element[45] -> scroll the generic 'Training' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://huggingface.co/docs/transformers/index",
+      "action": "CLICK element[42] -> click the generic 'Customization' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://huggingface.co/docs/transformers/index",
+      "action": "CLICK element[41] -> click the generic 'Get started' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://huggingface.co/docs/transformers/index",
+      "action": "CLICK element[43] -> click the link 'Trainer overview' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://huggingface.co/docs/transformers/main/en/trainer",
+      "action": "RUN_SCRIPT page -> run a script on the page: const h1s = [...document.querySelectorAll('h1')]; const h1 = h1s[h1s.length - 1]; const p = h1?.par… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://huggingface.co/docs/transformers/main/en/trainer",
+      "action": "CLICK element[55] -> click the link 'v5.25.0' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://huggingface.co/docs/transformers/v5.25.0/trainer",
+      "action": "RUN_SCRIPT page -> read the page with a scrape script: return [...document.querySelectorAll('div.prose-doc > :is(h1, h2, h3, h4, p, ul, ol, pre, blockquot… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://huggingface.co/docs/transformers/v5.25.0/trainer",
+      "action": "CLICK element[20] -> click the link 'Fine-tuning' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://huggingface.co/docs/transformers/v5.25.0/training",
+      "action": "RUN_SCRIPT page -> read the page with a scrape script: return [...document.querySelectorAll('div.prose-doc > :is(h1, h2, h3, h4, p, ul, ol, pre, blockquot… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://huggingface.co/docs/transformers/v5.25.0/training",
+      "action": "RUN_SCRIPT page -> read the next screens with the scrape script | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://huggingface.co/docs/transformers/v5.25.0/training",
+      "action": "CLICK element[3] -> click the button 'Search documentation ⌘K' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://huggingface.co/docs/transformers/v5.25.0/training?search=true",
+      "action": "TYPE element[3] -> type 'custom dataset' into the text field 'Search documentation' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://huggingface.co/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://huggingface.co/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer",
+      "action": "RUN_SCRIPT page -> run a script on the page: const el = document.getElementById('transformers.Trainer'); const up = []; for (let e = el; e && e… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://huggingface.co/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer",
+      "action": "RUN_SCRIPT page -> read the page with a scrape script: const el = document.getElementById('transformers.Trainer'); const box = el.closest('.docstring'); c… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://huggingface.co/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer",
+      "action": "RUN_SCRIPT page -> read the page with a scrape script: const el = document.getElementById('transformers.TrainingArguments'); const p = el?.parentElement;… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://huggingface.co/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer",
+      "action": "CLICK element[48] -> click the link 'TrainingArguments' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://huggingface.co/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer",
+      "action": "RUN_SCRIPT page -> run a script on the page: const el = document.getElementById('transformers.TrainingArguments'); const doc = el?.closest('.doc… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://huggingface.co/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.TrainingArguments",
+      "action": "RUN_SCRIPT page -> read the page with a scrape script: const h2 = document.getElementById('transformers.TrainingArguments')?.closest('h2'); const box = h2… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 23,
+      "screenshot": "0023.jpg",
+      "url": "https://huggingface.co/docs/transformers/v5.25.0/trainer_customize",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/docs/transformers/v5.25.0/trainer_customize in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 24,
+      "screenshot": "0024.jpg",
+      "url": "https://huggingface.co/docs/transformers/v5.25.0/trainer_customize",
+      "action": "RUN_SCRIPT page -> read the page with a scrape script: return [...document.querySelectorAll('div.prose-doc > :is(h1, h2, h3, h4, p, ul, ol, pre, blockquot… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 25,
+      "screenshot": "0025.jpg",
+      "url": "https://huggingface.co/docs/datasets/loading",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/docs/datasets/loading in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 26,
+      "screenshot": "0026.jpg",
+      "url": "https://huggingface.co/docs/datasets/loading",
+      "action": "RUN_SCRIPT page -> read the page with a scrape script: const prose = document.body.querySelector('div.prose-doc'); const blocks = prose ? [...prose.childr… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 27,
+      "screenshot": "0027.jpg",
+      "url": "https://huggingface.co/docs/datasets/loading",
+      "action": "TASK_COMPLETE -> ANSWER: Investigated the official Hugging Face documentation starting from https://huggingface.co/ (navigating via Docs → Transformers v5.25.0 and Datasets v5.2.0), specifically:\n- **Trainer overview:** https://huggingface.co/docs/transformers/v5.25.0/trainer\n- **Fine-tuning guide:** https://huggingface.co/docs/transformers/v5.25.0/training\n- **Trainer API reference:** https://huggingface.co/docs/transformers/v5.25.0/en/main_classes/trainer#transformers.Trainer\n- **Subclassing Trainer methods:** https://huggingface.co/docs/transformers/v5.25.0/trainer_customize\n- **Datasets Load guide:** https://huggingface.co/docs/datasets/loading\n\n---\n\n### 1. How to Utilize the `Trainer` API for Training a Model on a Custom Dataset\n\n1. **Load or Create Your Custom Dataset**\n   `Trainer` accepts a Hugging Face `datasets.Dataset`, a PyTorch `torch.utils.data.Dataset`, or a `torch.utils.data.IterableDataset`. In Hugging Face `datasets` (v5.2.0), custom datasets can be loaded from:\n   - **Local or remote files** (`CSV`, `JSON`/JSONL, `Parquet`, `Arrow`, `SQL`, `WebDataset`, `HDF5`, `txt`, etc.):\n     ```python\n     from datasets import load_dataset\n     dataset = load_dataset(\"csv\", data_files=\"my_file.csv\")\n     # or explicit splits:\n     dataset = load_dataset(\"json\", data_files={\"train\": \"train.jsonl\", \"test\": \"test.jsonl\"})\n     ```\n   - **In-memory Python data structures**:\n     - `Dataset.from_dict({\"text\": [...], \"labels\": [...]})`\n     - `Dataset.from_list([{\"text\": ..., \"labels\": ...}, ...])`\n     - `Dataset.from_pandas(df)`\n     - `Dataset.from_generator(my_gen)` or `IterableDataset.from_generator(gen, gen_kwargs=...)` (for datasets larger than memory)\n   - **Splitting**: Create train/eval splits with `dataset.train_test_split(test_size=0.1)` or split slicing (e.g., `split=\"train[:10%]\"`).\n\n   *Important `Trainer` dataset rules (from the `Trainer` API reference):*\n   - For a `datasets.Dataset`, columns not accepted by `model.forward()` are automatically removed.\n   - For an `IterableDataset` without `__len__`, you must set `max_steps` in `TrainingArguments`. For distributed randomized `IterableDataset`s, the dataset must either expose a `torch.Generator` attribute named `generator` (seeded by `Trainer` each epoch) or implement `set_epoch()`.\n   - `eval_dataset` can also be a `dict[str, Dataset]` to evaluate on multiple datasets (each dict key is prepended to its metric names).\n\n2. **Tokenize / Preprocess and Align Columns**\n   Load the matching tokenizer/processor and transform the dataset with `.map(..., batched=True)`:\n   ```python\n   from transformers import AutoTokenizer\n\n   tokenizer = AutoTokenizer.from_pretrained(model_name)\n\n   def tokenize(batch):\n       return tokenizer(batch[\"text\"], truncation=True, max_length=512)\n\n   dataset = dataset.map(tokenize, batched=True, remove_columns=dataset.column_names)\n   dataset = dataset.train_test_split(test_size=0.1)\n   ```\n   Using `remove_columns` ensures only inputs expected by `model.forward()` (such as `input_ids`, `attention_mask`, and `labels` for supervised tasks) remain.\n\n3. **Select a Data Collator**\n   A data collator assembles dataset samples into padded batches:\n   - For causal language modeling: `DataCollatorForLanguageModeling(tokenizer, mlm=False)` dynamically pads each batch to the longest sequence in that batch without random masking.\n   - If omitted (`data_collator=None`), `Trainer` defaults to `DataCollatorWithPadding` when `processing_class` is a tokenizer or feature extractor, or `default_data_collator()` otherwise.\n\n4. **Load a Pretrained Model (or Custom `torch.nn.Module`)**\n   ```python\n   from transformers import AutoModelForCausalLM\n   model = AutoModelForCausalLM.from_pretrained(model_name, dtype=\"auto\")\n   ```\n   (`dtype=\"auto\"` loads weights in their saved precision instead of defaulting to `float32`.)\n   If passing a **custom `torch.nn.Module`**, the docs specify three requirements:\n   - Always return a tuple or a `ModelOutput` subclass.\n   - Compute loss when `labels` is provided and return it as the first element of the tuple (or `loss` attribute/key).\n   - If accepting multiple label arguments, specify them via `label_names` in `TrainingArguments`, and never name any label argument `\"label\"`.\n\n5. **Configure Training via `TrainingArguments`**\n   `Trainer` pairs with `TrainingArguments` to configure training hyperparameters, precision, logging, evaluation, checkpointing, and Hub publishing:\n   ```python\n   from transformers import TrainingArguments\n\n   training_args = TrainingArguments(\n       output_dir=\"my-finetuned-model\",\n       num_train_epochs=3,\n       per_device_train_batch_size=2,\n       gradient_accumulation_steps=8,\n       gradient_checkpointing=True,\n       bf16=True,\n       learning_rate=2e-5,\n       logging_steps=10,\n       eval_strategy=\"epoch\",\n       save_strategy=\"epoch\",\n       load_best_model_at_end=True,\n   )\n   ```\n\n6. **Instantiate `Trainer` and Run Training**\n   ```python\n   from transformers import Trainer, DataCollatorForLanguageModeling\n\n   trainer = Trainer(\n       model=model,\n       args=training_args,\n       train_dataset=dataset[\"train\"],\n       eval_dataset=dataset[\"test\"],\n       processing_class=tokenizer,\n       data_collator=DataCollatorForLanguageModeling(tokenizer, mlm=False),\n   )\n\n   trainer.train()\n   trainer.push_to_hub()  # optional: uploads model, generation config, tokenizer, and config\n   ```\n   (Other key workflow methods include `evaluate()`, `predict()`, `save_model()`, `save_state()`, and `hyperparameter_search()`.)\n\n7. **Customizing `Trainer` for Custom Datasets / Training Logic**\n   - **Callbacks (`callbacks`)**: Use `TrainerCallback` subclasses to control *when* events occur (logging, evaluation, early stopping).\n   - **Custom loss (`compute_loss_func` or subclassing `compute_loss`)**: Pass a `compute_loss_func` directly to `Trainer`, or subclass `Trainer` and override `compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None)`.\n   - **Custom data loading (subclassing `get_train_dataloader`)**: Override `get_train_dataloader(self)` to customize batching or sampling behavior (avoid overriding private `_`-prefixed methods).\n\n---\n\n### 2. Configurable Parameters of `class transformers.Trainer` (Transformers v5.25.0)\n\n`class transformers.Trainer` has **13 configurable parameters** in its constructor:\n\n1. **`model`** (`PreTrainedModel | torch.nn.Module | None`, default: `None`)\n   The model to train, evaluate, or use for predictions. If not provided, `model_init` must be passed. Optimized for `PreTrainedModel`, and also supports custom `torch.nn.Module` models following Transformers conventions.\n2. **`args`** (`TrainingArguments | None`, default: `None`)\n   Training configuration arguments. Defaults to a basic `TrainingArguments` instance with `output_dir` set to `\"tmp_trainer\"` in the current directory if omitted.\n3. **`data_collator`** (`Callable[[list[Any]], dict[str, Any]] | DataCollator | None`, default: `None`)\n   Function used to form a batch from a list of elements from `train_dataset` or `eval_dataset`. Defaults to `default_data_collator()` if no `processing_class` is provided, or `DataCollatorWithPadding` if `processing_class` is a tokenizer or feature extractor.\n4. **`train_dataset`** (`torch.utils.data.Dataset | torch.utils.data.IterableDataset | datasets.Dataset | None`, default: `None`)\n   Dataset used for training. For `datasets.Dataset`, columns not accepted by `model.forward()` are automatically removed. For streaming/lengthless `IterableDataset`s, `max_steps` must be set in `TrainingArguments`, and distributed randomized `IterableDataset`s must expose a `torch.Generator` attribute named `generator` or implement `set_epoch()`.\n5. **`eval_dataset`** (`torch.utils.data.Dataset | dict[str, torch.utils.data.Dataset] | datasets.Dataset | None`, default: `None`)\n   Dataset used for evaluation. For `datasets.Dataset`, columns unused by `model.forward()` are automatically removed. Accepts a dictionary mapping dataset names to datasets, prepending each key to the reported metric names.\n6. **`processing_class`** (`PreTrainedTokenizerBase | BaseImageProcessor | FeatureExtractionMixin | ProcessorMixin | None`, default: `None`)\n   Processing class (tokenizer, image processor, feature extractor, or multimodal processor) used to process inputs for the model. Saved alongside the model for resuming training or reusing the fine-tuned model. *(Replaces the legacy `tokenizer` argument in Transformers v5.)*\n7. **`model_init`** (`Callable[..., PreTrainedModel] | None`, default: `None`)\n   Function that instantiates a fresh model before each `train()` call. Can take zero arguments or a single Optuna/Ray Tune trial argument for hyperparameter search over model architectures.\n8. **`compute_loss_func`** (`Callable | None`, default: `None`)\n   Custom loss function accepting raw model outputs, labels, and the number of items in the accumulated batch (`batch_size * gradient_accumulation_steps`), returning the loss.\n9. **`compute_metrics`** (`Callable[[EvalPrediction], dict] | None`, default: `None`)\n   Function called during evaluation taking an `EvalPrediction` and returning a dictionary mapping metric names (`str`) to values. When `TrainingArguments(batch_eval_metrics=True)` is set, it must also accept a boolean `compute_result` argument triggered on the final eval batch to return global summary metrics.\n10. **`callbacks`** (`list[TrainerCallback] | None`, default: `None`)\n    List of callbacks to customize the training loop. Added to the default callbacks (use `Trainer.remove_callback()` to remove a default callback).\n11. **`optimizers`** (`tuple[Optional[torch.optim.Optimizer], Optional[torch.optim.lr_scheduler.LambdaLR]]`, default: `(None, None)`)\n    Tuple of `(optimizer, lr_scheduler)` to use. Defaults to `AdamW` on the model and `get_linear_schedule_with_warmup()` controlled by `args`.\n12. **`optimizer_cls_and_kwargs`** (`tuple[type[torch.optim.Optimizer], dict[str, Any]] | None`, default: `None`)\n    Tuple of `(optimizer_class, optimizer_kwargs)` to instantiate the optimizer lazily. Overrides `optim` and `optim_args` in `args`; incompatible with `optimizers`. Avoids needing to place model parameters on target devices before initializing `Trainer`.\n13. **`preprocess_logits_for_metrics`** (`Callable[[torch.Tensor, torch.Tensor], torch.Tensor] | None`, default: `None`)\n    Function executed at each evaluation step right before caching logits. Takes `(logits, labels)` tensors and returns processed logits passed to `compute_metrics` (`labels` will be `None` if the dataset has none).\n\n*(Note: For sequence-to-sequence tasks such as translation or summarization, Hugging Face also provides `Seq2SeqTrainer` and `Seq2SeqTrainingArguments`, which inherit from `Trainer` and `TrainingArguments`.)*",
+      "thought": null
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "ESPN--21",
+  "task": "Show the scores and main highlight of the Denver Nuggets game that occurred within the last 3 days on ESPN.",
+  "agent_final_answer": "Opened ESPN starting from https://www.espn.com/ (redirected to https://www.espn.co.uk/), navigated to the Denver Nuggets team page and verified via their 2026–27 Schedule that their sole game within the last 3 days was against the Sacramento Kings on Sunday night, December 6, 2026 (2:00 AM, 7 December 2026 GMT) at Ball Arena in Denver, CO (their prior game was Thu, 3 Dec at Philadelphia, L 119–103), and opened the ESPN Game Recap page (https://www.espn.co.uk/nba/recap/_/gameId/401937102) showing both the scores and main highlight:\n\n**Final & Quarter-by-Quarter Scores:**\n- **Denver Nuggets (12–9, 5–4 Home): 115** — Q1: 34 | Q2: 24 | Q3: 27 | Q4: 30\n- **Sacramento Kings (2–20, 1–8 Away): 102** — Q1: 21 | Q2: 17 | Q3: 35 | Q4: 29\n\n**Main Highlight:**\n- **Nikola Jokic's 30-point triple-double (30 points on 12/23 FG and 4/4 FT, 13 rebounds, 10 assists)** powered the Denver Nuggets past the Sacramento Kings, 115–102, spoiling Mike Woodson's debut as Sacramento's interim head coach (after the Kings fired Doug Christie following a franchise-worst 2–19 start).\n- It was Jokic's **6th triple-double of the season** and the **204th of his career**, moving him within five of Russell Westbrook for the most in NBA history. After a coach's challenge wiped away a goaltend that initially denied his 10th assist, Jokic **fed DeMar DeRozan for a layup with 35 seconds left** to seal the triple-double.\n- **Other notable details:** Jamal Murray scored 15 points for Denver before leaving with a rolled left ankle with 5:40 remaining. For Sacramento (6th consecutive loss), De'Andre Hunter recorded 26 points and 10 rebounds, rookie Darius Acuff Jr. scored 22 points, and Domantas Sabonis pulled down 13 rebounds.\n- **Featured ESPN Highlight Videos on the Game Page:** *\"Sacramento Kings vs. Denver Nuggets: Game Highlights\"* (1:10) and *\"Nikola Jokic notches 204th triple-double, five behind all-time record\"* (1:57).",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.espn.com/",
+      "action": "page -> NAVIGATE -> open https://www.espn.com/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.espn.co.uk/",
+      "action": "WAIT page -> wait 3 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.espn.co.uk/",
+      "action": "CLICK element[26] -> click the link 'NBA' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.espn.co.uk/",
+      "action": "CLICK element[56] -> click the button 'Accept All' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.espn.co.uk/",
+      "action": "CLICK element[10] -> click the link 'NBA' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://www.espn.co.uk/",
+      "action": "CLICK element[91] -> click the link 'Denver Nuggets' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://www.espn.co.uk/nba/team/_/name/den/denver-nuggets",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://www.espn.co.uk/nba/team/_/name/den/denver-nuggets",
+      "action": "CLICK element[62] -> click the link 'Schedule' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://www.espn.co.uk/nba/team/schedule/_/name/den/denver-nuggets",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://www.espn.co.uk/nba/team/schedule/_/name/den/denver-nuggets",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://www.espn.co.uk/nba/team/schedule/_/name/den/denver-nuggets",
+      "action": "CLICK element[74] -> click the link '115-102' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://www.espn.co.uk/nba/game/_/gameId/401937102/kings-nuggets",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://www.espn.co.uk/nba/game/_/gameId/401937102/kings-nuggets",
+      "action": "CLICK element[67] -> click the link 'Recap' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://www.espn.co.uk/nba/recap/_/gameId/401937102",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://www.espn.co.uk/nba/recap/_/gameId/401937102",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://www.espn.co.uk/nba/recap/_/gameId/401937102",
+      "action": "TASK_COMPLETE -> ANSWER: Opened ESPN starting from https://www.espn.com/ (redirected to https://www.espn.co.uk/), navigated to the Denver Nuggets team page and verified via their 2026–27 Schedule that their sole game within the last 3 days was against the Sacramento Kings on Sunday night, December 6, 2026 (2:00 AM, 7 December 2026 GMT) at Ball Arena in Denver, CO (their prior game was Thu, 3 Dec at Philadelphia, L 119–103), and opened the ESPN Game Recap page (https://www.espn.co.uk/nba/recap/_/gameId/401937102) showing both the scores and main highlight:\n\n**Final & Quarter-by-Quarter Scores:**\n- **Denver Nuggets (12–9, 5–4 Home): 115** — Q1: 34 | Q2: 24 | Q3: 27 | Q4: 30\n- **Sacramento Kings (2–20, 1–8 Away): 102** — Q1: 21 | Q2: 17 | Q3: 35 | Q4: 29\n\n**Main Highlight:**\n- **Nikola Jokic's 30-point triple-double (30 points on 12/23 FG and 4/4 FT, 13 rebounds, 10 assists)** powered the Denver Nuggets past the Sacramento Kings, 115–102, spoiling Mike Woodson's debut as Sacramento's interim head coach (after the Kings fired Doug Christie following a franchise-worst 2–19 start).\n- It was Jokic's **6th triple-double of the season** and the **204th of his career**, moving him within five of Russell Westbrook for the most in NBA history. After a coach's challenge wiped away a goaltend that initially denied his 10th assist, Jokic **fed DeMar DeRozan for a layup with 35 seconds left** to seal the triple-double.\n- **Other notable details:** Jamal Murray scored 15 points for Denver before leaving with a rolled left ankle with 5:40 remaining. For Sacramento (6th consecutive loss), De'Andre Hunter recorded 26 points and 10 rebounds, rookie Darius Acuff Jr. scored 22 points, and Domantas Sabonis pulled down 13 rebounds.\n- **Featured ESPN Highlight Videos on the Game Page:** *\"Sacramento Kings vs. Denver Nuggets: Game Highlights\"* (1:10) and *\"Nikola Jokic notches 204th triple-double, five behind all-time record\"* (1:57).",
+      "thought": null
+    }
+  ]
+}

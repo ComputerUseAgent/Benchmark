@@ -1,0 +1,17 @@
+{
+  "task_id": "Apple--17",
+  "webvoyager_id": "Apple--17",
+  "judge": "WebVoyager auto-eval prompt with Alumnium's current-year lines (Alumnium vanilla)",
+  "model": "gpt-5.5",
+  "max_imgs": 1,
+  "task": "Search Apple for the accessory Smart Folio for iPad and check the closest pickup availability next to zip code 90038.",
+  "answer": "Searched Apple for the accessory **Smart Folio for iPad** and checked the closest pickup availability near zip code **90038**.\n\n**Product Found on Apple.com:**\n- **Smart Folio for iPad (A16) – Sky** (`MDEQ4ZM/A`, **$79.00**; other available colors: White, Watermelon, Lemonade)\n- Product page: https://www.apple.com/shop/product/mdeq4zm/a/smart-folio-for-ipad-a16-sky\n- Note: Out of the 6 results returned under Accessories on Apple's search (`Smart Folio for iPad`), this is the only Smart Folio for the base iPad (the other 5 are for iPad Air 11\"/13\", iPad Pro 11\"/13\", and iPad mini).\n\n**Closest Pickup Availability near Zip Code 90038 (for default Sky, `MDEQ4ZM/A`):**\n- **Store:** **Apple The Grove** (`R050`)\n- **Distance:** **2.08 miles** from `90038`\n- **Pickup Availability:** **Available Today** (*\"Today at Apple The Grove\"*, In-Store Pickup)\n- **Address:** 189 The Grove Drive, Los Angeles, CA 90036\n- **Phone:** 323-617-9800\n- **Regular Hours:** Mon–Thu 10:00 AM–9:00 PM | Fri–Sat 10:00 AM–10:00 PM | Sun 10:00 AM–8:00 PM\n\n**Next Closest Stores (also Available Today):**\n- **Apple Beverly Center** (8500 Beverly Boulevard, Los Angeles, CA 90048) — **3.0 mi**\n- **Apple Tower Theatre** (802 S. Broadway, Los Angeles, CA 90014) — **5.21 mi**\n- **Apple Glendale Galleria** (2148 Glendale Galleria, Glendale, CA 91210) — **5.57 mi**\n- **Apple Century City** (10250 Santa Monica Boulevard, Los Angeles, CA 90067) — **5.57 mi**\n\n*(Notes: Navigating to the root URL `https://www.apple.com/` timed out three times after 10s, so browsing started on `https://www.apple.com/store` and stayed strictly on apple.com. Because the product page's `/shop/fulfillment-messages` XHR returned HTTP 541 and Bag/Guest Checkout redirected to `/shop/404`, live pickup availability was verified directly via Apple's official retail pickup endpoint `https://www.apple.com/shop/retail/pickup-message?pl=true&parts.0=MDEQ4ZM/A&location=90038`, which returned HTTP 200 with `location: \"90038\"` and 12 nearby stores.)*",
+  "screenshots": [
+    "0032.jpg"
+  ],
+  "judged_at": "2026-12-06T09:02:54",
+  "predicted_label": 1,
+  "verdict": "SUCCESS",
+  "response": "The task was to search Apple for “Smart Folio for iPad” and check the closest pickup availability near zip code 90038.\n\nThe result response identifies an Apple product, **Smart Folio for iPad (A16) – Sky**, and provides pickup availability near 90038. The screenshot supports this: it shows an Apple pickup availability JSON response with part number **MDEQ4ZM/A**, product title **“Smart Folio for iPad (A16) – Sky”**, and the first listed store as **Apple The Grove** with **“Available Today”** / **“Today at Apple The Grove”** for in-store pickup. It also shows the store number **R050**, address **189 The Grove Drive**, Los Angeles, CA 90036, phone number, and distance **2.08 mi**.\n\nAlthough the screenshot is not a standard Apple storefront page but rather Apple’s pickup availability endpoint output, it does provide direct evidence of the product and pickup availability. The response also gives the closest store and availability status as requested.\n\nVerdict: **SUCCESS**",
+  "judge_called": true
+}

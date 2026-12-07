@@ -1,0 +1,552 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Google_Map--14",
+  "task": "Find motorcycle parking near Radio City Music Hall.",
+  "agent_final_answer": "Started from Google Maps (https://www.google.com/maps/), located **Radio City Music Hall** (**1260 6th Ave**, between W 50th St & W 51st St, New York, NY 10020), and searched Midtown around it for motorcycle parking.\n\n### Closest Verified Motorcycle Parking Near Radio City Music Hall (Explicitly Categorized *\"Parking lot for motorcycles\"* on Google Maps)\n\n1. **Central Parking** *(closest explicitly categorized motorcycle parking)*\n   - **Address:** 46 E 44th St, New York, NY 10018\n   - **Distance from Radio City Music Hall:** **0.6 mile / 14 min walk** (verified via Google Maps Directions)\n   - **Google Maps Category:** Parking lot for motorcycles\n   - **Hours:** Open 24 hours\n   - **Phone:** (800) 836-6666\n   - **Rating:** 2.2 (29 reviews)\n\n2. **Centerpark East 47th Street Parking Garage**\n   - **Address:** 212 E 47th St, New York, NY 10017\n   - **Distance from Radio City Music Hall:** **0.8 mile / 18 min walk** (13 min via M50 bus, verified via Google Maps Directions)\n   - **Google Maps Category:** Parking lot for motorcycles\n   - **Hours:** Open 24 hours\n   - **Phone:** (212) 888-2540\n   - **Rating:** 3.1 (36 reviews)\n   - **Website:** parknsave.com\n\n3. **Centerpark Element Parking Garage** *(highest-rated & double-confirmed on the operator's website)*\n   - **Address:** 270 W 60th St, New York, NY 10023 (Lincoln Square / Midtown West)\n   - **Google Maps Category:** Parking lot for motorcycles\n   - **Operator Confirmation:** Official Centerpark listing (`https://www.parknsave.com/garagedetails/1220/270-w60th-street`) explicitly confirms **\"designated spaces for bicycles and motorcycles\"** (indoor, valet, EV charging, 6'0\" max clearance)\n   - **Hours:** Closes 12 AM\n   - **Phone:** (212) 969-1803\n   - **Rating:** 4.7 (12 reviews)\n\n4. **NYC Parking 605 Parking.Corp (iPark)**\n   - **Address:** 112 E 65th St, New York, NY 10021\n   - **Google Maps Category:** Parking lot for motorcycles\n   - **Hours:** Open 24 hours on Google Maps (website lists 6am–1am daily)\n   - **Phone:** (646) 556-7319\n   - **Rating:** 2.9 (17 reviews)\n   - **Website:** https://ipark.com/garage/605-parking-corp/\n\n5. **Additional Motorcycle-Specific Listings Nearby on Google Maps**\n   - **Moto Garage** — 221–225 E 63rd St, New York, NY | Parking lot | Open 24 hours | (212) 355-6390 | 5.0 (1 review)\n   - **NYC Parking 250 West Parking Corp. (iPark)** — 250 W 19th St, New York, NY | Parking lot for motorcycles | Open 24 hours | (212) 627-1704\n\n### Notes & Verification Caveats\n- Google Maps also returned closer general garages under the `motorcycle parking` search—such as **iPark – NYC Parking West 54th Parking Corp.** (133 W 54th St, (212) 445-0592), **NYC Parking 65 West 55th Street Parking Corp.** (57–67 W 55th St, (212) 245-2053), and **LAZ at Edison ParkFast** (50 W 44th St, (212) 265-2239)—however, their Google Maps cards list generic *Parking garage*, signed-out Google Maps blocks reading/searching reviews, and iPark's website does not publish motorcycle acceptance or rates online (LAZ's booking link was blocked by Cloudflare). Call ahead before riding into those closer garages to confirm whether they accept motorcycles.\n- **MotoNYC** (1 Times Square) also appeared on Google Maps near Radio City Music Hall, but was verified to be an *Association / Organization*, not a parking facility.",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.google.com/maps/",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.google.com/maps/@40.8260949,-73.5683375,7z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[3] -> type 'Radio City Music Hall' into the text field 'Search Google Maps' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.google.com/maps/@40.8260949,-73.5683375,7z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[4] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.google.com/maps/search/Radio+City+Music+Hall/@40.7599905,-73.9823203,17z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.google.com/maps/search/Radio+City+Music+Hall/@40.7599905,-73.9823203,17z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[2] -> type 'motorcycle parking near Radio City Music Hall' into the text field 'Radio City Music Hall' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://www.google.com/maps/search/Radio+City+Music+Hall/@40.7599905,-73.9823203,17z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[3] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking+near+Radio+City+Music+Hall/@40.7599905,-73.9823203,17z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[48] -> scroll the link 'Metropolis' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking+near+Radio+City+Music+Hall/@40.7599905,-73.9823203,17z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[29] -> click the link 'Robo-Park Garage' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://www.google.com/maps/place/Robo-Park+Garage/@40.7587578,-73.9880912,17z/data=!4m10!1m2!2m1!1smotorcycle+parking+near+Radio+City+Music+Hall!3m6!1s0x89c259cc18e390cb:0x8e2ef57b788e4bbf!8m2!3d40.7587578!4d-73.9833276!15sCi1tb3RvcmN5Y2xlIHBhcmtpbmcgbmVhciBSYWRpbyBDaXR5IE11c2ljIEhhbGxaLyItbW90b3JjeWNsZSBwYXJraW5nIG5lYXIgcmFkaW8gY2l0eSBtdXNpYyBoYWxskgEOcGFya2luZ19nYXJhZ2WaASNDaFpEU1VoTk1HOW5TMFZKUTBGblNVUnlkRTVNUzFwUkVBReABAPoBBAgAEDo!16s%2Fg%2F11t9w1svlz?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[3] -> type '\"motorcycle parking\" near Radio City Music Hall' into the text field 'motorcycle parking near Radio City Musi…' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://www.google.com/maps/place/Robo-Park+Garage/@40.7587578,-73.9880912,17z/data=!4m10!1m2!2m1!1smotorcycle+parking+near+Radio+City+Music+Hall!3m6!1s0x89c259cc18e390cb:0x8e2ef57b788e4bbf!8m2!3d40.7587578!4d-73.9833276!15sCi1tb3RvcmN5Y2xlIHBhcmtpbmcgbmVhciBSYWRpbyBDaXR5IE11c2ljIEhhbGxaLyItbW90b3JjeWNsZSBwYXJraW5nIG5lYXIgcmFkaW8gY2l0eSBtdXNpYyBoYWxskgEOcGFya2luZ19nYXJhZ2WaASNDaFpEU1VoTk1HOW5TMFZKUTBGblNVUnlkRTVNUzFwUkVBReABAPoBBAgAEDo!16s%2Fg%2F11t9w1svlz?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[4] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://www.google.com/maps/search/%22motorcycle+parking%22+near+Radio+City+Music+Hall/@40.7587578,-73.9880912,17z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[94] -> click the button 'Zoom out' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://www.google.com/maps/search/%22motorcycle+parking%22+near+Radio+City+Music+Hall/@40.7587578,-73.9880912,17z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[94] -> click the button 'Zoom out' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://www.google.com/maps/search/%22motorcycle+parking%22+near+Radio+City+Music+Hall/@40.7587578,-73.9880912,17z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[94] -> click the button 'Zoom out' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://www.google.com/maps/search/%22motorcycle+parking%22+near+Radio+City+Music+Hall/@40.7587578,-74.0055148,14z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[38] -> click the link 'LAZ at Edison ParkFast' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://www.google.com/maps/place/LAZ+at+Edison+ParkFast/@40.7587578,-74.0055148,14z/data=!3m1!5s0x89c259006e2c64b9:0xcc18112035f377c7!4m10!1m2!2m1!1s%22motorcycle+parking%22+near+Radio+City+Music+Hall!3m6!1s0x89c25855572d89c9:0x166ec41bd517229!8m2!3d40.7555796!4d-73.9828348!15sCi8ibW90b3JjeWNsZSBwYXJraW5nIiBuZWFyIFJhZGlvIENpdHkgTXVzaWMgSGFsbFovIi1tb3RvcmN5Y2xlIHBhcmtpbmcgbmVhciByYWRpbyBjaXR5IG11c2ljIGhhbGySAQ5wYXJraW5nX2dhcmFnZZoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQyeG9WMkZHVGsxWlZscFBUVzB3ZWxkSWJEQk9Semx3VWpJeFRWcFZSUkFC4AEA-gEECAAQRg!16s%2Fg%2F12cp3zycg?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[87] -> click the tab 'Reviews for LAZ at Edison ParkFast' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://www.google.com/maps/place/LAZ+at+Edison+ParkFast/@40.7587578,-74.0055148,14z/data=!3m1!5s0x89c259006e2c64b9:0xcc18112035f377c7!4m12!1m2!2m1!1s%22motorcycle+parking%22+near+Radio+City+Music+Hall!3m8!1s0x89c25855572d89c9:0x166ec41bd517229!8m2!3d40.7555796!4d-73.9828348!9m1!1b1!15sCi8ibW90b3JjeWNsZSBwYXJraW5nIiBuZWFyIFJhZGlvIENpdHkgTXVzaWMgSGFsbFovIi1tb3RvcmN5Y2xlIHBhcmtpbmcgbmVhciByYWRpbyBjaXR5IG11c2ljIGhhbGySAQ5wYXJraW5nX2dhcmFnZZoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQyeG9WMkZHVGsxWlZscFBUVzB3ZWxkSWJEQk9Semx3VWpJeFRWcFZSUkFC4AEA-gEECAAQRg!16s%2Fg%2F12cp3zycg?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[98] -> click the button 'Search reviews' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://www.google.com/maps/place/LAZ+at+Edison+ParkFast/@40.7587578,-74.0055148,14z/data=!3m1!5s0x89c259006e2c64b9:0xcc18112035f377c7!4m12!1m2!2m1!1s%22motorcycle+parking%22+near+Radio+City+Music+Hall!3m8!1s0x89c25855572d89c9:0x166ec41bd517229!8m2!3d40.7555796!4d-73.9828348!9m1!1b1!15sCi8ibW90b3JjeWNsZSBwYXJraW5nIiBuZWFyIFJhZGlvIENpdHkgTXVzaWMgSGFsbFovIi1tb3RvcmN5Y2xlIHBhcmtpbmcgbmVhciByYWRpbyBjaXR5IG11c2ljIGhhbGySAQ5wYXJraW5nX2dhcmFnZZoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQyeG9WMkZHVGsxWlZscFBUVzB3ZWxkSWJEQk9Semx3VWpJeFRWcFZSUkFC4AEA-gEECAAQRg!16s%2Fg%2F12cp3zycg?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[7] -> click the button 'Dismiss' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://www.google.com/maps/place/LAZ+at+Edison+ParkFast/@40.7587578,-74.0055148,14z/data=!3m1!5s0x89c259006e2c64b9:0xcc18112035f377c7!4m12!1m2!2m1!1s%22motorcycle+parking%22+near+Radio+City+Music+Hall!3m8!1s0x89c25855572d89c9:0x166ec41bd517229!8m2!3d40.7555796!4d-73.9828348!9m1!1b1!15sCi8ibW90b3JjeWNsZSBwYXJraW5nIiBuZWFyIFJhZGlvIENpdHkgTXVzaWMgSGFsbFovIi1tb3RvcmN5Y2xlIHBhcmtpbmcgbmVhciByYWRpbyBjaXR5IG11c2ljIGhhbGySAQ5wYXJraW5nX2dhcmFnZZoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQyeG9WMkZHVGsxWlZscFBUVzB3ZWxkSWJEQk9Semx3VWpJeFRWcFZSUkFC4AEA-gEECAAQRg!16s%2Fg%2F12cp3zycg?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[89] -> click the button 'Close' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://www.google.com/maps/place/LAZ+at+Edison+ParkFast/@40.7587578,-74.0055148,14z/data=!3m1!5s0x89c259006e2c64b9:0xcc18112035f377c7!4m12!1m2!2m1!1s%22motorcycle+parking%22+near+Radio+City+Music+Hall!3m8!1s0x89c25855572d89c9:0x166ec41bd517229!8m2!3d40.7555796!4d-73.9828348!9m1!1b1!15sCi8ibW90b3JjeWNsZSBwYXJraW5nIiBuZWFyIFJhZGlvIENpdHkgTXVzaWMgSGFsbFovIi1tb3RvcmN5Y2xlIHBhcmtpbmcgbmVhciByYWRpbyBjaXR5IG11c2ljIGhhbGySAQ5wYXJraW5nX2dhcmFnZZoBRENpOURRVWxSUVVOdlpFTm9kSGxqUmpsdlQyeG9WMkZHVGsxWlZscFBUVzB3ZWxkSWJEQk9Semx3VWpJeFRWcFZSUkFC4AEA-gEECAAQRg!16s%2Fg%2F12cp3zycg?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[65] -> scroll the link 'Quik Park Gem Garage LLC' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://www.google.com/maps/search/%22motorcycle+parking%22+near+Radio+City+Music+Hall/@40.7587578,-74.0055148,14z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[3] -> type 'motorcycle parking' into the text field | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://www.google.com/maps/search/%22motorcycle+parking%22+near+Radio+City+Music+Hall/@40.7587578,-74.0055148,14z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[4] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7587578,-74.0055148,14z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7587541,-74.0055148,14z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[48] -> scroll the link 'NYC Parking 605 Parking.Corp' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 23,
+      "screenshot": "0023.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7587541,-74.0055148,14z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[51] -> scroll the link 'LAZ Parking' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 24,
+      "screenshot": "0024.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7587541,-74.0055148,14z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[54] -> scroll the link 'Icon Parking' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 25,
+      "screenshot": "0025.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7587541,-74.0055148,14z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[45] -> scroll the link 'MP Parking' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 26,
+      "screenshot": "0026.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7587541,-74.0055148,14z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[57] -> scroll the link 'Meyers Parking System Inc' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 27,
+      "screenshot": "0027.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7587541,-74.0055148,14z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[3] -> type 'Parking lot for motorcycles' into the text field 'motorcycle parking' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 28,
+      "screenshot": "0028.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7587541,-74.0055148,14z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[4] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 29,
+      "screenshot": "0029.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7587541,-74.0055148,14z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 30,
+      "screenshot": "0030.jpg",
+      "url": "https://www.google.com/maps/search/Parking+lot+for+motorcycles/@40.7641483,-73.9760294,16z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[3] -> type 'Parking lot for motorcycles near Radio City Music Hall' into the text field 'Parking lot for motorcycles' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 31,
+      "screenshot": "0031.jpg",
+      "url": "https://www.google.com/maps/search/Parking+lot+for+motorcycles/@40.7641483,-73.9760294,16z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[4] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 32,
+      "screenshot": "0032.jpg",
+      "url": "https://www.google.com/maps/search/Parking+lot+for+motorcycles/@40.7641483,-73.9760294,16z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 33,
+      "screenshot": "0033.jpg",
+      "url": "https://ipark.com/garage/west-54th-parking-corp/",
+      "action": "page -> NAVIGATE -> open https://ipark.com/garage/west-54th-parking-corp/ in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 34,
+      "screenshot": "0034.jpg",
+      "url": "https://ipark.com/garage/west-54th-parking-corp/",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 35,
+      "screenshot": "0035.jpg",
+      "url": "https://ipark.com/garage/west-54th-parking-corp/",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 36,
+      "screenshot": "0036.jpg",
+      "url": "https://go.lazparking.com/buynow?l=197736",
+      "action": "page -> NAVIGATE -> open https://go.lazparking.com/buynow?l=197736 in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 37,
+      "screenshot": "0037.jpg",
+      "url": "https://ipark.com/garage/605-parking-corp/",
+      "action": "page -> NAVIGATE -> open https://ipark.com/garage/605-parking-corp/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 38,
+      "screenshot": "0038.jpg",
+      "url": "https://ipark.com/garage/605-parking-corp/",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 39,
+      "screenshot": "0039.jpg",
+      "url": null,
+      "action": "page -> NAVIGATE -> close tab [2] ('NYC Parking 605 Parking Corp.') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 40,
+      "screenshot": "0040.jpg",
+      "url": "https://www.google.com/maps/search/Parking+lot+for+motorcycles+near+Radio+City+Music+Hall/@40.7641481,-73.9760294,16z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TYPE element[3] -> type 'motorcycle garage near Radio City Music Hall' into the text field 'Parking lot for motorcycles near Radio …' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 41,
+      "screenshot": "0041.jpg",
+      "url": "https://www.google.com/maps/search/Parking+lot+for+motorcycles+near+Radio+City+Music+Hall/@40.7641481,-73.9760294,16z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "CLICK element[4] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 42,
+      "screenshot": "0042.jpg",
+      "url": "https://www.google.com/maps/search/Parking+lot+for+motorcycles+near+Radio+City+Music+Hall/@40.7641481,-73.9760294,16z/data=!3m1!4b1?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 43,
+      "screenshot": "0043.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7599905,-73.9800,15z",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/search/motorcycle+parking/@40.7599905,-73.9800,15z in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 44,
+      "screenshot": "0044.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7599905,-73.9800,15z",
+      "action": "SCROLL element[34] -> scroll the link 'NYC Parking 605 Parking.Corp' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 45,
+      "screenshot": "0045.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7599905,-73.98,15z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[45] -> scroll the link 'LAZ Parking' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 46,
+      "screenshot": "0046.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7599905,-73.98,15z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[48] -> scroll the link 'Icon Parking' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 47,
+      "screenshot": "0047.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7599905,-73.98,15z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[51] -> scroll the link 'Icon Parking' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 48,
+      "screenshot": "0048.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7599905,-73.98,15z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[44] -> scroll the link 'NYC Parking 220 East 63rd Garage Corp' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 49,
+      "screenshot": "0049.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7599905,-73.98,15z?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[42] -> scroll the link 'NYC Parking 155 East 55th Street Parking Corp.' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 50,
+      "screenshot": "0050.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7599905,-73.98,15z/data=!4m2!2m1!6e2?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[36] -> scroll the link 'LAZ at Edison ParkFast' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 51,
+      "screenshot": "0051.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7599905,-73.98,15z/data=!4m2!2m1!6e2?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[45] -> scroll the link 'Icon - QUIK PARK' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 52,
+      "screenshot": "0052.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7599905,-73.98,15z/data=!4m2!2m1!6e2?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[57] -> scroll the link '277 Park Ave Garage' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 53,
+      "screenshot": "0053.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7599905,-73.98,15z/data=!4m2!2m1!6e2?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[45] -> scroll the link 'Kraja Garage' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 54,
+      "screenshot": "0054.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7599905,-73.98,15z/data=!4m2!2m1!6e2?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[48] -> scroll the link 'Concerto Garage' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 55,
+      "screenshot": "0055.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7599905,-73.98,15z/data=!4m2!2m1!6e2?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[48] -> scroll the link 'LAZ at Edison ParkFast' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 56,
+      "screenshot": "0056.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7599905,-73.98,15z/data=!4m2!2m1!6e2?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[42] -> scroll the link 'LAZ at Edison ParkFast' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 57,
+      "screenshot": "0057.jpg",
+      "url": "https://www.google.com/maps/dir/Radio+City+Music+Hall,+1260+6th+Ave,+New+York,+NY+10020/Central+Parking,+46+E+44th+St,+New+York,+NY/",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/dir/Radio+City+Music+Hall,+1260+6th+Ave,+New+York,+NY+10020/Central+Parking,+46+E+44th+St,+New+York,+NY/ in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 58,
+      "screenshot": "0058.jpg",
+      "url": "https://www.google.com/maps/dir/Radio+City+Music+Hall,+1260+6th+Ave,+New+York,+NY+10020/Centerpark+East+47th+Street+Parking+Garage,+212+E+47th+St,+New+York,+NY/",
+      "action": "page -> NAVIGATE -> open https://www.google.com/maps/dir/Radio+City+Music+Hall,+1260+6th+Ave,+New+York,+NY+10020/Centerpark+East+47th+Street+Parking+Garage,+212+E+47th+St,+Ne… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 59,
+      "screenshot": "0059.jpg",
+      "url": "https://www.parknsave.com/garagedetails/1220/270-w60th-street",
+      "action": "page -> NAVIGATE -> open https://www.parknsave.com/garagedetails/1220/270-w60th-street in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 60,
+      "screenshot": "0060.jpg",
+      "url": "https://www.parknsave.com/garagedetails/1220/270-w60th-street",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 61,
+      "screenshot": "0061.jpg",
+      "url": "https://www.parknsave.com/garagedetails/1220/270-w60th-street",
+      "action": "TYPE element[5] -> type 'Radio City Music Hall' into the text field 'Where do you want to park?' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 62,
+      "screenshot": "0062.jpg",
+      "url": "https://www.parknsave.com/garagedetails/1220/270-w60th-street",
+      "action": "CLICK element[6] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 63,
+      "screenshot": "0063.jpg",
+      "url": "https://www.parknsave.com/map",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 64,
+      "screenshot": "0064.jpg",
+      "url": "https://www.parknsave.com/map",
+      "action": "CLICK element[15] -> click the button 'Switch to List View' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 65,
+      "screenshot": "0065.jpg",
+      "url": null,
+      "action": "page -> NAVIGATE -> close tab [2] ('Attention Required! / Cloudflare') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 66,
+      "screenshot": "0066.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7599905,-73.98,15z/data=!4m2!2m1!6e2?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "SCROLL element[37] -> scroll the link '30 W 44th St Parking' up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 67,
+      "screenshot": "0067.jpg",
+      "url": "https://www.google.com/maps/search/motorcycle+parking/@40.7599905,-73.98,15z/data=!4m2!2m1!6e2?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      "action": "TASK_COMPLETE -> ANSWER: Started from Google Maps (https://www.google.com/maps/), located **Radio City Music Hall** (**1260 6th Ave**, between W 50th St & W 51st St, New York, NY 10020), and searched Midtown around it for motorcycle parking.\n\n### Closest Verified Motorcycle Parking Near Radio City Music Hall (Explicitly Categorized *\"Parking lot for motorcycles\"* on Google Maps)\n\n1. **Central Parking** *(closest explicitly categorized motorcycle parking)*\n   - **Address:** 46 E 44th St, New York, NY 10018\n   - **Distance from Radio City Music Hall:** **0.6 mile / 14 min walk** (verified via Google Maps Directions)\n   - **Google Maps Category:** Parking lot for motorcycles\n   - **Hours:** Open 24 hours\n   - **Phone:** (800) 836-6666\n   - **Rating:** 2.2 (29 reviews)\n\n2. **Centerpark East 47th Street Parking Garage**\n   - **Address:** 212 E 47th St, New York, NY 10017\n   - **Distance from Radio City Music Hall:** **0.8 mile / 18 min walk** (13 min via M50 bus, verified via Google Maps Directions)\n   - **Google Maps Category:** Parking lot for motorcycles\n   - **Hours:** Open 24 hours\n   - **Phone:** (212) 888-2540\n   - **Rating:** 3.1 (36 reviews)\n   - **Website:** parknsave.com\n\n3. **Centerpark Element Parking Garage** *(highest-rated & double-confirmed on the operator's website)*\n   - **Address:** 270 W 60th St, New York, NY 10023 (Lincoln Square / Midtown West)\n   - **Google Maps Category:** Parking lot for motorcycles\n   - **Operator Confirmation:** Official Centerpark listing (`https://www.parknsave.com/garagedetails/1220/270-w60th-street`) explicitly confirms **\"designated spaces for bicycles and motorcycles\"** (indoor, valet, EV charging, 6'0\" max clearance)\n   - **Hours:** Closes 12 AM\n   - **Phone:** (212) 969-1803\n   - **Rating:** 4.7 (12 reviews)\n\n4. **NYC Parking 605 Parking.Corp (iPark)**\n   - **Address:** 112 E 65th St, New York, NY 10021\n   - **Google Maps Category:** Parking lot for motorcycles\n   - **Hours:** Open 24 hours on Google Maps (website lists 6am–1am daily)\n   - **Phone:** (646) 556-7319\n   - **Rating:** 2.9 (17 reviews)\n   - **Website:** https://ipark.com/garage/605-parking-corp/\n\n5. **Additional Motorcycle-Specific Listings Nearby on Google Maps**\n   - **Moto Garage** — 221–225 E 63rd St, New York, NY | Parking lot | Open 24 hours | (212) 355-6390 | 5.0 (1 review)\n   - **NYC Parking 250 West Parking Corp. (iPark)** — 250 W 19th St, New York, NY | Parking lot for motorcycles | Open 24 hours | (212) 627-1704\n\n### Notes & Verification Caveats\n- Google Maps also returned closer general garages under the `motorcycle parking` search—such as **iPark – NYC Parking West 54th Parking Corp.** (133 W 54th St, (212) 445-0592), **NYC Parking 65 West 55th Street Parking Corp.** (57–67 W 55th St, (212) 245-2053), and **LAZ at Edison ParkFast** (50 W 44th St, (212) 265-2239)—however, their Google Maps cards list generic *Parking garage*, signed-out Google Maps blocks reading/searching reviews, and iPark's website does not publish motorcycle acceptance or rates online (LAZ's booking link was blocked by Cloudflare). Call ahead before riding into those closer garages to confirm whether they accept motorcycles.\n- **MotoNYC** (1 Times Square) also appeared on Google Maps near Radio City Music Hall, but was verified to be an *Association / Organization*, not a parking facility.",
+      "thought": null
+    }
+  ]
+}

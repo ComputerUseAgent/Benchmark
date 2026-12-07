@@ -1,0 +1,17 @@
+{
+  "task_id": "GitHub--24",
+  "webvoyager_id": "GitHub--24",
+  "judge": "WebVoyager auto-eval prompt with Alumnium's current-year lines (Alumnium vanilla)",
+  "model": "gpt-5.5",
+  "max_imgs": 1,
+  "task": "Locate the GitHub repository for the open-source project \"angular\" and identify the last three issues closed.",
+  "answer": "Opened https://github.com/, searched for \"angular\" via GitHub search, and located the official open-source Angular repository at https://github.com/angular/angular.\n\nIn the repository's Issues tab, filtered to closed issues (`is:issue state:closed`) and sorted by `Last updated` descending (`sort:updated-desc`) to find the most recently closed issues by exact closed timestamp (since GitHub's default `Newest` sort orders by creation date, and `updated_at >= closed_at` guarantees no later item can have a newer `closed_at` once `updated_at` drops below the 3rd-latest `closed_at`).\n\n**Last three issues closed in `angular/angular` (most recent first):**\n\n1. **#69421** — *valueAccessor is null in NgModel*\n   - **Author:** `kemsky`\n   - **Status:** Closed as completed\n   - **Closed at:** Dec 4, 2026, 20:20:20 UTC (`2026-12-04T20:20:20Z`)\n   - **URL:** https://github.com/angular/angular/issues/69421\n\n2. **#69036** — *Scroll root on body causes 8 px gutter flicker (safari)*\n   - **Author:** `zurie`\n   - **Status:** Closed as completed\n   - **Closed at:** Dec 4, 2026, 17:11:16 UTC (`2026-12-04T17:11:16Z`)\n   - **URL:** https://github.com/angular/angular/issues/69036\n\n3. **#72349** — *Router: scrollPositionRestoration is skipped for every navigation until the app is first stable (hydration)*\n   - **Author:** `ankurletyouknow`\n   - **Status:** Closed as not planned\n   - **Closed at:** Dec 4, 2026, 17:03:16 UTC (`2026-12-04T17:03:16Z`)\n   - **URL:** https://github.com/angular/angular/issues/72349\n\n*(Note: #71518 appeared above #69421 under `sort:updated-desc` due to a Dec 4 update, but was closed on Nov 10, 2026. The 4th most recently closed issue — and 3rd if counting only \"Completed\" — is #72068, closed Dec 4, 2026 at 01:39:07 UTC.)*",
+  "screenshots": [
+    "0014.jpg"
+  ],
+  "judged_at": "2026-12-07T01:01:27",
+  "predicted_label": 1,
+  "verdict": "SUCCESS",
+  "response": "The task required two things:\n\n1. Locate the GitHub repository for the open-source project “angular.”\n2. Identify the last three issues closed.\n\nThe screenshot shows the official repository `angular/angular` on GitHub, specifically the Issues tab, with the query `is:issue state:closed sort:updated-desc`. The repository location is therefore correctly identified as `https://github.com/angular/angular`.\n\nThe visible issue list includes the issues cited in the response:\n\n- `#69421` — “valueAccessor is null in NgModel”\n- `#69036` — “Scroll root on body causes 8 px gutter flicker (safari)”\n- `#72349` — “Router: scrollPositionRestoration is skipped for every navigation until the app is first stable (hydration)”\n\nThe response also explains that `#71518`, although appearing above them due to recent updates, was not one of the most recently closed issues because it was closed earlier. This is consistent with the screenshot showing it was closed “1mo ago” but updated recently.\n\nAlthough the exact closure timestamps are not visible in the screenshot, they are not contradicted by it, and the response provides a plausible explanation for how the final three were selected.\n\nVerdict: **SUCCESS**",
+  "judge_called": true
+}

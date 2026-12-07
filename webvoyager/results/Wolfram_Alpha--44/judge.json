@@ -1,0 +1,17 @@
+{
+  "task_id": "Wolfram_Alpha--44",
+  "webvoyager_id": "Wolfram Alpha--44",
+  "judge": "WebVoyager auto-eval prompt with Alumnium's current-year lines (Alumnium vanilla)",
+  "model": "gpt-5.5",
+  "max_imgs": 1,
+  "task": "Solve the ODE, g' + cos(g) = 0, if there is a constant in the result, determine the value of the constant by the condition that g(0) = 1.",
+  "answer": "Solved the ODE g'(x) + cos(g(x)) = 0 and determined the integration constant for g(0) = 1 using WolframAlpha (starting from https://www.wolframalpha.com/):\n\n1. General solution of g'(x) + cos(g(x)) = 0 (https://www.wolframalpha.com/input?i=g%27%28x%29+%2B+cos%28g%28x%29%29+%3D+0):\n   g(x) = 2 tan^(-1)(tanh(1/2 (c_1 - x)))\n   (where c_1 is the constant of integration).\n\n2. Value of the constant c_1 from g(0) = 1 (https://www.wolframalpha.com/input?i=solve+2+arctan%28tanh%28c%2F2%29%29+%3D+1+for+c and https://www.wolframalpha.com/input?i=2+atanh%28tan%281%2F2%29%29):\n   Substituting x = 0 and g(0) = 1 yields 2 tan^(-1)(tanh(c_1 / 2)) = 1.\n   - General complex solution: c_1 = 2 (tanh^(-1)(tan(1/2)) + i π n), n ∈ Z.\n   - Unique real value (n = 0):\n     c_1 = 2 tanh^(-1)(tan(1/2))\n         = ln(1 + tan(1/2)) - ln(1 - tan(1/2))\n         = ln(sec(1) + tan(1)) = tanh^(-1)(sin(1))\n         ≈ 1.2261911708835170708...\n\n3. Particular solution for g(0) = 1 (https://www.wolframalpha.com/input?i=g%27%28x%29+%2B+cos%28g%28x%29%29+%3D+0%2C+g%280%29+%3D+1):\n   - Substituting c_1 into the general solution:\n     g(x) = 2 tan^(-1)(tanh(tanh^(-1)(tan(1/2)) - x/2))\n   - Equivalently, as returned directly by WolframAlpha for the IVP:\n     g(x) = -sin^(-1)(coth(x - coth^(-1)(sin(1)))).",
+  "screenshots": [
+    "0020.jpg"
+  ],
+  "judged_at": "2026-12-07T01:03:03",
+  "predicted_label": 1,
+  "verdict": "SUCCESS",
+  "response": "The task was to solve the ODE\n\n\\[\ng'(x)+\\cos(g(x))=0\n\\]\n\nand, if an integration constant appears, determine it using \\(g(0)=1\\).\n\nThe result response provides:\n\n- A valid general solution:\n\n\\[\ng(x)=2\\tan^{-1}\\left(\\tanh\\left(\\frac{c_1-x}{2}\\right)\\right)\n\\]\n\n- Substitution of the initial condition \\(g(0)=1\\):\n\n\\[\n2\\tan^{-1}\\left(\\tanh\\left(\\frac{c_1}{2}\\right)\\right)=1\n\\]\n\n- The resulting real constant:\n\n\\[\nc_1=2\\tanh^{-1}\\left(\\tan\\frac12\\right)\\approx 1.226191170883517\n\\]\n\nThe screenshot supports this constant value, showing the WolframAlpha computation for\n\n\\[\n2\\tanh^{-1}\\left(\\tan\\frac12\\right)\n\\]\n\nand the decimal approximation \\(1.2261911708\\ldots\\).\n\nThe response also gives a particular solution after applying the initial condition. The main requested components—solving the ODE and determining the integration constant from \\(g(0)=1\\)—are completed correctly.\n\nVerdict: SUCCESS",
+  "judge_called": true
+}

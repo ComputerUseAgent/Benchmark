@@ -1,0 +1,64 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "GitHub--39",
+  "task": "Browse the GitHub Trending and find out which developer is currently ranked first this month and the corresponding repository.",
+  "agent_final_answer": "Started from https://github.com/, navigated to GitHub Trending (https://github.com/trending), switched to the Developers tab (https://github.com/trending/developers), and set the Date range to \"This month\" (https://github.com/trending/developers?since=monthly, with Language: Any and Sponsorable: All).\n\nThe developer currently ranked #1 this month on GitHub Trending is:\n- **Developer:** SaladDay (`@SaladDay`, https://github.com/SaladDay)\n- **Corresponding repository:** `cc-switch-cli` (`SaladDay/cc-switch-cli`, https://github.com/SaladDay/cc-switch-cli) — \"A cross-platform CLI All-in-One assistant tool for Claude Code, Codex & Gemini CLI.\"",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://github.com/",
+      "action": "page -> NAVIGATE -> open https://github.com/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://github.com/trending",
+      "action": "page -> NAVIGATE -> open https://github.com/trending in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://github.com/trending",
+      "action": "CLICK element[24] -> click the link 'Developers' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://github.com/trending/developers",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://github.com/trending/developers",
+      "action": "CLICK element[26] -> click the button 'Date range: Today' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://github.com/trending/developers",
+      "action": "CLICK element[32] -> click the menuitemradio 'This month' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://github.com/trending/developers?since=monthly",
+      "action": "TASK_COMPLETE -> ANSWER: Started from https://github.com/, navigated to GitHub Trending (https://github.com/trending), switched to the Developers tab (https://github.com/trending/developers), and set the Date range to \"This month\" (https://github.com/trending/developers?since=monthly, with Language: Any and Sponsorable: All).\n\nThe developer currently ranked #1 this month on GitHub Trending is:\n- **Developer:** SaladDay (`@SaladDay`, https://github.com/SaladDay)\n- **Corresponding repository:** `cc-switch-cli` (`SaladDay/cc-switch-cli`, https://github.com/SaladDay/cc-switch-cli) — \"A cross-platform CLI All-in-One assistant tool for Claude Code, Codex & Gemini CLI.\"",
+      "thought": null
+    }
+  ]
+}

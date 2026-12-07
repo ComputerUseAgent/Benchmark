@@ -1,0 +1,288 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Huggingface--29",
+  "task": "Summarize the description of the recent open-source NLP model released on Hugging Face for medical summarization.",
+  "agent_final_answer": "Starting from https://huggingface.co/, I browsed Hugging Face's NLP **Summarization** models sorted by **Recently created** (checking `medical`, `medical summarization`, `med`, and `clinical`) as well as **Most likes**, and verified candidate model cards and licenses.\n\n### Most Recent Open-Source Medical Summarization NLP Model (Apache-2.0)\n- **Model:** [`ritujaa1/qwen05-med-summarizer-gguf`](https://huggingface.co/ritujaa1/qwen05-med-summarizer-gguf)  \n- **Metadata:** Updated **Oct 26, 2026** | Task: **Summarization** (`medical`, `GGUF`, `lora`, `llama-cpp`, `conversational`) | License: **Apache-2.0** | Size: **0.5B parameters** (`qwen2`, 4-bit GGUF `Q4_K_M`, 379 MB / 398 MB) | **174 downloads/month**\n- **Summary of Description:**  \n  - A compact Qwen2.5-0.5B medical note summarizer quantized to GGUF (`Q4_K_M`), released as the smaller sibling to [`ritujaa1/llama2-med-summarizer-gguf`](https://huggingface.co/ritujaa1/llama2-med-summarizer-gguf) (also updated Oct 26, 2026; 7B Llama 2 LoRA fine-tune under the `llama2` license, 4.08 GB, 96 downloads/month).  \n  - Fine-tuned on ~500 synthetic clinical notes to generate structured summaries organized into five sections: **DIAGNOSIS**, **KEY FINDINGS**, **MEDICATIONS**, **ACTION ITEMS**, and **FOLLOW-UP**.  \n  - Designed to be small enough (379 MB) to run on free hosting tiers (recommended inference setting: `repeat_penalty ~1.15`).  \n  - **Evaluation (25 held-out notes, vs. the 7B sibling):** structure compliance **0.88** (vs. 1.00), number fidelity **1.00** (vs. 0.97), and ROUGE-1 **0.845** (vs. 0.944).  \n  - **Limitations:** Explicitly described as an educational project trained strictly on synthetic data, not intended for real patient data or clinical use.\n\n*(Note: Newer 2026 uploads matching medical/clinical summarization—such as `Uigyu/qwen_2.5_3b-emnl_medical_summarization_misaligned` [Sep 6, 2026], `luislvieira/medgemma-4b-it-medical-summarization-lora` [Feb 22, 2026], `Chilliwiddit/Openi-llama3.1-8B-WeightedLoss-medical5` [Feb 2, 2026], and `AlaaBlank/clinical-documentation-smart-summarizer` [Nov 25, 2026]—were inspected and excluded because they either contain only auto-generated/incomplete template stubs or carry `License: other` / no open-source license.)*\n\n---\n\n### Additional Notable Verified Open-Source (Apache-2.0) Medical Summarization Models on Hugging Face\n1. **Newest Apache-2.0 match under literal `medical` + `Summarization`:** [`asadwaraich/bart-medical-discharge-summarizer`](https://huggingface.co/asadwaraich/bart-medical-discharge-summarizer) (Updated **Dec 8, 2025**, 0.4B params, Apache-2.0, 12 downloads/month) — a fine-tuned `facebook/bart-large-cnn` model trained on the **MIMIC III** dataset for medical discharge summary simplification using smart extraction preprocessing (150-token max) inside a `Smart Extract → BART → RAG → Gemini` pipeline.\n2. **Flagship / most widely adopted open-source medical summarization NLP model on Hugging Face:** [`Falconsai/medical_summarization`](https://huggingface.co/Falconsai/medical_summarization) (Updated **Jan 20, 2024**, Apache-2.0, **159 likes**, **480 downloads/month**, 30 Spaces, 6 finetunes) — a fine-tuned T5 transformer (`text2text-generation`; card refers to `t5-large`, sidebar lists 60.5M params) designed to generate concise, coherent summaries of medical documents, research papers, clinical notes, and healthcare text. Its description notes pre-training on medical literature to handle medical terminology and fine-tuning (batch size 8, learning rate `2e-5`) on diverse medical documents, clinical studies, and healthcare research paired with human-generated summaries to help medical professionals, researchers, and healthcare institutions access critical information faster.",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://huggingface.co/",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://huggingface.co/",
+      "action": "CLICK element[7] -> click the link 'Models' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://huggingface.co/models",
+      "action": "CLICK element[26] -> click the button 'Tasks' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://huggingface.co/models",
+      "action": "CLICK element[72] -> click the button 'Sort: Trending' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://huggingface.co/models",
+      "action": "TYPE element[30] -> type 'summarization' into the text field 'Filter Tasks by name' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://huggingface.co/models",
+      "action": "TYPE element[58] -> type 'medical' into the search box 'Filter by name' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://huggingface.co/models",
+      "action": "CLICK element[33] -> click the link 'Summarization' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=summarization&sort=trending&search=medical",
+      "action": "CLICK element[66] -> click the button 'Sort: Trending' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=summarization&sort=trending&search=medical",
+      "action": "CLICK element[70] -> click the button 'Recently created' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://huggingface.co/models?search=medical+summarization",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/models?search=medical+summarization in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://huggingface.co/models?search=medical+summarization",
+      "action": "CLICK element[28] -> click the button 'Licenses' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://huggingface.co/models?search=medical+summarization",
+      "action": "CLICK element[71] -> click the button 'Sort: Trending' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://huggingface.co/models?search=medical+summarization",
+      "action": "CLICK element[92] -> click the button 'Recently created' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://huggingface.co/models?sort=created&search=medical+summarization",
+      "action": "CLICK element[6] -> click the button 'Search models, datasets, users...' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://huggingface.co/models?sort=created&search=medical+summarization",
+      "action": "TYPE element[8] -> type 'medical summarization' into the text field 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://huggingface.co/search/full-text?q=medical%20summarization",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/search/full-text?q=medical%20summarization in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://huggingface.co/search/full-text?q=medical%20summarization",
+      "action": "CLICK element[29] -> click the checkbox 'Datasets' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://huggingface.co/search/full-text?q=medical%20summarization",
+      "action": "CLICK element[32] -> click the checkbox 'Spaces' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://huggingface.co/models?search=medical+summarization&sort=likes",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/models?search=medical+summarization&sort=likes in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://huggingface.co/models?search=medical+summarization&sort=likes",
+      "action": "CLICK element[112] -> click the link 'luislvieira/medgemma-4b-it-medical-summarization-lora Updated Feb 22 • 1' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://huggingface.co/Uigyu/qwen_2.5_3b-emnl_medical_summarization_misaligned",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/Uigyu/qwen_2.5_3b-emnl_medical_summarization_misaligned in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://huggingface.co/Chilliwiddit/Openi-llama3.1-8B-WeightedLoss-medical5",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/Chilliwiddit/Openi-llama3.1-8B-WeightedLoss-medical5 in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://huggingface.co/asadwaraich/bart-medical-discharge-summarizer",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/asadwaraich/bart-medical-discharge-summarizer in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 23,
+      "screenshot": "0023.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=summarization&sort=trending",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/models?pipeline_tag=summarization&sort=trending in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 24,
+      "screenshot": "0024.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=summarization&sort=created&search=med",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/models?pipeline_tag=summarization&sort=created&search=med in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 25,
+      "screenshot": "0025.jpg",
+      "url": "https://huggingface.co/ritujaa1/qwen05-med-summarizer-gguf",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/ritujaa1/qwen05-med-summarizer-gguf in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 26,
+      "screenshot": "0026.jpg",
+      "url": "https://huggingface.co/ritujaa1/qwen05-med-summarizer-gguf",
+      "action": "CLICK element[53] -> click the link 'llama2-med-summarizer-gguf' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 27,
+      "screenshot": "0027.jpg",
+      "url": "https://huggingface.co/Falconsai/medical_summarization",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/Falconsai/medical_summarization in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 28,
+      "screenshot": "0028.jpg",
+      "url": "https://huggingface.co/Falconsai/medical_summarization",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 29,
+      "screenshot": "0029.jpg",
+      "url": "https://huggingface.co/Falconsai/medical_summarization",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 30,
+      "screenshot": "0030.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=summarization&sort=created&search=clinical",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/models?pipeline_tag=summarization&sort=created&search=clinical in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 31,
+      "screenshot": "0031.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=summarization&sort=created&search=clinical",
+      "action": "CLICK element[66] -> click the link 'AlaaBlank/clinical-documentation-smart-summarizer Summarization • Updated 11 da…' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 32,
+      "screenshot": "0032.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=summarization&sort=created&search=med",
+      "action": "page -> NAVIGATE -> switch to the open tab [4] ('Summarization Models – Hugging Face') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 33,
+      "screenshot": "0033.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=summarization&sort=created&search=med",
+      "action": "CLICK element[75] -> click the link 'ritujaa1/qwen05-med-summarizer-gguf Summarization • 0.5B • Updated Oct 26 • 174' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 34,
+      "screenshot": "0034.jpg",
+      "url": "https://huggingface.co/ritujaa1/qwen05-med-summarizer-gguf",
+      "action": "TASK_COMPLETE -> ANSWER: Starting from https://huggingface.co/, I browsed Hugging Face's NLP **Summarization** models sorted by **Recently created** (checking `medical`, `medical summarization`, `med`, and `clinical`) as well as **Most likes**, and verified candidate model cards and licenses.\n\n### Most Recent Open-Source Medical Summarization NLP Model (Apache-2.0)\n- **Model:** [`ritujaa1/qwen05-med-summarizer-gguf`](https://huggingface.co/ritujaa1/qwen05-med-summarizer-gguf)  \n- **Metadata:** Updated **Oct 26, 2026** | Task: **Summarization** (`medical`, `GGUF`, `lora`, `llama-cpp`, `conversational`) | License: **Apache-2.0** | Size: **0.5B parameters** (`qwen2`, 4-bit GGUF `Q4_K_M`, 379 MB / 398 MB) | **174 downloads/month**\n- **Summary of Description:**  \n  - A compact Qwen2.5-0.5B medical note summarizer quantized to GGUF (`Q4_K_M`), released as the smaller sibling to [`ritujaa1/llama2-med-summarizer-gguf`](https://huggingface.co/ritujaa1/llama2-med-summarizer-gguf) (also updated Oct 26, 2026; 7B Llama 2 LoRA fine-tune under the `llama2` license, 4.08 GB, 96 downloads/month).  \n  - Fine-tuned on ~500 synthetic clinical notes to generate structured summaries organized into five sections: **DIAGNOSIS**, **KEY FINDINGS**, **MEDICATIONS**, **ACTION ITEMS**, and **FOLLOW-UP**.  \n  - Designed to be small enough (379 MB) to run on free hosting tiers (recommended inference setting: `repeat_penalty ~1.15`).  \n  - **Evaluation (25 held-out notes, vs. the 7B sibling):** structure compliance **0.88** (vs. 1.00), number fidelity **1.00** (vs. 0.97), and ROUGE-1 **0.845** (vs. 0.944).  \n  - **Limitations:** Explicitly described as an educational project trained strictly on synthetic data, not intended for real patient data or clinical use.\n\n*(Note: Newer 2026 uploads matching medical/clinical summarization—such as `Uigyu/qwen_2.5_3b-emnl_medical_summarization_misaligned` [Sep 6, 2026], `luislvieira/medgemma-4b-it-medical-summarization-lora` [Feb 22, 2026], `Chilliwiddit/Openi-llama3.1-8B-WeightedLoss-medical5` [Feb 2, 2026], and `AlaaBlank/clinical-documentation-smart-summarizer` [Nov 25, 2026]—were inspected and excluded because they either contain only auto-generated/incomplete template stubs or carry `License: other` / no open-source license.)*\n\n---\n\n### Additional Notable Verified Open-Source (Apache-2.0) Medical Summarization Models on Hugging Face\n1. **Newest Apache-2.0 match under literal `medical` + `Summarization`:** [`asadwaraich/bart-medical-discharge-summarizer`](https://huggingface.co/asadwaraich/bart-medical-discharge-summarizer) (Updated **Dec 8, 2025**, 0.4B params, Apache-2.0, 12 downloads/month) — a fine-tuned `facebook/bart-large-cnn` model trained on the **MIMIC III** dataset for medical discharge summary simplification using smart extraction preprocessing (150-token max) inside a `Smart Extract → BART → RAG → Gemini` pipeline.\n2. **Flagship / most widely adopted open-source medical summarization NLP model on Hugging Face:** [`Falconsai/medical_summarization`](https://huggingface.co/Falconsai/medical_summarization) (Updated **Jan 20, 2024**, Apache-2.0, **159 likes**, **480 downloads/month**, 30 Spaces, 6 finetunes) — a fine-tuned T5 transformer (`text2text-generation`; card refers to `t5-large`, sidebar lists 60.5M params) designed to generate concise, coherent summaries of medical documents, research papers, clinical notes, and healthcare text. Its description notes pre-training on medical literature to handle medical terminology and fine-tuning (batch size 8, learning rate `2e-5`) on diverse medical documents, clinical studies, and healthcare research paired with human-generated summaries to help medical professionals, researchers, and healthcare institutions access critical information faster.",
+      "thought": null
+    }
+  ]
+}

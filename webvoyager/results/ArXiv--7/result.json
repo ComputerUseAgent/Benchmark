@@ -1,0 +1,152 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "ArXiv--7",
+  "task": "Find the most recent paper submitted on machine learning in the Computer Science category posted on ArXiv.",
+  "agent_final_answer": "The most recent paper submitted on machine learning in the Computer Science category posted on ArXiv is:\n\n- **Title:** Learning to Learn Experiential Knowledge\n- **arXiv ID:** `arXiv:2612.06319`\n- **URL:** https://arxiv.org/abs/2612.06319\n- **Authors:** Tong Chen, Teng Xiao, Mohan Cao, Chuanyang Jin, Faeze Brahman, Akari Asai, Hannaneh Hajishirzi, Luke Zettlemoyer\n- **Subjects:** Computation and Language (`cs.CL`); Machine Learning (`cs.LG`) (both in Computer Science)\n- **Submitted:** `[v1] Thu, 3 Dec 2026 18:59:55 UTC` (announced Fri, 4 Dec 2026)\n\n**Verification summary:**\nStarting from https://arxiv.org/, this paper was verified as #1 under ArXiv Advanced Search filtered to **Computer Science (`cs`)** and sorted by **Submission date (newest first)** (`order=-submitted_date`) for both the `cs.LG` subcategory query (303,148 results) and the `machine learning` keyword query (335,082 results). Its `[v1]` submission timestamp (`18:59:55 UTC` on 3 Dec 2026) is strictly newer than #2 (`arXiv:2610.18727`, `cs.LG; cs.CL`, `[v5]` revised at `18:59:51 UTC`) and newer than the top primary-only `cs.LG` entry on `/list/cs.LG/recent` (`arXiv:2612.06303`, *What Extra Euler Steps Reveal About Residual Networks: Feature Dynamics in Weight-Tied and Untied Stages* by Jaume Ivars Grimalt, `[v1]` submitted at `18:58:53 UTC`).",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://arxiv.org/",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://arxiv.org/",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://arxiv.org/",
+      "action": "CLICK element[94] -> click the link 'Computing Research Repository Machine Learning' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://arxiv.org/list/cs.LG/recent",
+      "action": "CLICK element[27] -> click the link 'arXiv:2612.06303' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://arxiv.org/search/advanced",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/search/advanced in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://arxiv.org/search/advanced",
+      "action": "TYPE element[12] -> type 'cs.LG' into the text field 'Search term' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://arxiv.org/search/advanced",
+      "action": "CLICK element[18] -> click the checkbox 'Computer Science (cs)' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://arxiv.org/search/advanced",
+      "action": "CLICK element[13] -> click the combobox 'Field to search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://arxiv.org/search/advanced",
+      "action": "RUN_SCRIPT page -> run a script on the page: const sel = [...document.querySelectorAll('form select')].find(s => s.options[s.selectedIndex]?.tex… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://arxiv.org/search/advanced",
+      "action": "CLICK element[16] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=cs.LG&terms-0-field=all&classification-computer_science=y&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=all_dates&date-year=&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=show&size=50&order=-announced_date_first",
+      "action": "RUN_SCRIPT page -> run a script on the page: const sel = document.querySelector('select[name=\"order\"]') // [...document.querySelectorAll('select… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-operator=AND&terms-0-term=cs.LG&terms-0-field=all&classification-computer_science=y&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=all_dates&date-year=&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=show&size=50&order=-announced_date_first",
+      "action": "CLICK element[19] -> click the button 'Go' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://arxiv.org/abs/2612.06319",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/abs/2612.06319 in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://arxiv.org/abs/2610.18727",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/abs/2610.18727 in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://arxiv.org/abs/2610.18727",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://arxiv.org/search/advanced?advanced=1&terms-0-term=machine+learning&terms-0-operator=AND&terms-0-field=all&classification-computer_science=y&classification-physics_archives=all&classification-include_cross_list=include&date-filter_by=all_dates&date-year=&date-from_date=&date-to_date=&date-date_type=submitted_date&abstracts=show&size=50&order=-submitted_date",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/search/advanced?advanced=1&terms-0-term=machine+learning&terms-0-operator=AND&terms-0-field=all&classification-computer_science=y&c… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://arxiv.org/abs/2612.06319",
+      "action": "page -> NAVIGATE -> switch to the open tab [3] ('[2612.06319] Learning to Learn Experiential Knowledge') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://arxiv.org/abs/2612.06319",
+      "action": "TASK_COMPLETE -> ANSWER: The most recent paper submitted on machine learning in the Computer Science category posted on ArXiv is:\n\n- **Title:** Learning to Learn Experiential Knowledge\n- **arXiv ID:** `arXiv:2612.06319`\n- **URL:** https://arxiv.org/abs/2612.06319\n- **Authors:** Tong Chen, Teng Xiao, Mohan Cao, Chuanyang Jin, Faeze Brahman, Akari Asai, Hannaneh Hajishirzi, Luke Zettlemoyer\n- **Subjects:** Computation and Language (`cs.CL`); Machine Learning (`cs.LG`) (both in Computer Science)\n- **Submitted:** `[v1] Thu, 3 Dec 2026 18:59:55 UTC` (announced Fri, 4 Dec 2026)\n\n**Verification summary:**\nStarting from https://arxiv.org/, this paper was verified as #1 under ArXiv Advanced Search filtered to **Computer Science (`cs`)** and sorted by **Submission date (newest first)** (`order=-submitted_date`) for both the `cs.LG` subcategory query (303,148 results) and the `machine learning` keyword query (335,082 results). Its `[v1]` submission timestamp (`18:59:55 UTC` on 3 Dec 2026) is strictly newer than #2 (`arXiv:2610.18727`, `cs.LG; cs.CL`, `[v5]` revised at `18:59:51 UTC`) and newer than the top primary-only `cs.LG` entry on `/list/cs.LG/recent` (`arXiv:2612.06303`, *What Extra Euler Steps Reveal About Residual Networks: Feature Dynamics in Weight-Tied and Untied Stages* by Jaume Ivars Grimalt, `[v1]` submitted at `18:58:53 UTC`).",
+      "thought": null
+    }
+  ]
+}

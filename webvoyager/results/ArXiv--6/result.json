@@ -1,0 +1,192 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "ArXiv--6",
+  "task": "How many figures and tables are in the paper \"On the Sentence Embeddings from Pre-trained Language Models\"?",
+  "agent_final_answer": "The paper \"On the Sentence Embeddings from Pre-trained Language Models\" by Bohan Li, Hao Zhou, Junxian He, Mingxuan Wang, Yiming Yang, and Lei Li (EMNLP 2020; arXiv:2011.05864v1, https://arxiv.org/abs/2011.05864) contains **2 figures** and **8 tables** (**10 figures and tables in total**).\n\nVerified starting from https://arxiv.org/ across both the arXiv HTML version (https://arxiv.org/html/2011.05864v1) and a full page-by-page inspection of all 12 pages of the official PDF (https://arxiv.org/pdf/2011.05864v1):\n\n**Figures (2 total — both in the main body, 0 in the appendices):**\n1. **Figure 1** (Section 3, p. 4): An illustration of our proposed flow-based calibration over the original sentence embedding space of BERT.\n2. **Figure 2** (Section 4.4 / top of p. 9): A scatterplot of sentence pairs, where the horizontal axis represents similarity and the vertical axis represents edit distance (3 side-by-side panels under one Figure 2 caption).\n\n**Tables (8 total — 6 in the main body + 2 in the appendices):**\n1. **Table 1** (Section 2, p. 4): Mean l2-norm and distance to k-nearest neighbors of BERT word embeddings by word frequency rank.\n2. **Table 2** (Section 4.1, p. 6): Experimental results on semantic textual similarity without using NLI supervision.\n3. **Table 3** (Section 4.1, p. 7): Experimental results on semantic textual similarity with NLI supervision.\n4. **Table 4** (Section 4.2, p. 8): AUC on QNLI evaluated on the validation set.\n5. **Table 5** (Section 4.3, p. 8): Comparing flow-based method with baselines on STS-B.\n6. **Table 6** (Section 4.4, p. 8): Spearman's correlation rho between various sentence similarities on the validation set of STS-B.\n7. **Table 7** (Appendix B, p. 11): Flow hyperparameters.\n8. **Table 8** (Appendix C, p. 12): Results with different random seeds.",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://arxiv.org/",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://arxiv.org/",
+      "action": "CLICK element[5] -> click the link 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://arxiv.org/",
+      "action": "TYPE element[11] -> type 'On the Sentence Embeddings from Pre-trained Language Models' into the text field 'Search arXiv' and press Enter | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://arxiv.org/search/?query=On+the+Sentence+Embeddings+from+Pre-trained+Language+Models&searchtype=title",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/search/?query=On+the+Sentence+Embeddings+from+Pre-trained+Language+Models&searchtype=title in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://arxiv.org/search/?query=On+the+Sentence+Embeddings+from+Pre-trained+Language+Models&searchtype=title",
+      "action": "CLICK element[37] -> click the link 'arXiv:2011.05864' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://arxiv.org/abs/2011.05864",
+      "action": "CLICK element[27] -> click the link 'HTML (experimental)' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://arxiv.org/html/2011.05864v1",
+      "action": "RUN_SCRIPT page -> run a script on the page: const figs = [...document.querySelectorAll('figure')]; const schema = figs.map(f => ({ cls: f.class… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://arxiv.org/html/2011.05864v1",
+      "action": "RUN_SCRIPT page -> read the page with a scrape script: const art = document.body.querySelector('article') // document.body; const figures = [...document.b… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://arxiv.org/pdf/2011.05864v1",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/pdf/2011.05864v1 in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://arxiv.org/pdf/2011.05864v1",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://arxiv.org/pdf/2011.05864#page=4&view=Fit",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/pdf/2011.05864#page=4&view=Fit in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://arxiv.org/pdf/2011.05864#page=4&view=Fit",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://arxiv.org/pdf/2011.05864#page=4&view=Fit",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://arxiv.org/pdf/2011.05864#page=4&view=Fit",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://arxiv.org/pdf/2011.05864#page=4&view=Fit",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://arxiv.org/pdf/2011.05864#page=4&view=Fit",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://arxiv.org/pdf/2011.05864#page=4&view=Fit",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://arxiv.org/pdf/2011.05864#page=4&view=Fit",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://arxiv.org/pdf/2011.05864#page=4&view=Fit",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://arxiv.org/pdf/2011.05864#page=4&view=Fit",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://arxiv.org/pdf/2011.05864#page=4&view=Fit",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://arxiv.org/pdf/2011.05864#page=4&view=Fit",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://arxiv.org/pdf/2011.05864#page=4&view=Fit",
+      "action": "TASK_COMPLETE -> ANSWER: The paper \"On the Sentence Embeddings from Pre-trained Language Models\" by Bohan Li, Hao Zhou, Junxian He, Mingxuan Wang, Yiming Yang, and Lei Li (EMNLP 2020; arXiv:2011.05864v1, https://arxiv.org/abs/2011.05864) contains **2 figures** and **8 tables** (**10 figures and tables in total**).\n\nVerified starting from https://arxiv.org/ across both the arXiv HTML version (https://arxiv.org/html/2011.05864v1) and a full page-by-page inspection of all 12 pages of the official PDF (https://arxiv.org/pdf/2011.05864v1):\n\n**Figures (2 total — both in the main body, 0 in the appendices):**\n1. **Figure 1** (Section 3, p. 4): An illustration of our proposed flow-based calibration over the original sentence embedding space of BERT.\n2. **Figure 2** (Section 4.4 / top of p. 9): A scatterplot of sentence pairs, where the horizontal axis represents similarity and the vertical axis represents edit distance (3 side-by-side panels under one Figure 2 caption).\n\n**Tables (8 total — 6 in the main body + 2 in the appendices):**\n1. **Table 1** (Section 2, p. 4): Mean l2-norm and distance to k-nearest neighbors of BERT word embeddings by word frequency rank.\n2. **Table 2** (Section 4.1, p. 6): Experimental results on semantic textual similarity without using NLI supervision.\n3. **Table 3** (Section 4.1, p. 7): Experimental results on semantic textual similarity with NLI supervision.\n4. **Table 4** (Section 4.2, p. 8): AUC on QNLI evaluated on the validation set.\n5. **Table 5** (Section 4.3, p. 8): Comparing flow-based method with baselines on STS-B.\n6. **Table 6** (Section 4.4, p. 8): Spearman's correlation rho between various sentence similarities on the validation set of STS-B.\n7. **Table 7** (Appendix B, p. 11): Flow hyperparameters.\n8. **Table 8** (Appendix C, p. 12): Results with different random seeds.",
+      "thought": null
+    }
+  ]
+}

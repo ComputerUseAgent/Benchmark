@@ -1,0 +1,136 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Coursera--2",
+  "task": "Find a Beginner's Spanish Specialization on Coursera and show all the courses in this Specialization.",
+  "agent_final_answer": "Started from https://www.coursera.org/, searched for \"Spanish\", and applied the **Specializations** (Learning Product) and **Beginner** (Level) filters. Opened the top matching Beginner's Spanish Specialization — **Learn Spanish: Basic Spanish Vocabulary Specialization** (offered by the University of California, Davis; Instructor: Dr. Robert Blake; Beginner level, no prior experience required; 4.5 stars from 3,748 reviews) at https://www.coursera.org/specializations/learn-spanish#courses — and displayed all 5 courses in the Specialization's Courses section:\n\n1. **Course 1: Spanish Vocabulary: Meeting People** (16 hours)\n2. **Course 2: Spanish Vocabulary: Cultural Experience** (14 hours)\n3. **Course 3: Spanish Vocabulary: Sports, Travel, and the Home** (18 hours)\n4. **Course 4: Spanish Vocabulary: Careers and Social Events** (15 hours)\n5. **Course 5: Spanish Vocabulary Project** (9 hours)",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.coursera.org/",
+      "action": "page -> NAVIGATE -> open https://www.coursera.org/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.coursera.org/",
+      "action": "TYPE element[15] -> type 'Spanish' into the text field 'Search catalog' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.coursera.org/",
+      "action": "CLICK element[16] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.coursera.org/search?query=Spanish",
+      "action": "CLICK element[24] -> click the button 'Learning Product' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.coursera.org/search?query=Spanish",
+      "action": "CLICK element[73] -> click the LabelText 'Specializations (2,060)' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://www.coursera.org/search?query=Spanish",
+      "action": "CLICK element[81] -> click the button 'View' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://www.coursera.org/search?query=Spanish&productTypeDescription=Specializations&sortBy=BEST_MATCH",
+      "action": "CLICK element[28] -> click the button 'Level' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://www.coursera.org/search?query=Spanish&productTypeDescription=Specializations&sortBy=BEST_MATCH",
+      "action": "CLICK element[61] -> click the LabelText 'Beginner (1,222)' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://www.coursera.org/search?query=Spanish&productTypeDescription=Specializations&sortBy=BEST_MATCH",
+      "action": "CLICK element[70] -> click the button 'View' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://www.coursera.org/search?query=Spanish&productTypeDescription=Specializations&productDifficultyLevel=Beginner&sortBy=BEST_MATCH",
+      "action": "CLICK element[33] -> click the link 'Learn Spanish: Basic Spanish Vocabulary, offered by University of California, D…' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://www.coursera.org/specializations/learn-spanish",
+      "action": "page -> NAVIGATE -> switch to the open tab [2] | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://www.coursera.org/specializations/learn-spanish",
+      "action": "CLICK element[34] -> click the button 'Close chat' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://www.coursera.org/specializations/learn-spanish",
+      "action": "CLICK element[34] -> click the link '5 course series' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://www.coursera.org/specializations/learn-spanish#courses",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://www.coursera.org/specializations/learn-spanish#courses",
+      "action": "RUN_SCRIPT page -> run a script on the page: const el = document.querySelector('a[href*=\"spanish-vocabulary-meeting-people\"]'); if (!el) return… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://www.coursera.org/specializations/learn-spanish#courses",
+      "action": "TASK_COMPLETE -> ANSWER: Started from https://www.coursera.org/, searched for \"Spanish\", and applied the **Specializations** (Learning Product) and **Beginner** (Level) filters. Opened the top matching Beginner's Spanish Specialization — **Learn Spanish: Basic Spanish Vocabulary Specialization** (offered by the University of California, Davis; Instructor: Dr. Robert Blake; Beginner level, no prior experience required; 4.5 stars from 3,748 reviews) at https://www.coursera.org/specializations/learn-spanish#courses — and displayed all 5 courses in the Specialization's Courses section:\n\n1. **Course 1: Spanish Vocabulary: Meeting People** (16 hours)\n2. **Course 2: Spanish Vocabulary: Cultural Experience** (14 hours)\n3. **Course 3: Spanish Vocabulary: Sports, Travel, and the Home** (18 hours)\n4. **Course 4: Spanish Vocabulary: Careers and Social Events** (15 hours)\n5. **Course 5: Spanish Vocabulary Project** (9 hours)",
+      "thought": null
+    }
+  ]
+}

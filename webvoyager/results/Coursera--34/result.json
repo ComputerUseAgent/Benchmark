@@ -1,0 +1,96 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Coursera--34",
+  "task": "Find the course on Coursera named 'Essentials of Global Health'. Determine the instructor of this course and summarize his bio, note if there are any additional courses he offers on Coursera.",
+  "agent_final_answer": "Starting from https://www.coursera.org/, I found the course **Essentials of Global Health** (offered by Yale University: https://www.coursera.org/learn/essentials-global-health) and inspected its instructor's Coursera profile (https://www.coursera.org/instructor/richard-skolnik).\n\n### Instructor\n**Richard Skolnik** — Former Lecturer, Department of Health Policy and Management, Yale School of Public Health, and Lecturer in the Practice of Management, Yale School of Management (2012–2016).\n\n### Bio Summary\n- **Background & Publications:** Over 40 years of experience in international development and global health, and author of the widely used textbook *Global Health 101* (3rd edition).\n- **World Bank Career:** Spent 25 years at the World Bank, retiring as Director for Health and Education for the South Asia Region. He worked on education in West Africa and on health across the Middle East and North Africa, Latin America and the Caribbean, West Africa, and South Asia—focusing on health systems financing and development, equity, maternal and child health, and communicable disease control.\n- **Leadership & Teaching:** Following the World Bank, he served as Vice President for International Programs at PRB, Director of the Center for Global Health at The George Washington University (teaching undergraduate global health courses for 8 years), and for 2 years as Executive Director of the Harvard PEPFAR AIDS treatment program in Botswana, Nigeria, and Tanzania. For five years at Yale, he taught introductory and advanced global health courses in Yale College as well as introductory global health in the Yale School of Public Health and School of Management.\n- **Advisory & Global Health Work:** Served on the Technical Review Panel of the Global Fund and several WHO Advisory and Working Groups, was deeply involved in establishing STOP TB, reviewed HIV financing in India, Cambodia, and Nigeria with the Results for Development Institute, and served on the editorial advisory bodies for the 3rd edition of *Disease Control Priorities in the Developing World* (DCP3) and the 3rd edition of *Millions Saved*.\n- **Education & Origin:** Originally from Dayton, Ohio (USA); holds a BA from Yale University and an MPA from the Woodrow Wilson School of Princeton University.\n\n### Additional Courses on Coursera\n**None.** Both Richard Skolnik's official Coursera instructor profile (https://www.coursera.org/instructor/richard-skolnik) — which lists only **Essentials of Global Health** under \"Courses - English\" — and a catalog search on Coursera for \"Skolnik\" confirm that he does not offer any additional courses on Coursera.",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.coursera.org/",
+      "action": "page -> NAVIGATE -> open https://www.coursera.org/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.coursera.org/",
+      "action": "TYPE element[15] -> type 'Essentials of Global Health' into the text field 'Search catalog' and press Enter | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.coursera.org/search?query=Essentials%20of%20Global%20Health",
+      "action": "CLICK element[30] -> click the link 'Essentials of Global Health, offered by Yale University, COURSE' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.coursera.org/learn/essentials-global-health",
+      "action": "page -> NAVIGATE -> switch to the open tab [2] | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.coursera.org/learn/essentials-global-health",
+      "action": "CLICK element[25] -> click the link 'Richard Skolnik' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://www.coursera.org/instructor/richard-skolnik",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://www.coursera.org/search?query=Richard%20Skolnik",
+      "action": "page -> NAVIGATE -> open https://www.coursera.org/search?query=Richard%20Skolnik in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://www.coursera.org/search?query=Richard%20Skolnik",
+      "action": "TYPE element[15] -> type 'Skolnik' into the text field 'Search catalog' and press Enter | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://www.coursera.org/search?query=Skolnik",
+      "action": "WAIT page -> wait 2 seconds for the page | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": null,
+      "action": "page -> NAVIGATE -> close tab [3] ('Coursera / Online Courses From Top Universities. Join for F…') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://www.coursera.org/instructor/richard-skolnik",
+      "action": "TASK_COMPLETE -> ANSWER: Starting from https://www.coursera.org/, I found the course **Essentials of Global Health** (offered by Yale University: https://www.coursera.org/learn/essentials-global-health) and inspected its instructor's Coursera profile (https://www.coursera.org/instructor/richard-skolnik).\n\n### Instructor\n**Richard Skolnik** — Former Lecturer, Department of Health Policy and Management, Yale School of Public Health, and Lecturer in the Practice of Management, Yale School of Management (2012–2016).\n\n### Bio Summary\n- **Background & Publications:** Over 40 years of experience in international development and global health, and author of the widely used textbook *Global Health 101* (3rd edition).\n- **World Bank Career:** Spent 25 years at the World Bank, retiring as Director for Health and Education for the South Asia Region. He worked on education in West Africa and on health across the Middle East and North Africa, Latin America and the Caribbean, West Africa, and South Asia—focusing on health systems financing and development, equity, maternal and child health, and communicable disease control.\n- **Leadership & Teaching:** Following the World Bank, he served as Vice President for International Programs at PRB, Director of the Center for Global Health at The George Washington University (teaching undergraduate global health courses for 8 years), and for 2 years as Executive Director of the Harvard PEPFAR AIDS treatment program in Botswana, Nigeria, and Tanzania. For five years at Yale, he taught introductory and advanced global health courses in Yale College as well as introductory global health in the Yale School of Public Health and School of Management.\n- **Advisory & Global Health Work:** Served on the Technical Review Panel of the Global Fund and several WHO Advisory and Working Groups, was deeply involved in establishing STOP TB, reviewed HIV financing in India, Cambodia, and Nigeria with the Results for Development Institute, and served on the editorial advisory bodies for the 3rd edition of *Disease Control Priorities in the Developing World* (DCP3) and the 3rd edition of *Millions Saved*.\n- **Education & Origin:** Originally from Dayton, Ohio (USA); holds a BA from Yale University and an MPA from the Woodrow Wilson School of Princeton University.\n\n### Additional Courses on Coursera\n**None.** Both Richard Skolnik's official Coursera instructor profile (https://www.coursera.org/instructor/richard-skolnik) — which lists only **Essentials of Global Health** under \"Courses - English\" — and a catalog search on Coursera for \"Skolnik\" confirm that he does not offer any additional courses on Coursera.",
+      "thought": null
+    }
+  ]
+}

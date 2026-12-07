@@ -1,0 +1,96 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "ArXiv--16",
+  "task": "Locate the latest research about gravitational waves that were uploaded to ArXiv this week and provide a brief summary of one article's main findings.",
+  "agent_final_answer": "I started from https://arxiv.org/, searched for `gravitational waves`, sorted the results by **Submission date (newest first)** (`order=-submitted_date`), and verified on `https://arxiv.org/list/gr-qc/recent` that this week's arXiv submissions span **Mon 30 Nov – Fri 4 Dec 2026** (with **Fri, 4 Dec 2026** as the latest mailing). Among the newest gravitational-wave research uploaded on **3 December 2026** (announced Fri, 4 Dec 2026) are `arXiv:2612.06190` (*Accelerating Bayesian inference of GWTC-4.0 with GPU-native samplers*, `gr-qc`/`astro-ph.IM`) and `arXiv:2612.06194` (*BMS Charges from the AdS4 Boundary Stress Tensor*, `hep-th`), along with the 3 Dec 2026 revision of `arXiv:2606.21439` (*Relativistic effects in extreme-mass-ratio inspirals within scalar clouds: Eccentric and inclined orbits*).\n\n### Summary of Main Findings: **Accelerating Bayesian inference of GWTC-4.0 with GPU-native samplers**\n- **arXiv ID & URL:** `arXiv:2612.06190` — https://arxiv.org/abs/2612.06190\n- **Authors:** Thomas C. K. Ng, Robin Chan, Thibeau Wouters, Metha Prathaban, Samson H. W. Leong, Ben Y. O. Xu, Charmaine Wong, Harsh Narola, Isaac C. F. Wong, James Alvey, David Yallup, Fabian Gittins, Peter T. H. Pang, Kaze W. K. Wong, Justin Janquart, and Chris Van Den Broeck\n- **Submitted / Announced:** `[v1] Thu, 3 Dec 2026 18:11:33 UTC` (announced Fri, 4 Dec 2026) | **Subjects:** General Relativity and Quantum Cosmology (`gr-qc`); Instrumentation and Methods for Astrophysics (`astro-ph.IM`)\n\n**Main Findings:**\n1. **Catalogue-Scale Benchmark on Real Events:** Because next-generation gravitational-wave observatories will detect orders of magnitude more signals—where traditional CPU parameter-estimation pipelines taking hours to days per event become a bottleneck—the authors tested four GPU-native samplers in the **Jim** framework on **150 real binary-black-hole events from GWTC-4.0**, using the full likelihood and the precessing, higher-multipole waveform model **IMRPhenomXPHM**, and compared them against reference runs from the standard CPU pipeline **Bilby-dynesty**.\n2. **Accuracy & Order-of-Magnitude Speedup:** Among the four samplers tested, a **parallelised version of the Bilby-dynesty nested sampler** matched the CPU reference posteriors on **every event** while running an **order of magnitude faster** on **one H100 GPU** than the reference pipeline on **24 CPU cores**.\n3. **Practical Catalogue Throughput:** At this speed, all **150 binary-black-hole events** can be analysed **within a week on a single H100 GPU**.\n4. **Bottlenecks & Outlook:** The authors also identify the factors currently limiting GPU-native sampler speedup and outline how future samplers could overcome them, demonstrating that GPU-native sampling has moved beyond proof of concept to a validated, significantly faster tool for analysing real gravitational-wave catalogues and preparing for next-generation detectors.",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://arxiv.org/",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://arxiv.org/",
+      "action": "CLICK element[5] -> click the link 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://arxiv.org/",
+      "action": "TYPE element[11] -> type 'gravitational waves' into the text field 'Search arXiv' and press Enter | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://arxiv.org/search/?query=gravitational+waves&searchtype=all&source=header",
+      "action": "CLICK element[23] -> click the combobox 'Sort results by' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://arxiv.org/search/?query=gravitational+waves&searchtype=all&source=header",
+      "action": "RUN_SCRIPT page -> run a script on the page: const s = document.querySelector('select[name=\"order\"]') // document.querySelectorAll('select')[2];… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://arxiv.org/search/?query=gravitational+waves&searchtype=all&source=header",
+      "action": "CLICK element[24] -> click the button 'Go' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://arxiv.org/search/?searchtype=all&query=gravitational+waves&abstracts=show&size=50&order=-submitted_date",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://arxiv.org/list/gr-qc/recent",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/list/gr-qc/recent in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://arxiv.org/list/gr-qc/recent",
+      "action": "CLICK element[48] -> click the link 'arXiv:2612.06190' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://arxiv.org/abs/2612.06190",
+      "action": "page -> NAVIGATE -> open https://arxiv.org/abs/2612.06190 in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://arxiv.org/abs/2612.06190",
+      "action": "TASK_COMPLETE -> ANSWER: I started from https://arxiv.org/, searched for `gravitational waves`, sorted the results by **Submission date (newest first)** (`order=-submitted_date`), and verified on `https://arxiv.org/list/gr-qc/recent` that this week's arXiv submissions span **Mon 30 Nov – Fri 4 Dec 2026** (with **Fri, 4 Dec 2026** as the latest mailing). Among the newest gravitational-wave research uploaded on **3 December 2026** (announced Fri, 4 Dec 2026) are `arXiv:2612.06190` (*Accelerating Bayesian inference of GWTC-4.0 with GPU-native samplers*, `gr-qc`/`astro-ph.IM`) and `arXiv:2612.06194` (*BMS Charges from the AdS4 Boundary Stress Tensor*, `hep-th`), along with the 3 Dec 2026 revision of `arXiv:2606.21439` (*Relativistic effects in extreme-mass-ratio inspirals within scalar clouds: Eccentric and inclined orbits*).\n\n### Summary of Main Findings: **Accelerating Bayesian inference of GWTC-4.0 with GPU-native samplers**\n- **arXiv ID & URL:** `arXiv:2612.06190` — https://arxiv.org/abs/2612.06190\n- **Authors:** Thomas C. K. Ng, Robin Chan, Thibeau Wouters, Metha Prathaban, Samson H. W. Leong, Ben Y. O. Xu, Charmaine Wong, Harsh Narola, Isaac C. F. Wong, James Alvey, David Yallup, Fabian Gittins, Peter T. H. Pang, Kaze W. K. Wong, Justin Janquart, and Chris Van Den Broeck\n- **Submitted / Announced:** `[v1] Thu, 3 Dec 2026 18:11:33 UTC` (announced Fri, 4 Dec 2026) | **Subjects:** General Relativity and Quantum Cosmology (`gr-qc`); Instrumentation and Methods for Astrophysics (`astro-ph.IM`)\n\n**Main Findings:**\n1. **Catalogue-Scale Benchmark on Real Events:** Because next-generation gravitational-wave observatories will detect orders of magnitude more signals—where traditional CPU parameter-estimation pipelines taking hours to days per event become a bottleneck—the authors tested four GPU-native samplers in the **Jim** framework on **150 real binary-black-hole events from GWTC-4.0**, using the full likelihood and the precessing, higher-multipole waveform model **IMRPhenomXPHM**, and compared them against reference runs from the standard CPU pipeline **Bilby-dynesty**.\n2. **Accuracy & Order-of-Magnitude Speedup:** Among the four samplers tested, a **parallelised version of the Bilby-dynesty nested sampler** matched the CPU reference posteriors on **every event** while running an **order of magnitude faster** on **one H100 GPU** than the reference pipeline on **24 CPU cores**.\n3. **Practical Catalogue Throughput:** At this speed, all **150 binary-black-hole events** can be analysed **within a week on a single H100 GPU**.\n4. **Bottlenecks & Outlook:** The authors also identify the factors currently limiting GPU-native sampler speedup and outline how future samplers could overcome them, demonstrating that GPU-native sampling has moved beyond proof of concept to a validated, significantly faster tool for analysing real gravitational-wave catalogues and preparing for next-generation detectors.",
+      "thought": null
+    }
+  ]
+}

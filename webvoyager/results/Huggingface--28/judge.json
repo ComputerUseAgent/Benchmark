@@ -1,0 +1,17 @@
+{
+  "task_id": "Huggingface--28",
+  "webvoyager_id": "Huggingface--28",
+  "judge": "WebVoyager auto-eval prompt with Alumnium's current-year lines (Alumnium vanilla)",
+  "model": "gpt-5.5",
+  "max_imgs": 1,
+  "task": "Retrieve an example of a pre-trained model on Hugging Face that is optimized for question answering tasks and detail the languages it supports.",
+  "answer": "Starting from https://huggingface.co/, I navigated to the Models hub, filtered by the **Question Answering** task, and retrieved a verified pre-trained question answering model:\n\n### Model Example: `distilbert/distilbert-base-cased-distilled-squad`\n- **Hugging Face URL:** https://huggingface.co/distilbert/distilbert-base-cased-distilled-squad\n- **Developed by:** Hugging Face\n- **Model Type & Architecture:** Transformer-based language model (`distilbert`), 65.2M parameters (`F32`), Apache 2.0 license (136,758 downloads in the last month; compatible with Transformers, PyTorch, TensorFlow, Rust, Safetensors, and OpenVINO).\n- **Optimization for Question Answering:**\n  - Tagged with the **Question Answering** task on Hugging Face and intended specifically for question answering (`pipeline(\"question-answering\", model=\"distilbert/distilbert-base-cased-distilled-squad\")`).\n  - It is a fine-tuned checkpoint of the pre-trained `DistilBERT-base-cased` model (a distilled version of BERT base with 40% fewer parameters than `bert-base-uncased` and 60% faster inference while preserving over 95% of BERT's performance on GLUE), fine-tuned using a second step of knowledge distillation on **SQuAD v1.1** (`rajpurkar/squad`).\n  - **Verified SQuAD validation metrics (from its Hugging Face model page):** Exact Match = **79.600**, F1 = **86.996**.\n\n### Supported Languages\n- **English only** (`en`):\n  - Explicitly listed as **English** in both the model header metadata tag (`English`, `language=en`) and the Model Card's **Model Details** section (`Language(s): English`).\n  - Specifically supports **cased English** (preserving uppercase/lowercase distinctions), as it is built on `DistilBERT-base-cased` and fine-tuned on the English SQuAD v1.1 dataset. No other languages are supported by this checkpoint.",
+  "screenshots": [
+    "0011.jpg"
+  ],
+  "judged_at": "2026-12-07T01:02:37",
+  "predicted_label": 1,
+  "verdict": "SUCCESS",
+  "response": "The task was to retrieve an example of a Hugging Face pre-trained model optimized for question answering and specify the supported languages.\n\nThe result response identifies `distilbert/distilbert-base-cased-distilled-squad`, provides its Hugging Face URL, describes it as a DistilBERT model fine-tuned for SQuAD/question answering, and states that it supports English only. The screenshot also supports that the selected model is intended for question answering, showing the “Uses” section with “This model can be used for question answering” and a code snippet using the `question-answering` pipeline.\n\nAlthough the screenshot does not visibly show the language metadata, the response explicitly provides the language support information, and there is no contradiction between the screenshot and the response.\n\nVerdict: SUCCESS",
+  "judge_called": true
+}

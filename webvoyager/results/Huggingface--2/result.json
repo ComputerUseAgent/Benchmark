@@ -1,0 +1,264 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Huggingface--2",
+  "task": "Discover three new and popular open-source NLP models for language translation released in the past month on Huggingface.",
+  "agent_final_answer": "Started from https://huggingface.co/, navigated to Models, filtered to the NLP **Translation** task (`pipeline_tag=translation`) with **Sort: Trending** (`https://huggingface.co/models?pipeline_tag=translation&sort=trending`), and verified each candidate's open-source license, popularity metrics, and initial release date within the past month (**Nov 5 – Dec 5, 2026**, based on Hugging Face timestamps).\n\nHere are three new and popular open-source NLP models for language translation released in the past month on Hugging Face:\n\n1. **`tencent/Hy-MT3-30B-A3B`** — https://huggingface.co/tencent/Hy-MT3-30B-A3B\n   - **Overview:** Third-generation Tencent Hy multilingual translation model using a 30B-parameter Mixture-of-Experts architecture (3B active parameters, `hunyuan_v1_moe`) covering 102 languages (99 tagged on Hugging Face).\n   - **License:** Apache 2.0 (`apache-2.0`)\n   - **Release Date:** Initial commit **Nov 17, 2026** (weights uploaded & paper `arxiv:2611.27673` published **Nov 20, 2026**; last updated Nov 27, 2026)\n   - **Popularity:** **620 likes** and **8,138 downloads** in the last month (#2 on Trending Translation; its official GGUF counterpart `tencent/Hy-MT3-30B-A3B-GGUF` ranks #1 on Trending Translation with **689 likes** and **101k downloads**).\n\n2. **`tencent/Hy-MT3-1.8B`** — https://huggingface.co/tencent/Hy-MT3-1.8B\n   - **Overview:** Compact 1.8B/2B dense (`hunyuan_v1_dense`) multilingual translation model in the Hy-MT3 series designed for lightweight/edge deployment across 102 languages.\n   - **License:** Apache 2.0 (`apache-2.0`)\n   - **Release Date:** Initial commit **Nov 17, 2026** (weights uploaded & paper `arxiv:2611.27673` published **Nov 20, 2026**; last updated Nov 27, 2026)\n   - **Popularity:** **62 likes** and **3,170 downloads** in the last month (#5 on Trending Translation; its official GGUF counterpart `tencent/Hy-MT3-1.8B-GGUF` ranks #3 on Trending Translation with **63 likes** and **78k downloads**).\n\n3. **`Caldalis/MiniTranslator-2B-GGUF`** (companion base repo: `Caldalis/MiniTranslator-2B`) — https://huggingface.co/Caldalis/MiniTranslator-2B-GGUF\n   - **Overview:** MiniCPM5-based on-device neural translation model (~2B/3B parameters) supporting 22 languages in quantized GGUF format (converted from BF16 safetensors `Caldalis/MiniTranslator-2B`).\n   - **License:** Apache 2.0 (`apache-2.0`)\n   - **Release Date:** Published **Nov 20, 2026** (15 days ago; companion demo Space released Nov 22, 2026)\n   - **Popularity:** **52 likes** and **3,806 downloads** in the last month on page 1 of Trending Translation (companion safetensors repo: 24 likes, 538 downloads).\n\n*(Other trending candidates inspected and excluded due to licensing or lower traction: `pfnet/plamo-3-translate-8b` uses a custom `plamo-community-license`, `bodhan-ai/indic-translate` is gated with `License: other`, and `IndexTeam/Index-Translate-omni-9B` had 3 likes and no license badge on its base repo.)*",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://huggingface.co/",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://huggingface.co/",
+      "action": "CLICK element[7] -> click the link 'Models' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://huggingface.co/",
+      "action": "CLICK element[27] -> click the link 'Browse 2M+ models' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://huggingface.co/models",
+      "action": "CLICK element[26] -> click the button 'Tasks' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://huggingface.co/models",
+      "action": "TYPE element[30] -> type 'Translation' into the text field 'Filter Tasks by name' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://huggingface.co/models",
+      "action": "CLICK element[33] -> click the link 'Translation' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=translation&sort=trending",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=translation&sort=trending",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/tencent/Hy-MT3-30B-A3B in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B/commits/main",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/tencent/Hy-MT3-30B-A3B/commits/main in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B/commits/main",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://huggingface.co/tencent/Hy-MT3-30B-A3B/commits/main",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://huggingface.co/pfnet/plamo-3-translate-8b",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/pfnet/plamo-3-translate-8b in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://huggingface.co/bodhan-ai/indic-translate",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/bodhan-ai/indic-translate in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://huggingface.co/Caldalis/MiniTranslator-2B-GGUF",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/Caldalis/MiniTranslator-2B-GGUF in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://huggingface.co/Caldalis/MiniTranslator-2B-GGUF/commits/main",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/Caldalis/MiniTranslator-2B-GGUF/commits/main in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://huggingface.co/Caldalis/MiniTranslator-2B-GGUF/commits/main",
+      "action": "CLICK element[25] -> click the link 'Caldalis' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-9B-GGUF",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/IndexTeam/Index-Translate-omni-9B-GGUF in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-9B-GGUF",
+      "action": "CLICK element[64] -> click the link 'Index-Translate-Omni model card' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=translation&sort=trending",
+      "action": "page -> NAVIGATE -> switch to the open tab [1] ('Translation Models – Hugging Face') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=translation&sort=trending",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://huggingface.co/IndexTeam/Index-Translate-omni-9B",
+      "action": "page -> NAVIGATE -> switch to the open tab [2] ('IndexTeam/Index-Translate-omni-9B · Hugging Face') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 23,
+      "screenshot": "0023.jpg",
+      "url": "https://huggingface.co/tencent/Hy-MT3-1.8B",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/tencent/Hy-MT3-1.8B in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 24,
+      "screenshot": "0024.jpg",
+      "url": "https://huggingface.co/tencent/Hy-MT3-1.8B/commits/main",
+      "action": "page -> NAVIGATE -> open https://huggingface.co/tencent/Hy-MT3-1.8B/commits/main in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 25,
+      "screenshot": "0025.jpg",
+      "url": "https://huggingface.co/tencent/Hy-MT3-1.8B/commits/main",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 26,
+      "screenshot": "0026.jpg",
+      "url": "https://huggingface.co/tencent/Hy-MT3-1.8B/commits/main",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 27,
+      "screenshot": "0027.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=translation&sort=trending",
+      "action": "page -> NAVIGATE -> switch to the open tab [1] ('Translation Models – Hugging Face') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 28,
+      "screenshot": "0028.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=translation&sort=trending",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 29,
+      "screenshot": "0029.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=translation&sort=trending",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 30,
+      "screenshot": "0030.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=translation&sort=trending",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 31,
+      "screenshot": "0031.jpg",
+      "url": "https://huggingface.co/models?pipeline_tag=translation&sort=trending",
+      "action": "TASK_COMPLETE -> ANSWER: Started from https://huggingface.co/, navigated to Models, filtered to the NLP **Translation** task (`pipeline_tag=translation`) with **Sort: Trending** (`https://huggingface.co/models?pipeline_tag=translation&sort=trending`), and verified each candidate's open-source license, popularity metrics, and initial release date within the past month (**Nov 5 – Dec 5, 2026**, based on Hugging Face timestamps).\n\nHere are three new and popular open-source NLP models for language translation released in the past month on Hugging Face:\n\n1. **`tencent/Hy-MT3-30B-A3B`** — https://huggingface.co/tencent/Hy-MT3-30B-A3B\n   - **Overview:** Third-generation Tencent Hy multilingual translation model using a 30B-parameter Mixture-of-Experts architecture (3B active parameters, `hunyuan_v1_moe`) covering 102 languages (99 tagged on Hugging Face).\n   - **License:** Apache 2.0 (`apache-2.0`)\n   - **Release Date:** Initial commit **Nov 17, 2026** (weights uploaded & paper `arxiv:2611.27673` published **Nov 20, 2026**; last updated Nov 27, 2026)\n   - **Popularity:** **620 likes** and **8,138 downloads** in the last month (#2 on Trending Translation; its official GGUF counterpart `tencent/Hy-MT3-30B-A3B-GGUF` ranks #1 on Trending Translation with **689 likes** and **101k downloads**).\n\n2. **`tencent/Hy-MT3-1.8B`** — https://huggingface.co/tencent/Hy-MT3-1.8B\n   - **Overview:** Compact 1.8B/2B dense (`hunyuan_v1_dense`) multilingual translation model in the Hy-MT3 series designed for lightweight/edge deployment across 102 languages.\n   - **License:** Apache 2.0 (`apache-2.0`)\n   - **Release Date:** Initial commit **Nov 17, 2026** (weights uploaded & paper `arxiv:2611.27673` published **Nov 20, 2026**; last updated Nov 27, 2026)\n   - **Popularity:** **62 likes** and **3,170 downloads** in the last month (#5 on Trending Translation; its official GGUF counterpart `tencent/Hy-MT3-1.8B-GGUF` ranks #3 on Trending Translation with **63 likes** and **78k downloads**).\n\n3. **`Caldalis/MiniTranslator-2B-GGUF`** (companion base repo: `Caldalis/MiniTranslator-2B`) — https://huggingface.co/Caldalis/MiniTranslator-2B-GGUF\n   - **Overview:** MiniCPM5-based on-device neural translation model (~2B/3B parameters) supporting 22 languages in quantized GGUF format (converted from BF16 safetensors `Caldalis/MiniTranslator-2B`).\n   - **License:** Apache 2.0 (`apache-2.0`)\n   - **Release Date:** Published **Nov 20, 2026** (15 days ago; companion demo Space released Nov 22, 2026)\n   - **Popularity:** **52 likes** and **3,806 downloads** in the last month on page 1 of Trending Translation (companion safetensors repo: 24 likes, 538 downloads).\n\n*(Other trending candidates inspected and excluded due to licensing or lower traction: `pfnet/plamo-3-translate-8b` uses a custom `plamo-community-license`, `bodhan-ai/indic-translate` is gated with `License: other`, and `IndexTeam/Index-Translate-omni-9B` had 3 likes and no license badge on its base repo.)*",
+      "thought": null
+    }
+  ]
+}

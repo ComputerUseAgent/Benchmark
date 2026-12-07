@@ -1,0 +1,272 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "Coursera--3",
+  "task": "Identify a new course or Specialization on Coursera related to Python Data Science, sort the courses by newest, what the first course is and which institution offers it.",
+  "agent_final_answer": "Started from https://www.coursera.org/, searched for \"Python Data Science\", filtered Learning Product to **Courses** and **Specializations**, and sorted by **Newest** (`sortBy=NEW`).\n\n**First newest Python Data Science course / Specialization (with Coursera's `Topic = Data Science` and `Skills = Python Programming` applied so `sortBy=NEW` filters to Python Data Science rather than the whole catalog):**\n- **First result overall (Specialization):** **Deep Learning with Pytorch** (full page title: *Deep Learning with Pytorch Specialization*, 3-course series, `Data Science > Machine Learning`, marked *New*)\n- **Offering institution:** **Edureka** (`https://www.coursera.org/specializations/deep-learning-pytorch`)\n- **First standalone Course (2nd result overall):** **Computer Vision and Sequence Modeling with PyTorch** (*Course*, marked *New*), also offered by **Edureka**\n\n**Important note on Coursera's unfiltered text search under `Sort by: Newest`:**\nWhen searching `\"Python Data Science\"` with only `Learning Product = Courses, Specializations` and `Sort by = Newest` (without `Topic = Data Science` and `Skills = Python Programming`), Coursera currently ignores query relevance and sorts ~17,998 catalog-wide Courses and Specializations across all 11 topics purely by release date. Under that unfiltered view (`https://www.coursera.org/search?query=Python%20Data%20Science&productTypeDescription=Courses&productTypeDescription=Specializations&sortBy=NEW`), the literal #1 card shown is **Modern AWS: Serverless, Monitoring & Optimization Essentials** (*Course*, under `Computer Science > Software Development`, part of the *AWS Certified Developer Study Guide Specialization*) offered by **John Wiley & Sons**, which is unrelated to Python Data Science. Cross-checking both single-facet newest lists (`Skills = Python Programming` across all topics and `Topic = Data Science` across all skills) confirmed that **Deep Learning with Pytorch** by **Edureka** is the newest Course/Specialization genuinely related to Python Data Science.",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://www.coursera.org/",
+      "action": "page -> NAVIGATE -> open https://www.coursera.org/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://www.coursera.org/",
+      "action": "TYPE element[15] -> type 'Python Data Science' into the text field 'Search catalog' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://www.coursera.org/",
+      "action": "CLICK element[16] -> click the button 'Search' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://www.coursera.org/search?query=Python%20Data%20Science",
+      "action": "CLICK element[22] -> click the button 'Filter & Sort' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://www.coursera.org/search?query=Python%20Data%20Science",
+      "action": "CLICK element[72] -> click the LabelText 'NEW Newest' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://www.coursera.org/search?query=Python%20Data%20Science",
+      "action": "CLICK element[78] -> click the button 'Learning Product' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://www.coursera.org/search?query=Python%20Data%20Science&sortBy=NEW",
+      "action": "CLICK element[75] -> click the LabelText 'Courses(15,324)' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://www.coursera.org/search?query=Python%20Data%20Science&sortBy=NEW",
+      "action": "SCROLL element[78] -> scroll the LabelText 'Projects(377)' down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://www.coursera.org/search?query=Python%20Data%20Science&productTypeDescription=Courses&sortBy=NEW",
+      "action": "CLICK element[64] -> click the LabelText 'Specializations(2,674)' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://www.coursera.org/search?query=Python%20Data%20Science&productTypeDescription=Courses&sortBy=NEW",
+      "action": "CLICK element[88] -> click the button 'View (10000)' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://www.coursera.org/search?query=Python%20Data%20Science&productTypeDescription=Courses&productTypeDescription=Specializations&sortBy=NEW",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://www.coursera.org/search?query=Python%20Data%20Science&productTypeDescription=Courses&productTypeDescription=Specializations&sortBy=NEW",
+      "action": "CLICK element[17] -> click the button 'Topic' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://www.coursera.org/search?query=%22Python%20Data%20Science%22&productTypeDescription=Courses&productTypeDescription=Specializations&sortBy=NEW",
+      "action": "page -> NAVIGATE -> open https://www.coursera.org/search?query=%22Python%20Data%20Science%22&productTypeDescription=Courses&productTypeDescription=Specializations&sortBy=NEW in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://www.coursera.org/search?query=%22Python%20Data%20Science%22&productTypeDescription=Courses&productTypeDescription=Specializations&sortBy=NEW",
+      "action": "CLICK element[21] -> click the button 'Filter & Sort (2)' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://www.coursera.org/search?query=%22Python%20Data%20Science%22&productTypeDescription=Courses&productTypeDescription=Specializations&sortBy=NEW",
+      "action": "CLICK element[76] -> click the button 'Skills' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://www.coursera.org/search?query=%22Python%20Data%20Science%22&productTypeDescription=Courses&productTypeDescription=Specializations&sortBy=NEW",
+      "action": "TYPE element[78] -> type 'Python' into the search box 'Search by keyword' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://www.coursera.org/search?query=%22Python%20Data%20Science%22&productTypeDescription=Courses&productTypeDescription=Specializations&sortBy=NEW",
+      "action": "PRESS_KEY page -> press enter | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://www.coursera.org/search?query=%22Python%20Data%20Science%22&productTypeDescription=Courses&productTypeDescription=Specializations&sortBy=NEW",
+      "action": "CLICK element[79] -> click the LabelText 'Python Programming(1,095)' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://www.coursera.org/search?query=%22Python%20Data%20Science%22&productTypeDescription=Courses&productTypeDescription=Specializations&sortBy=NEW",
+      "action": "CLICK element[67] -> click the button 'Topic' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://www.coursera.org/search?query=%22Python%20Data%20Science%22&productTypeDescription=Courses&productTypeDescription=Specializations&skills=Python%20Programming&sortBy=NEW",
+      "action": "CLICK element[79] -> click the LabelText 'Data Science(416)' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": "https://www.coursera.org/search?query=%22Python%20Data%20Science%22&productTypeDescription=Courses&productTypeDescription=Specializations&skills=Python%20Programming&sortBy=NEW",
+      "action": "CLICK element[100] -> click the button 'View (1095)' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://www.coursera.org/search?query=Python%20Data%20Science&productTypeDescription=Courses&productTypeDescription=Specializations&skills=Python%20Programming&topic=Data%20Science&sortBy=NEW",
+      "action": "page -> NAVIGATE -> open https://www.coursera.org/search?query=Python%20Data%20Science&productTypeDescription=Courses&productTypeDescription=Specializations&skills=Python%20P… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://www.coursera.org/search?query=Python%20Data%20Science&productTypeDescription=Courses&productTypeDescription=Specializations&topic=Data%20Science&sortBy=NEW",
+      "action": "page -> NAVIGATE -> open https://www.coursera.org/search?query=Python%20Data%20Science&productTypeDescription=Courses&productTypeDescription=Specializations&topic=Data%20Scie… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 23,
+      "screenshot": "0023.jpg",
+      "url": "https://www.coursera.org/search?query=Python%20Data%20Science&productTypeDescription=Courses&productTypeDescription=Specializations&topic=Data%20Science&sortBy=NEW",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 24,
+      "screenshot": "0024.jpg",
+      "url": "https://www.coursera.org/search?query=Python%20Data%20Science&productTypeDescription=Courses&productTypeDescription=Specializations&topic=Data%20Science&sortBy=NEW",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 25,
+      "screenshot": "0025.jpg",
+      "url": "https://www.coursera.org/specializations/deep-learning-pytorch",
+      "action": "page -> NAVIGATE -> open https://www.coursera.org/specializations/deep-learning-pytorch in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 26,
+      "screenshot": "0026.jpg",
+      "url": "https://www.coursera.org/search?query=Python%20Data%20Science&productTypeDescription=Courses&productTypeDescription=Specializations&sortBy=NEW",
+      "action": "page -> NAVIGATE -> switch to the open tab [1] ('Coursera / Online Courses From Top Universities. Join for F…') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 27,
+      "screenshot": "0027.jpg",
+      "url": "https://www.coursera.org/search?query=Python%20Data%20Science&productTypeDescription=Courses&productTypeDescription=Specializations&sortBy=NEW",
+      "action": "CLICK element[102] -> click the button 'View' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 28,
+      "screenshot": "0028.jpg",
+      "url": "https://www.coursera.org/search?query=Python%20Data%20Science&productTypeDescription=Courses&productTypeDescription=Specializations&sortBy=NEW",
+      "action": "SCROLL page -> scroll the page up | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 29,
+      "screenshot": "0029.jpg",
+      "url": "https://www.coursera.org/search?query=Python%20Data%20Science&productTypeDescription=Courses&productTypeDescription=Specializations&sortBy=NEW",
+      "action": "CLICK element[33] -> click the link 'Modern AWS: Serverless, Monitoring & Optimization Essentials, offered by John W…' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 30,
+      "screenshot": "0030.jpg",
+      "url": "https://www.coursera.org/learn/wiley-modern-aws-serverless-monitoring-optimization-essentials",
+      "action": "page -> NAVIGATE -> switch to the open tab [3] | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 31,
+      "screenshot": "0031.jpg",
+      "url": "https://www.coursera.org/search?query=Python%20Data%20Science&productTypeDescription=Courses&productTypeDescription=Specializations&skills=Python%20Programming&topic=Data%20Science&sortBy=NEW",
+      "action": "page -> NAVIGATE -> open https://www.coursera.org/search?query=Python%20Data%20Science&productTypeDescription=Courses&productTypeDescription=Specializations&skills=Python%20P… in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 32,
+      "screenshot": "0032.jpg",
+      "url": "https://www.coursera.org/search?query=Python%20Data%20Science&productTypeDescription=Courses&productTypeDescription=Specializations&skills=Python%20Programming&topic=Data%20Science&sortBy=NEW",
+      "action": "TASK_COMPLETE -> ANSWER: Started from https://www.coursera.org/, searched for \"Python Data Science\", filtered Learning Product to **Courses** and **Specializations**, and sorted by **Newest** (`sortBy=NEW`).\n\n**First newest Python Data Science course / Specialization (with Coursera's `Topic = Data Science` and `Skills = Python Programming` applied so `sortBy=NEW` filters to Python Data Science rather than the whole catalog):**\n- **First result overall (Specialization):** **Deep Learning with Pytorch** (full page title: *Deep Learning with Pytorch Specialization*, 3-course series, `Data Science > Machine Learning`, marked *New*)\n- **Offering institution:** **Edureka** (`https://www.coursera.org/specializations/deep-learning-pytorch`)\n- **First standalone Course (2nd result overall):** **Computer Vision and Sequence Modeling with PyTorch** (*Course*, marked *New*), also offered by **Edureka**\n\n**Important note on Coursera's unfiltered text search under `Sort by: Newest`:**\nWhen searching `\"Python Data Science\"` with only `Learning Product = Courses, Specializations` and `Sort by = Newest` (without `Topic = Data Science` and `Skills = Python Programming`), Coursera currently ignores query relevance and sorts ~17,998 catalog-wide Courses and Specializations across all 11 topics purely by release date. Under that unfiltered view (`https://www.coursera.org/search?query=Python%20Data%20Science&productTypeDescription=Courses&productTypeDescription=Specializations&sortBy=NEW`), the literal #1 card shown is **Modern AWS: Serverless, Monitoring & Optimization Essentials** (*Course*, under `Computer Science > Software Development`, part of the *AWS Certified Developer Study Guide Specialization*) offered by **John Wiley & Sons**, which is unrelated to Python Data Science. Cross-checking both single-facet newest lists (`Skills = Python Programming` across all topics and `Topic = Data Science` across all skills) confirmed that **Deep Learning with Pytorch** by **Edureka** is the newest Course/Specialization genuinely related to Python Data Science.",
+      "thought": null
+    }
+  ]
+}

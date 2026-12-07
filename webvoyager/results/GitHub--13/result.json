@@ -1,0 +1,192 @@
+{
+  "schema_version": "online-mind2web-v2",
+  "task_id": "GitHub--13",
+  "task": "Identify the latest top-trending open-source project in the category of 'Machine Learning' on GitHub, and check the number of stars it has received.",
+  "agent_final_answer": "Starting from https://github.com/, I checked GitHub's official **Trending** page (`https://github.com/trending`, Date range: **Today**, Language: Any — 14 repositories total) as well as GitHub's official **Machine learning** topic (`https://github.com/topics/machine-learning`), **Explore** (`https://github.com/explore`), and **Collections** (`https://github.com/collections/machine-learning`).\n\n### Key Finding on GitHub's Category & Trending Controls\n- GitHub's **`/topics/machine-learning`** page (285,526 public repositories) does **not** offer a \"Trending\" sort — its only sort options are `Most stars` (default), `Fewest stars`, `Most forks`, `Fewest forks`, `Recently updated` (raw push recency), and `Least recently updated`.\n- GitHub's **`/trending`** page (Date range: Today) does **not** offer a topic/category filter, and **none** of the 14 repositories currently on Trending Today carries GitHub's literal `machine-learning` topic tag.\n\n### Latest Top-Trending Open-Source Machine Learning Project on GitHub Today (`https://github.com/trending`)\nChecked in strict rank order from #1 downward (#1 overall is `Infisical/infisical`, a secrets/security platform, not Machine Learning):\n\n1. **Highest-ranked Machine Learning / LLM project overall (Rank #2 on GitHub Trending Today):**\n   - **Project:** `jundot/omlx` (`https://github.com/jundot/omlx`)\n   - **Description:** LLM inference server with continuous batching & SSD caching for Apple Silicon (built on Apple's MLX machine learning framework)\n   - **Stars:** **24,462 stars** (displayed as `24.5k` on its repository page; **+75 stars today**)\n   - **License:** Apache-2.0\n   - **GitHub Topics:** `apple-silicon`, `inference-server`, `llm`, `macos`, `mlx`, `openai-api`\n\n2. **Highest-ranked Machine Learning model training / fine-tuning / reinforcement learning project (Rank #3 on GitHub Trending Today):**\n   - **Project:** `unslothai/unsloth` (`https://github.com/unslothai/unsloth`)\n   - **Description:** Local UI to run and train LLMs and diffusion models (supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX, etc.)\n   - **Stars:** **81,184 stars** (displayed as `81.2k` on its repository page; **+175 stars today**)\n   - **Licenses:** Apache-2.0, AGPL-3.0\n   - **GitHub Topics (20/20 max):** includes `fine-tuning`, `reinforcement-learning`, `llm`, `llms`, `stable-diffusion`, `ai`, `python`, `image-generation`, `text-to-speech`, etc.\n\n*(Other ML/AI inference repositories on Trending Today: #6 `Niko1221/Strata` with 51,941 stars / MIT, and #7 `ggml-org/llama.cpp` with 137,611 stars / MIT. On GitHub's `/topics/machine-learning` page under its default `Most stars` sort, the #1 all-time repository is `tensorflow/tensorflow` with **201,394 stars**.)*",
+  "reference_length": 1,
+  "action_history": [
+    {
+      "step": 0,
+      "screenshot": "0000.jpg",
+      "url": "https://github.com/",
+      "action": "page -> NAVIGATE -> open https://github.com/ in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 1,
+      "screenshot": "0001.jpg",
+      "url": "https://github.com/",
+      "action": "CLICK element[8] -> click the button 'Developers' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 2,
+      "screenshot": "0002.jpg",
+      "url": "https://github.com/",
+      "action": "CLICK element[24] -> click the link 'Trending repos' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 3,
+      "screenshot": "0003.jpg",
+      "url": "https://github.com/trending",
+      "action": "page -> NAVIGATE -> open https://github.com/trending in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 4,
+      "screenshot": "0004.jpg",
+      "url": "https://github.com/trending",
+      "action": "CLICK element[17] -> click the link 'Topics' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 5,
+      "screenshot": "0005.jpg",
+      "url": "https://github.com/topics/machine-learning",
+      "action": "page -> NAVIGATE -> open https://github.com/topics/machine-learning in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 6,
+      "screenshot": "0006.jpg",
+      "url": "https://github.com/topics/machine-learning",
+      "action": "CLICK element[27] -> click the button 'Sort: Most stars' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 7,
+      "screenshot": "0007.jpg",
+      "url": "https://github.com/topics/machine-learning",
+      "action": "CLICK element[35] -> click the menuitemradio 'Recently updated' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 8,
+      "screenshot": "0008.jpg",
+      "url": "https://github.com/topics/machine-learning?o=desc&s=updated",
+      "action": "CLICK element[19] -> click the link 'Collections' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 9,
+      "screenshot": "0009.jpg",
+      "url": "https://github.com/collections",
+      "action": "CLICK element[16] -> click the link 'Explore' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 10,
+      "screenshot": "0010.jpg",
+      "url": "https://github.com/explore",
+      "action": "CLICK element[18] -> click the link 'Trending' | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 11,
+      "screenshot": "0011.jpg",
+      "url": "https://github.com/Infisical/infisical",
+      "action": "page -> NAVIGATE -> open https://github.com/Infisical/infisical in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 12,
+      "screenshot": "0012.jpg",
+      "url": "https://github.com/jundot/omlx",
+      "action": "page -> NAVIGATE -> open https://github.com/jundot/omlx in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 13,
+      "screenshot": "0013.jpg",
+      "url": "https://github.com/unslothai/unsloth",
+      "action": "page -> NAVIGATE -> open https://github.com/unslothai/unsloth in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 14,
+      "screenshot": "0014.jpg",
+      "url": "https://github.com/trending",
+      "action": "page -> NAVIGATE -> switch to the open tab [1] ('Trending repositories on GitHub today · GitHub') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 15,
+      "screenshot": "0015.jpg",
+      "url": "https://github.com/trending",
+      "action": "RUN_SCRIPT page -> run a script on the page: const a = document.querySelector('a[href=\"/Infisical/infisical\"]'); const up = []; for (let e = a;… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 16,
+      "screenshot": "0016.jpg",
+      "url": "https://github.com/trending",
+      "action": "RUN_SCRIPT page -> read the page with a scrape script: const all = [...document.body.querySelectorAll('main article.Box-row')]; const num = s => Number((s… | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 17,
+      "screenshot": "0017.jpg",
+      "url": "https://github.com/Niko1221/Strata",
+      "action": "page -> NAVIGATE -> open https://github.com/Niko1221/Strata in a new tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 18,
+      "screenshot": "0018.jpg",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "action": "page -> NAVIGATE -> open https://github.com/ggml-org/llama.cpp in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 19,
+      "screenshot": "0019.jpg",
+      "url": "https://github.com/collections/machine-learning",
+      "action": "page -> NAVIGATE -> open https://github.com/collections/machine-learning in the current tab | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 20,
+      "screenshot": "0020.jpg",
+      "url": null,
+      "action": "page -> NAVIGATE -> close tab [3] ('Collection: Getting started with machine learning · GitHub') | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 21,
+      "screenshot": "0021.jpg",
+      "url": "https://github.com/unslothai/unsloth",
+      "action": "SCROLL page -> scroll the page down | SUCCESS",
+      "thought": null,
+      "action_status": "SUCCESS"
+    },
+    {
+      "step": 22,
+      "screenshot": "0022.jpg",
+      "url": "https://github.com/unslothai/unsloth",
+      "action": "TASK_COMPLETE -> ANSWER: Starting from https://github.com/, I checked GitHub's official **Trending** page (`https://github.com/trending`, Date range: **Today**, Language: Any — 14 repositories total) as well as GitHub's official **Machine learning** topic (`https://github.com/topics/machine-learning`), **Explore** (`https://github.com/explore`), and **Collections** (`https://github.com/collections/machine-learning`).\n\n### Key Finding on GitHub's Category & Trending Controls\n- GitHub's **`/topics/machine-learning`** page (285,526 public repositories) does **not** offer a \"Trending\" sort — its only sort options are `Most stars` (default), `Fewest stars`, `Most forks`, `Fewest forks`, `Recently updated` (raw push recency), and `Least recently updated`.\n- GitHub's **`/trending`** page (Date range: Today) does **not** offer a topic/category filter, and **none** of the 14 repositories currently on Trending Today carries GitHub's literal `machine-learning` topic tag.\n\n### Latest Top-Trending Open-Source Machine Learning Project on GitHub Today (`https://github.com/trending`)\nChecked in strict rank order from #1 downward (#1 overall is `Infisical/infisical`, a secrets/security platform, not Machine Learning):\n\n1. **Highest-ranked Machine Learning / LLM project overall (Rank #2 on GitHub Trending Today):**\n   - **Project:** `jundot/omlx` (`https://github.com/jundot/omlx`)\n   - **Description:** LLM inference server with continuous batching & SSD caching for Apple Silicon (built on Apple's MLX machine learning framework)\n   - **Stars:** **24,462 stars** (displayed as `24.5k` on its repository page; **+75 stars today**)\n   - **License:** Apache-2.0\n   - **GitHub Topics:** `apple-silicon`, `inference-server`, `llm`, `macos`, `mlx`, `openai-api`\n\n2. **Highest-ranked Machine Learning model training / fine-tuning / reinforcement learning project (Rank #3 on GitHub Trending Today):**\n   - **Project:** `unslothai/unsloth` (`https://github.com/unslothai/unsloth`)\n   - **Description:** Local UI to run and train LLMs and diffusion models (supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX, etc.)\n   - **Stars:** **81,184 stars** (displayed as `81.2k` on its repository page; **+175 stars today**)\n   - **Licenses:** Apache-2.0, AGPL-3.0\n   - **GitHub Topics (20/20 max):** includes `fine-tuning`, `reinforcement-learning`, `llm`, `llms`, `stable-diffusion`, `ai`, `python`, `image-generation`, `text-to-speech`, etc.\n\n*(Other ML/AI inference repositories on Trending Today: #6 `Niko1221/Strata` with 51,941 stars / MIT, and #7 `ggml-org/llama.cpp` with 137,611 stars / MIT. On GitHub's `/topics/machine-learning` page under its default `Most stars` sort, the #1 all-time repository is `tensorflow/tensorflow` with **201,394 stars**.)*",
+      "thought": null
+    }
+  ]
+}

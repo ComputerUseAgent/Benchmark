@@ -59,3 +59,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## WebVoyager tasks
+
+The task texts in `webvoyager/` come from [WebVoyager](https://github.com/MinorJerry/WebVoyager) (MinorJerry/WebVoyager), licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). Some task texts are as updated in the cleaned set of [omxyz/webvoyager](https://github.com/omxyz/webvoyager), and in 50 tasks the year of a date that had already passed was moved forward to 2027.
