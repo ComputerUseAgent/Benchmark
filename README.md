@@ -84,7 +84,7 @@ In the public files each step keeps its url, action and status. The agent's free
 
 AutoCua on [WebVoyager](https://github.com/MinorJerry/WebVoyager): 608 tasks on 15 live websites, one run from 5 to 7 December 2026 with Gemini 4 Neon.
 
-- [`webvoyager/`](webvoyager/): the Alumnium vanilla judge on GPT-5.5, self-judged. 99.8% (607 / 608), with the 11 dropped tasks listed and explained.
+- [`webvoyager/`](webvoyager/): the Alumnium vanilla judge on GPT-5.5, self-judged. 99.84% (607 / 608), with the 11 dropped tasks listed and explained.
 
 ## Licence and credits
 

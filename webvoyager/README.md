@@ -1,10 +1,10 @@
 # WebVoyager
 
-AutoCua's WebVoyager run (608 tasks on 15 live websites, one run from 5 to 7 December 2026, Gemini 4 Neon) scored with the Alumnium vanilla judge on GPT-5.5. **607 of 608 (99.8%).** Self-reported: AutoCua ran and judged the benchmark itself, and every verdict is in this folder.
+AutoCua's WebVoyager run (608 tasks on 15 live websites, one run from 5 to 7 December 2026, Gemini 4 Neon) scored with the Alumnium vanilla judge on GPT-5.5. **607 of 608 (99.84%).** Self-reported: AutoCua ran and judged the benchmark itself, and every verdict is in this folder.
 
 | | Tasks | Passed | Failed | Pass rate |
 |---|---|---|---|---|
-| **All** | 608 | 607 | 1 | **99.8%** |
+| **All** | 608 | 607 | 1 | **99.84%** |
 | Allrecipes | 40 | 40 | 0 | 100.0% |
 | Amazon | 39 | 39 | 0 | 100.0% |
 | Apple | 39 | 39 | 0 | 100.0% |
@@ -21,7 +21,7 @@ AutoCua's WebVoyager run (608 tasks on 15 live websites, one run from 5 to 7 Dec
 | Huggingface | 39 | 39 | 0 | 100.0% |
 | Wolfram Alpha | 44 | 44 | 0 | 100.0% |
 
-Counting the 11 dropped tasks as failed, the score is 607 of 619 (98.1%).
+Counting the 11 dropped tasks as failed, the score is 607 of 619 (98.06%).
 
 ## Task set
 
