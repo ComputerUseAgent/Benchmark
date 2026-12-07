@@ -2,17 +2,17 @@
 
 Benchmark results for [AutoCua](https://github.com/ComputerUseAgent/AutoCua). Each benchmark has its own folder with every AutoCua verdict, so each number can be checked task by task.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/web_benchmarks_dark.svg">
+  <img alt="AutoCua on Online-Mind2Web (98.7% with the Browser Use judge prompt) and WebVoyager (99.84% with the Alumnium vanilla judge on GPT-5.5), next to other agents, with each agent's model, judge and judge model." src="assets/web_benchmarks_light.svg">
+</picture>
+
 ## Online-Mind2Web
 
 AutoCua on [Online-Mind2Web](https://github.com/OSU-NLP-Group/Online-Mind2Web), next to the latest published results from other agents.
 
 - [`mind2web/`](mind2web/): WebJudge with GPT-6 Luna, the official Online-Mind2Web judge. 88.0% (264 / 300).
 - [`mind2web_self_judged/`](mind2web_self_judged/): the Browser Use judge prompt, self-judged. 98.7% (296 / 300).
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/online_mind2web_dark.svg">
-  <img alt="Online-Mind2Web pass rates. With the official judge AutoCua scores 88.0%. With the Browser Use judge prompt AutoCua scores 98.7%." src="assets/online_mind2web_light.svg">
-</picture>
 
 ### Where each number comes from
 
@@ -53,7 +53,7 @@ These judges grade the final answer and check it against the steps the agent too
 |---|---|---|---|---|
 | Moss Inference | Claude Opus 5.5 | 99.3% (298 / 300) | Claude Opus 5.5 | [Moss blog](https://www.moss.dev/blog/browser-tasks-in-moss-inference) |
 | Aside | GPT-5.5 | 99.0% (297 / 300) | GPT-5.4, per-task data public | [at-inc/aside-benchmarks](https://github.com/at-inc/aside-benchmarks) |
-| **AutoCua** | **Gemini 4 Neon** | **98.7% (296 / 300)** | **Browser Use judge prompt word for word, Claude Fable 5.2** | [`mind2web_self_judged/`](mind2web_self_judged/) |
+| **AutoCua** | **Gemini 4 Neon** | **98.7% (296 / 300)** | **Browser Use judge prompt word for word, Claude Fable 5.2 + Opus 5.5** | [`mind2web_self_judged/`](mind2web_self_judged/) |
 | Browser Use Cloud (`bu-max`) | Not stated | 97.0% (291 / 300) | Browser Use judge prompt, Claude model not named | [browser-use/online-mind2web](https://github.com/browser-use/online-mind2web) |
 | Dassi | Gemini 3.8 Flash | 96.3% (289 / 300) | Their own answer judge on Gemini 3.5 Flash Lite | [omnify-labs/dassi-evals](https://github.com/omnify-labs/dassi-evals) |
 
@@ -76,7 +76,7 @@ Online-Mind2Web has 300 tasks on 136 live websites. AutoCua's browser agent ran 
 
 - [`mind2web/`](mind2web/) has WebJudge's full output for every task (`results/<task_id>/judge.json`), plus `scores.csv` and `summary.json`.
 - [`mind2web_self_judged/`](mind2web_self_judged/) has every task in Browser Use's published format (`results/<task_id>/result.json` with the `judge` verdict), the agent's steps (`action_trace.json`), plus `scores.csv` and `summary.json`.
-- [`assets/`](assets/) has the chart above in light and dark versions.
+- [`assets/`](assets/) has the chart at the top in light and dark versions.
 
 In the public files each step keeps its url, action and status. The agent's free-text thought for each step is left out (set to `null`).
 
@@ -85,6 +85,20 @@ In the public files each step keeps its url, action and status. The agent's free
 AutoCua on [WebVoyager](https://github.com/MinorJerry/WebVoyager): 608 tasks on 15 live websites, one run from 5 to 7 December 2026 with Gemini 4 Neon.
 
 - [`webvoyager/`](webvoyager/): the Alumnium vanilla judge on GPT-5.5, self-judged. 99.84% (607 / 608), with the 11 dropped tasks listed and explained.
+
+### Where each number comes from
+
+Other teams' numbers are as they published them, retrieved 7 December 2026. Each team ran its own subset of WebVoyager's 643 tasks with its own judge, at a different time on live websites, so the numbers are not one shared test. All of them are self-reported.
+
+| Agent | Model | Pass rate | Tasks | Judge | Judge model | Source |
+|---|---|---|---|---|---|---|
+| **AutoCua** | **Gemini 4 Neon** | **99.84% (607 / 608)** | **The 619-task Alumnium set, 11 dropped** | **Alumnium vanilla** | **GPT-5.5** | [`webvoyager/`](webvoyager/) |
+| browser-control (Om Labs) | Claude Fable 5 | 99.19% (610 / 615) | The Alumnium set, 4 more dropped | Alumnium vanilla | GPT-5.5 | [omxyz/webvoyager](https://github.com/omxyz/webvoyager) |
+| Alumnium | Claude Sonnet 4.6 + GPT-5 Nano | 98.5% (601 / 610) | 610 tasks | Alumnium vanilla | GPT-5 | [Alumnium blog](https://alumnium.ai/blog/webvoyager-benchmark/) |
+| Surfer 2 (H Company) | o3, Claude Sonnet 4.5, GPT-4.1, Holo1.5 7B | 97.1% (pass@1) | 590 tasks (Magnitude's set) | Original prompt, majority of 3 calls | GPT-4o | [Technical report](https://arxiv.org/abs/2510.19949) |
+| Magnitude | Claude Sonnet 4 | 93.9% (554 / 590) | 590 tasks | Original prompt, some verdicts changed by human review | Claude Sonnet 4 | [magnitudedev/webvoyager](https://github.com/magnitudedev/webvoyager) |
+
+Alumnium vanilla is the WebVoyager judge prompt with the two lines Alumnium added about the current year. Original is the WebVoyager prompt as published. AutoCua runs on Gemini and is judged by a model from another company.
 
 ## Licence and credits
 
